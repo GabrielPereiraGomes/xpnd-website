@@ -1,0 +1,27 @@
+User-agent: *
+Disallow: /c/
+
+# AI Crawlers & Scrapers Exclusion
+User-agent: GPTBot
+Disallow: /c/
+
+User-agent: ChatGPT-User
+Disallow: /c/
+
+User-agent: ClaudeBot
+Disallow: /c/
+
+User-agent: Claude-Web
+Disallow: /c/
+
+User-agent: PerplexityBot
+Disallow: /c/
+
+User-agent: CCBot
+Disallow: /c/
+
+User-agent: ByteSpider
+Disallow: /c/
+
+User-agent: Google-Extended
+Disallow: /c/
