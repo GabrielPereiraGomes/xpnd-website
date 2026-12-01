@@ -1315,6 +1315,7 @@
           data-stoggle="${esc(p.id)}" data-skey="${key}"
           title="${hasVal ? "Ligar/desligar " + lbl : lbl + " sem handle preenchido (clique p/ marcar)"}">${lbl}</button>`;
 
+      const isMonitored = !!(p.yt_on || p.ig_on || p.x_on || p.ads_on || p.rss_on);
       return `
       <article class="sel-row">
         <div>
@@ -1335,7 +1336,7 @@
           ${mkBtn("rss_on", "RSS", !!cleanHandleStr(p.rss))}
         </div>
         <div class="action-row">
-          <button type="button" class="btn btn-quiet" data-wspy="${esc(p.id)}">Espionar</button>
+          <button type="button" class="btn ${isMonitored ? "btn-ink" : "btn-gold"}" data-wmon="${esc(p.id)}">${isMonitored ? "Em monitoramento ✓" : "Incluir no monitoramento"}</button>
           <button type="button" class="btn btn-quiet" data-wdel="${esc(p.id)}">Remover</button>
         </div>
       </article>`;
@@ -1350,13 +1351,25 @@
       renderWatchlist();
       syncSeletorToLocalServer();
     }));
-    el.querySelectorAll("[data-wspy]").forEach(b => b.addEventListener("click", () => {
-      const p = seletorProfiles.find(x => x.id === b.dataset.wspy); if (!p) return;
-      document.getElementById("fj-name").value = p.name || "";
-      document.getElementById("fj-handle").value = cleanHandleStr(p.ig);
-      document.getElementById("fj-youtube").value = cleanHandleStr(p.yt);
-      document.getElementById("fj-queries").value = p.name || "";
-      switchPage("fence-jump");
+    el.querySelectorAll("[data-wmon]").forEach(b => b.addEventListener("click", () => {
+      const p = seletorProfiles.find(x => x.id === b.dataset.wmon); if (!p) return;
+      const isMon = !!(p.yt_on || p.ig_on || p.x_on || p.ads_on || p.rss_on);
+      if (isMon) {
+        p.yt_on = false; p.ig_on = false; p.x_on = false; p.ads_on = false; p.rss_on = false;
+      } else {
+        const hasYt = !!cleanHandleStr(p.yt);
+        const hasIg = !!cleanHandleStr(p.ig);
+        const hasX = !!cleanHandleStr(p.x);
+        const hasRss = !!cleanHandleStr(p.rss);
+        p.yt_on = hasYt;
+        p.ig_on = hasIg;
+        p.x_on = hasX;
+        p.rss_on = hasRss;
+        if (!hasYt && !hasIg && !hasX && !hasRss) p.ig_on = true;
+      }
+      persistSeletorLocal();
+      renderWatchlist();
+      syncSeletorToLocalServer();
     }));
     el.querySelectorAll("[data-wdel]").forEach(b => b.addEventListener("click", () => {
       seletorProfiles = seletorProfiles.filter(x => x.id !== b.dataset.wdel);
