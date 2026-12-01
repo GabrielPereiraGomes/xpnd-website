@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Financial Move — Radar &amp; Linha de Produção</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f9f9f7;
+      --surface: #ffffff;
+      --surface-tint: #f2f1ec;
+      --ink: #111110;
+      --ink-2: #4a4945;
+      --ink-3: #75736d;
+      --hairline: #e6e4dd;
+      --hairline-strong: #d4d1c8;
+      --fm-orange: #ff9800;
+      --fm-gold: #ffcf00;
+      --accent: #b45309;
+      --accent-soft: #fff7ed;
+      --ok: #03a04a;
+      --ok-soft: #ecfdf3;
+      --warn: #92400e;
+      --warn-soft: #fefce8;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --danger: #b91c1c;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    ::selection { background: var(--ink); color: var(--paper); }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body { margin: 0; min-height: 100vh; line-height: 1.55; font-size: 14px; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 4px; }
+
+    button, a, select, input { font-family: inherit; color: inherit; }
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(249, 249, 247, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .fm-logo { height: 24px; width: auto; display: block; }
+
+    .page-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-tint);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .nav-btn:hover { color: var(--ink); }
+    .nav-btn:active { transform: scale(0.97); }
+
+    .nav-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(17, 17, 16, 0.08);
+    }
+
+    .nav-cnt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mkt-strip {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    .mkt-item { display: inline-flex; align-items: baseline; gap: 6px; }
+    .mkt-sym { color: var(--ink-3); font-weight: 500; }
+    .mkt-price { color: var(--ink); font-weight: 500; }
+    .chg-pos { color: var(--ok); }
+    .chg-neg { color: var(--danger); }
+
+    /* Subbar */
+    .meta-strip {
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface);
+    }
+
+    .meta-strip-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 9px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .src-list { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .src-item { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 500; }
+    .s-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--hairline-strong); }
+    .s-dot.on { background: var(--ok); }
+    .src-cnt { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .hidden { display: none !important; }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .page-head h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .page-desc {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .f-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-2);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .f-btn:hover { background: var(--surface-tint); color: var(--ink); }
+    .f-btn:active { transform: scale(0.97); }
+    .f-btn.active { background: var(--ink); color: var(--paper); }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 13px;
+      min-width: 220px;
+      color: var(--ink);
+    }
+
+    .search-input::placeholder { color: var(--ink-3); }
+
+    .kw-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+    .kw-link {
+      appearance: none;
+      background: var(--surface-tint);
+      border: none;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+    .kw-link:hover, .kw-link.active { background: var(--ink); color: var(--paper); }
+    .kw-link span { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.7; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-tint); border-color: var(--ink-3); }
+    .btn:active { transform: scale(0.97); }
+    .btn-ink { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .btn-ink:hover { background: #2b2a28; border-color: #2b2a28; }
+    .btn-quiet { border-color: transparent; background: transparent; color: var(--ink-2); padding: 6px 9px; }
+    .btn-quiet:hover { background: var(--surface-tint); color: var(--ink); }
+    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .btn-selected {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: #bbf7d0;
+    }
+
+    .btn-selected:hover {
+      background: #dcfce7;
+      border-color: var(--ok);
+    }
+
+    .batch-bar {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .batch-bar strong { color: var(--ink); }
+
+    /* PAGE 1: RADAR MULTI-CANAL (Full-width scannable editorial rows) */
+    .radar-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .radar-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1.5fr) minmax(240px, 0.9fr) auto;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .radar-row { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    .r-chan {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .r-plat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+    }
+
+    .r-source-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .r-metrics-col {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .outlier-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .r-main h3 {
+      margin: 0 0 5px;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .r-main h3 a { text-decoration: none; }
+    .r-main h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .r-summary {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.5;
+      max-width: 68ch;
+    }
+
+    .r-routing {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .r-routing strong { color: var(--ink); font-weight: 600; }
+    .r-preset { font-size: 12px; color: var(--ink-3); }
+
+    .r-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* Manual Reference Intake Bar (Page 2) */
+    .manual-intake {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .intake-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .intake-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .intake-sub {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .intake-form {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) 170px minmax(180px, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .intake-form { grid-template-columns: 1fr; }
+    }
+
+    .intake-input, .intake-select {
+      background: var(--paper);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .trend-pill {
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .re-box {
+      background: var(--surface-tint);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .re-box strong { color: var(--ink); }
+
+    /* PAGE 4: FENCE JUMP (ESPIONAGEM PROFUNDA ISOLADA) */
+    .fj-form {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 1120px) {
+      .fj-form { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .fj-form { grid-template-columns: 1fr; }
+    }
+
+    .fj-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.1fr) 150px 180px minmax(200px, 1fr) auto;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .fj-row { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    .fj-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fj-kpi-lbl {
+      font-size: 11px;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* PAGE 3: APONTAMENTOS (WATCHLIST) */
+    .sync-banner {
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .watch-form {
+      display: grid;
+      grid-template-columns: 150px minmax(180px, 1fr) 170px minmax(220px, 1.4fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 1020px) {
+      .watch-form { grid-template-columns: 1fr; }
+    }
+
+    .watch-row {
+      display: grid;
+      grid-template-columns: 170px 230px minmax(0, 1fr) auto;
+      gap: 18px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .watch-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    .watch-row.is-removed { opacity: 0.45; text-decoration: line-through; }
+    .watch-handle { font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: none; }
+    .watch-handle:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .watch-cat { font-size: 11.5px; color: var(--ink-3); }
+    .watch-why { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+
+    /* PAGE 2: LINHA DE PRODUÇÃO (HENRY FORD ASSEMBLY LINE) */
+    .ford-stepper {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      background: var(--surface);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .ford-stepper { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .stage-step {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--hairline);
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 140ms var(--ease-out);
+    }
+
+    .stage-step:last-child { border-right: none; }
+    .stage-step:hover { background: var(--surface-tint); }
+    .stage-step.active { background: var(--ink); color: var(--paper); }
+
+    .stage-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-step.active .stage-step-top { color: rgba(249, 249, 247, 0.72); }
+
+    .stage-step-num {
+      font-size: 20px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .stage-step-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Production List View */
+    .prod-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .prod-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .prod-item { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    .prod-item.is-done { opacity: 0.56; }
+
+    .p-head-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .stage-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .sb-0 { background: var(--surface-tint); color: var(--ink-2); }
+    .sb-1 { background: var(--blue-soft); color: var(--blue); }
+    .sb-2 { background: var(--warn-soft); color: var(--warn); }
+    .sb-3 { background: var(--purple-soft); color: var(--purple); }
+    .sb-4 { background: var(--ok-soft); color: var(--ok); }
+    .sb-5 { background: var(--surface-tint); color: var(--ink-3); text-decoration: line-through; }
+
+    .step-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .step-dot {
+      width: 14px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--hairline);
+    }
+
+    .step-dot.filled { background: var(--ink); }
+    .step-dot.current { background: var(--fm-orange); }
+    .step-dot.done { background: var(--ok); }
+
+    .p-plat { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+
+    .p-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .p-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      font-weight: 500;
+      margin-right: 8px;
+    }
+
+    .p-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-bottom: 12px;
+    }
+
+    .p-specs span strong { color: var(--ink-3); font-weight: 500; margin-right: 4px; }
+
+    .copy-sheet {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      max-width: 68ch;
+      margin-bottom: 10px;
+    }
+
+    .design-note {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Right Operations Box (Owner + Missing Action + Stage Controls) */
+    .ops-panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ops-row { display: flex; flex-direction: column; gap: 3px; }
+    .ops-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+    }
+    .ops-val { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .ops-missing { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+
+    .stage-select {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ops-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Board View (Henry Ford Columns) */
+    .ford-board {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(210px, 1fr));
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+
+    .board-col {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 360px;
+    }
+
+    .board-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .board-card {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .board-card-title { font-size: 13px; font-weight: 600; line-height: 1.3; }
+    .board-card-meta { font-size: 11.5px; color: var(--ink-3); }
+    .board-card-owner { font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
+    .board-card-missing { font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
+
+    .empty-state {
+      padding: 36px 0;
+      color: var(--ink-3);
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-nav">
+        <svg class="fm-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 571.87 97.77" role="img" aria-label="Financial Move"><defs><style>.fm-w{fill:#111110;}.fm-k{fill:url(#fm-f);}.fm-l{fill:url(#fm-g);}.fm-m{fill:url(#fm-i);}.fm-o{fill:url(#fm-h);}.fm-p{fill:url(#fm-e);}</style><linearGradient id="fm-e" x1="-4.12" y1="46.79" x2="17.5" y2="130.69" gradientTransform="translate(0 143.63) scale(1 -1)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF9800"/><stop offset="1" stop-color="#FFCF00"/></linearGradient><linearGradient id="fm-f" x1="39.74" y1="46.07" x2="23.51" y2="119.36" xlink:href="#fm-e"/><linearGradient id="fm-g" x1="42.72" y1="47.78" x2="70.18" y2="141.43" xlink:href="#fm-e"/><linearGradient id="fm-h" x1="73.24" y1="46.07" x2="89.49" y2="119.36" xlink:href="#fm-e"/><linearGradient id="fm-i" x1="117.11" y1="46.79" x2="95.48" y2="130.69" xlink:href="#fm-e"/></defs><g><path class="fm-w" d="M186.07,41h-6.06c-.78,0-1.29,.07-1.53,.21-1.37,.78-2.46,1.95-3.29,3.5-.1,.19-.14,.63-.14,1.32v3.87h8.91v3.8h-8.91v27.61h-3.94v-27.61h-5.19v-3.8h5.19v-4.02c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.17-.88,2.67-1.32,4.53-1.32h6.14v3.8h-.01Zm10.75,40.33h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.7,38.58h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.63-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.12,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81,.01h-3.94l-.65-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.74-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.22-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.22,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.52,1.39,.93,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.74,5.19h.02Zm-10.16-3.66c.83-.44,1.83-1.09,2.99-1.97,1.21-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.22,.68-.22,1.16v1.46c0,.49,.07,.88,.22,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h.01Zm44.83,3.66h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.62-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.11,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81-6.13c-1.21,2.24-2.65,3.94-4.31,5.12-1.21,.93-2.71,1.39-4.45,1.39h-7.45c-1.81,0-3.31-.46-4.53-1.39-1.02-.74-2.11-1.9-3.29-3.5-.68-1.02-1.02-2.32-1.02-3.87v-14.61c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.21-.93,2.73-1.39,4.53-1.39h7.23c1.76,0,3.24,.46,4.45,1.39,1.32,.97,2.76,2.71,4.31,5.19l-3.8,1.25c-.3-.63-.81-1.32-1.53-2.04-.73-.78-1.39-1.34-1.97-1.68-.34-.19-.78-.3-1.32-.3h-7.3c-.54,0-.97,.1-1.32,.3-1.46,.83-2.6,2.02-3.43,3.58-.14,.3-.22,.7-.22,1.25v14.32c0,.53,.07,.95,.22,1.25,.34,.63,.83,1.32,1.46,2.04,.68,.68,1.32,1.19,1.9,1.53,.34,.19,.78,.3,1.32,.3h7.6c.53,0,.97-.1,1.32-.3,.58-.34,1.25-.88,1.97-1.6,.74-.78,1.22-1.44,1.46-1.97l.07-.14,3.8,1.32v-.03Zm13.52,6.14h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.34,38.58h-3.94l-.66-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.73-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.21-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.5-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.21,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.53,1.39,.92,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.73,5.19h.01Zm-10.15-3.66c.83-.44,1.83-1.09,2.99-1.97,1.22-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.21,.68-.21,1.16v1.46c0,.49,.07,.88,.21,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h0Zm24.81,3.66h-3.94c-.05-.3-.17-.93-.37-1.9-.19-.97-.3-1.71-.3-2.2V37.49h3.94v38.86c0,.58,.1,1.46,.3,2.63,.19,1.16,.32,1.95,.37,2.34h0Zm69.6-.01h-7.3v-22.21c0-.14-.02-.3-.07-.44-.44-.83-1.2-1.58-2.27-2.27-.09-.05-.3-.07-.58-.07h-3.36c-1.02,0-2.43,.97-4.24,2.92v22.07h-7.3v-22.21c0-.19-.02-.34-.07-.44-.39-.74-1.19-1.48-2.41-2.27-.1-.05-.3-.07-.58-.07h-3.36c-.3,0-.61,.07-.95,.21-.3,.1-.56,.21-.81,.37-.25,.1-.51,.3-.81,.58-.3,.25-.51,.44-.65,.58-.14,.14-.37,.39-.65,.74-.25,.3-.39,.46-.44,.51v21.99h-7.3v-25.06l-.73-6.5h7.16l.37,1.68c1.9-1.37,3.43-2.04,4.61-2.04h3.65c2.04,0,3.82,.53,5.33,1.6,.58,.44,1.29,1.07,2.12,1.9l1.6-1.25c2-1.51,3.75-2.27,5.26-2.27h3.66c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v22.35l-.03,.02Zm35.64-9.2c0,1.85-.42,3.34-1.25,4.45-.88,1.32-2.04,2.51-3.51,3.58-1.46,1.02-3.24,1.53-5.33,1.53h-6.87c-2.04,0-3.8-.51-5.26-1.53-.53-.39-1.19-.97-1.97-1.76-.78-.78-1.32-1.39-1.6-1.83-.83-1.12-1.25-2.6-1.25-4.45v-13.15c0-1.85,.42-3.34,1.25-4.45,.78-1.16,1.97-2.34,3.58-3.5,1.51-1.07,3.27-1.6,5.26-1.6h6.87c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.68,2.29,3.51,3.5,.83,1.12,1.25,2.6,1.25,4.45v13.15h-.01Zm-19.73-12.93v13.29c0,.53,.81,1.27,2.41,2.2,.09,.05,.24,.07,.44,.07h6.72c.09,0,.25-.05,.44-.14,1.56-.88,2.36-1.58,2.41-2.11v-13.29c0-.14-.02-.3-.07-.44-.58-.97-1.39-1.76-2.41-2.34-.09-.05-.21-.07-.37-.07h-6.72c-.14,0-.27,.02-.37,.07-1.07,.63-1.88,1.41-2.41,2.34l-.07,.44h0Zm54.96-9.43l-11.39,31.56h-7.74l-11.62-31.56h8.18l7.38,21.4,7.45-21.4h7.74Zm31.46,19.29h-19.8v2.99l.07,.37c.34,.53,.81,1.07,1.39,1.6,.63,.49,1.12,.74,1.46,.74h7.09c.74,0,1.63-.63,2.71-1.9l.22-.3,6.79,2.04c-.34,.83-1.05,1.83-2.11,2.99-1.02,1.12-1.88,1.92-2.55,2.41-1.65,1.12-3.41,1.68-5.26,1.68h-6.87c-2.09,0-3.87-.51-5.33-1.53-1.37-1.02-2.53-2.2-3.51-3.5-.92-1.27-1.39-2.78-1.39-4.53v-13.15c0-1.71,.46-3.19,1.39-4.45,.97-1.32,2.14-2.48,3.51-3.5,1.51-1.07,3.29-1.6,5.33-1.6h6.72c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v10.08h-.01Zm-7.3-6.49v-3.43c0-.25-.02-.39-.07-.44-.53-.88-1.34-1.63-2.41-2.27-.1-.05-.25-.07-.44-.07h-6.65c-.34,0-.83,.27-1.46,.81-.58,.49-1.05,1-1.39,1.53l-.07,.44v3.43h12.49Z"/><path class="fm-p" d="M0,97.77H13.43V19.87L0,11.81V97.77Z"/><path class="fm-k" d="M38.32,23.9V97.77h-13.43V31.96l13.43-8.06Z"/><path class="fm-l" d="M63.2,0h-13.43V97.77h13.43V0Z"/><path class="fm-o" d="M74.67,23.9V97.77h13.43V31.96l-13.43-8.06Z"/><path class="fm-m" d="M112.98,97.77h-13.43V19.87l13.43-8.06V97.77Z"/></g></svg>
+        <nav class="page-nav" aria-label="Páginas principais">
+          <button type="button" class="nav-btn active" data-page="radar">
+            Radar Multi-Canal <span class="nav-cnt" id="nav-r-cnt">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-page="producao">
+            Linha de Produção <span class="nav-cnt" id="nav-p-cnt">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-page="apontamentos">
+            Apontamentos <span class="nav-cnt" id="nav-w-cnt">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-page="fence-jump">
+            Fence Jump <span class="nav-cnt" id="nav-fj-cnt">0</span>
+          </button>
+        </nav>
+      </div>
+      <div class="mkt-strip" aria-label="Pulso de mercado"><span class="mkt-item"><span class="mkt-sym">BTC</span><span class="mkt-price">$59,670</span><span class="chg-neg">-0.3%</span></span><span class="mkt-item"><span class="mkt-sym">ETH</span><span class="mkt-price">$1,666</span><span class="chg-pos">+0.9%</span></span><span class="mkt-item"><span class="mkt-sym">SOL</span><span class="mkt-price">$72.69</span><span class="chg-pos">+2.2%</span></span></div>
+    </div>
+  </header>
+
+  <div class="meta-strip">
+    <div class="meta-strip-inner">
+      <div class="src-list" aria-label="Status das fontes"><span class="src-item" title="RSS Oficial ($0 — adicione YOUTUBE_API_KEY para views/@handles)"><span class="s-dot on" aria-hidden="true"></span>YouTube<span class="src-cnt">18</span></span><span class="src-item" title="Aguardando TWITTERAPI_IO_KEY no .env"><span class="s-dot" aria-hidden="true"></span>X<span class="src-cnt">0</span></span><span class="src-item" title="Aguardando APIFY_TOKEN + --include-apify"><span class="s-dot" aria-hidden="true"></span>Instagram<span class="src-cnt">0</span></span><span class="src-item" title="Aguardando APIFY_TOKEN + --include-ads"><span class="s-dot" aria-hidden="true"></span>Meta Ads<span class="src-cnt">0</span></span><span class="src-item" title="12 feeds RSS ($0)"><span class="s-dot on" aria-hidden="true"></span>RSS<span class="src-cnt">134</span></span></div>
+      <div>Atualizado em 30/11/2026 20:44 BRT · Uso interno Financial Move</div>
+    </div>
+  </div>
+
+  <!-- PÁGINA 1: RADAR MULTI-CANAL -->
+  <main class="page-wrap" id="page-radar">
+    <div class="page-head">
+      <div>
+        <h1>Radar Multi-Canal</h1>
+        <p class="page-desc">Monitoramento unificado de YouTube, X, Instagram, Meta Ads e notícias — ordenado por velocidade viral e outliers.</p>
+      </div>
+      <input type="search" id="radar-search" class="search-input" placeholder="Filtrar por tema, canal ou título..." aria-label="Buscar no radar" />
+    </div>
+
+    <div class="controls-row">
+      <div class="filter-bar" role="tablist" aria-label="Filtrar canais do radar">
+        <button type="button" class="f-btn active" data-rfilter="all">Todos os canais</button>
+        <button type="button" class="f-btn" data-rfilter="trends">Trends (Em alta)</button>
+        <button type="button" class="f-btn" data-rfilter="top_perf">Top Performance</button>
+        <button type="button" class="f-btn" data-rfilter="outliers">Outliers ≥1.5×</button>
+        <button type="button" class="f-btn" data-rfilter="youtube">YouTube</button>
+        <button type="button" class="f-btn" data-rfilter="x">Twitter / X</button>
+        <button type="button" class="f-btn" data-rfilter="instagram">Instagram</button>
+        <button type="button" class="f-btn" data-rfilter="meta_ads">Meta Ads</button>
+        <button type="button" class="f-btn" data-rfilter="rss">Notícias RSS</button>
+      </div>
+    </div>
+
+    <div class="kw-strip" aria-label="Temas em alta"><button type="button" class="kw-link" data-kw="bitcoin">bitcoin<span>9</span></button><button type="button" class="kw-link" data-kw="anthropic">anthropic<span>5</span></button><button type="button" class="kw-link" data-kw="stocks">stocks<span>4</span></button><button type="button" class="kw-link" data-kw="encryption">encryption<span>3</span></button><button type="button" class="kw-link" data-kw="tokens">tokens<span>3</span></button><button type="button" class="kw-link" data-kw="ethereum">ethereum<span>3</span></button><button type="button" class="kw-link" data-kw="finds">finds<span>2</span></button><button type="button" class="kw-link" data-kw="quantum">quantum<span>2</span></button><button type="button" class="kw-link" data-kw="researchers">researchers<span>2</span></button><button type="button" class="kw-link" data-kw="posts">posts<span>2</span></button></div>
+
+    <div class="batch-bar hidden" id="radar-batch-bar">
+      <span id="radar-batch-label"><strong>0</strong> pauta(s) selecionada(s) para Pré-Produção.</span>
+      <div class="action-row">
+        <button type="button" class="btn btn-ink" id="btn-copy-batch-prod">Copiar lote p/ Antigravity produzir</button>
+        <button type="button" class="btn" id="btn-go-prod-line">Ver na Linha de Produção →</button>
+      </div>
+    </div>
+
+    <div class="radar-table" id="radar-list"></div>
+  </main>
+
+  <!-- PÁGINA 2: LINHA DE PRODUÇÃO (HENRY FORD) -->
+  <main class="page-wrap hidden" id="page-producao">
+    <div class="page-head">
+      <div>
+        <h1>Linha de Produção</h1>
+        <p class="page-desc">Esteira ponta a ponta de criativos, vídeos, carrosséis e threads — com estágio atual, próximo responsável e pendência objetiva.</p>
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="f-btn active" data-pview="list">Lista detalhada</button>
+        <button type="button" class="f-btn" data-pview="board">Quadro da esteira</button>
+      </div>
+    </div>
+
+    <div class="manual-intake">
+      <div class="intake-head">
+        <span class="intake-title">Ingerir referência manual (link para engenharia reversa)</span>
+        <span class="intake-sub">Cole qualquer link (Reels, YouTube, X, Meta Ads) para colocar na Etapa 1 e copiar o comando de engenharia reversa + validação de preset.</span>
+      </div>
+      <form class="intake-form" id="manual-intake-form">
+        <input type="url" id="manual-url" class="intake-input" placeholder="https://www.instagram.com/reel/... ou YouTube / X / Meta Ads" required />
+        <select id="manual-format" class="intake-select" aria-label="Formato alvo">
+          <option value="Reel / Short 9:16">Reel / Short 9:16</option>
+          <option value="Criativo Pago (Meta Ads)">Criativo Pago (Meta Ads)</option>
+          <option value="Carrossel Instagram">Carrossel Instagram</option>
+          <option value="Thread Twitter / X">Thread Twitter / X</option>
+        </select>
+        <input type="text" id="manual-note" class="intake-input" placeholder="Nota opcional (ex: gancho forte nos 3s, alta retenção)" />
+        <button type="submit" class="btn btn-ink">Adicionar &amp; copiar comando IA</button>
+      </form>
+    </div>
+
+    <div class="ford-stepper" id="ford-stepper" role="tablist" aria-label="Estágios da linha de produção"></div>
+
+    <div class="controls-row">
+      <div class="filter-bar" id="stage-reset-bar">
+        <button type="button" class="f-btn active" data-sfilter="all">Todos os estágios</button>
+      </div>
+    </div>
+
+    <div class="prod-list" id="prod-list"></div>
+    <div class="ford-board hidden" id="prod-board"></div>
+  </main>
+
+  <!-- PÁGINA 3: APONTAMENTOS (WATCHLIST DE CONTAS, EMPRESAS & CANAIS) -->
+  <main class="page-wrap hidden" id="page-apontamentos">
+    <div class="page-head">
+      <div>
+        <h1>Apontamentos (Watchlist)</h1>
+        <p class="page-desc">Contas, concorrentes, empresas e portais monitorados em cada plataforma. Adicione ou remova perfis diretamente aqui.</p>
+      </div>
+      <input type="search" id="watch-search" class="search-input" placeholder="Buscar @handle, canal ou nicho..." aria-label="Buscar apontamentos" />
+    </div>
+
+    <div class="manual-intake">
+      <div class="intake-head">
+        <span class="intake-title">Adicionar novo apontamento ao monitoramento</span>
+        <span class="intake-sub" id="watch-sync-hint">Inclua concorrentes, empresas ou referências estratégicas e sincronize com o motor de captura.</span>
+      </div>
+      <form class="watch-form" id="watch-add-form">
+        <select id="w-platform" class="intake-select" aria-label="Plataforma">
+          <option value="x">Twitter / X</option>
+          <option value="youtube">YouTube</option>
+          <option value="instagram">Instagram</option>
+          <option value="meta_ads">Meta Ads (Busca)</option>
+          <option value="rss">RSS / Portal</option>
+        </select>
+        <input type="text" id="w-handle" class="intake-input" placeholder="@handle, canal ou termo de busca" required />
+        <select id="w-category" class="intake-select" aria-label="Categoria">
+          <option value="concorrentes_br">Concorrentes BR</option>
+          <option value="crypto_breaking">Cripto Breaking</option>
+          <option value="onchain_alpha">On-Chain Alpha</option>
+          <option value="macro_us">Macro EUA / Global</option>
+          <option value="empresas_estrategia">Empresas &amp; Estratégia</option>
+          <option value="ads_concorrentes">Ads Concorrentes</option>
+        </select>
+        <input type="text" id="w-why" class="intake-input" placeholder="Breve descrição do nicho / atuação / por que monitorar" required />
+        <button type="submit" class="btn btn-ink">Adicionar perfil</button>
+      </form>
+    </div>
+
+    <div class="sync-banner hidden" id="watch-sync-banner">
+      <span id="watch-sync-summary">Alterações pendentes na Watchlist.</span>
+      <div class="action-row">
+        <button type="button" class="btn btn-ink" id="btn-copy-watch-sync">Copiar comando p/ Antigravity</button>
+        <button type="button" class="btn" id="btn-download-sources">Baixar sources.json</button>
+        <button type="button" class="btn btn-quiet" id="btn-reset-watch">Desfazer alterações</button>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="filter-bar" role="tablist" aria-label="Filtrar apontamentos por canal">
+        <button type="button" class="f-btn active" data-wfilter="all">Todos</button>
+        <button type="button" class="f-btn" data-wfilter="x">Twitter / X</button>
+        <button type="button" class="f-btn" data-wfilter="youtube">YouTube</button>
+        <button type="button" class="f-btn" data-wfilter="instagram">Instagram</button>
+        <button type="button" class="f-btn" data-wfilter="meta_ads">Meta Ads</button>
+        <button type="button" class="f-btn" data-wfilter="rss">RSS / Portais</button>
+      </div>
+    </div>
+
+    <div class="radar-table" id="watch-list"></div>
+  </main>
+
+  <!-- PÁGINA 4: FENCE JUMP (ESPIONAGEM PROFUNDA — MOTOR ISOLADO) -->
+  <main class="page-wrap hidden" id="page-fence-jump">
+    <div class="page-head">
+      <div>
+        <h1>Fence Jump — Espionagem Profunda</h1>
+        <p class="page-desc">Motor isolado de inteligência competitiva: anúncios ativos, estimativa calibrada de investimento em mídia paga, funis/LPs e dossiê completo por concorrente.</p>
+      </div>
+    </div>
+
+    <div class="manual-intake">
+      <div class="intake-head">
+        <span class="intake-title">Disparar espionagem de concorrente ou inspiração</span>
+        <span class="intake-sub" id="fj-mode-hint">Base isolada em <code>outputs/fence_jump/</code> — não mistura com a coleta diária do Radar.</span>
+      </div>
+      <form class="fj-form" id="fj-run-form">
+        <input type="text" id="fj-name" class="intake-input" placeholder="Nome do player / marca *" required />
+        <input type="text" id="fj-handle" class="intake-input" placeholder="@Instagram (opcional)" />
+        <input type="text" id="fj-domain" class="intake-input" placeholder="Domínio / LP (ex: site.com)" />
+        <input type="text" id="fj-youtube" class="intake-input" placeholder="@YouTube (opcional)" />
+        <input type="text" id="fj-queries" class="intake-input" placeholder="Termos Meta Ads (vírgula)" />
+        <button type="submit" class="btn btn-ink">Rodar Fence Jump</button>
+      </form>
+    </div>
+
+    <div class="radar-table" id="fj-list"></div>
+  </main>
+
+  <script>
+    const RADAR = [{"id": "yt_086af37eea53fa3911e1", "platform": "youtube", "media_type": "video", "source": "YT · Coin Bureau", "category": "crypto_breaking", "title": "Quem despejou o Bitcoin?", "summary": "Análise em vídeo: Quem despejou o Bitcoin?", "url": "https://www.youtube.com/watch?v=1JtzfWc1WA4", "vvs": 212.33, "outlier": 37.06, "views": 149218, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 149218, "is_trend": true, "age_h": 35.0, "convergence": 8, "action_tag": "🚀 OUTLIER 37.06x (REPLICAR FORMATO)", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Reel Breakdown + Thread X", "rec_preset": "#04 Palco Central Editorial", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Who DUMPED Bitcoin?"}, {"id": "rss_65357075d39734dfad7f", "platform": "rss", "media_type": "text", "source": "CoinDesk", "category": "crypto_breaking", "title": "IA da Anthropic encontra nova forma de atacar criptografia, mas não traz consequências 'no mundo real'", "summary": "A criadora do Claude diz que sua descoberta pode ter implicações para a criptografia futura, mas o ataque não consegue, na prática, quebrar sistemas usados hoje.", "url": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-ai-finds-new-way-to-attack-encryption-but-poses-no-real-world-consequences", "vvs": 166.94, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 0.3, "convergence": 7, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "VIP Black (Renda Fixa Cripto 8–15% USD) + Carteira Ideal (Proteção vs Real)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "SEGURO (Manual Autocustódia / VIP Black)", "title_original": "Anthropic's AI finds new way to attack encryption but poses no 'real-world' consequences"}, {"id": "yt_57ed8b00850803c480be", "platform": "youtube", "media_type": "video", "source": "YT · Coin Bureau", "category": "crypto_breaking", "title": "Como a Coreia do Norte rouba bilhões em cripto", "summary": "Análise em vídeo: Como a Coreia do Norte rouba bilhões em cripto", "url": "https://www.youtube.com/watch?v=IRGIZ397lRY", "vvs": 153.68, "outlier": 4.95, "views": 19943, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 19943, "is_trend": true, "age_h": 57.7, "convergence": 4, "action_tag": "🚀 OUTLIER 4.95x (REPLICAR FORMATO)", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Reel Breakdown + Thread X", "rec_preset": "#04 Palco Central Editorial", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "How North Korea STEALS Billions In Crypto."}, {"id": "rss_29f6c0df711419a76c9a", "platform": "rss", "media_type": "text", "source": "Decrypt", "category": "crypto_breaking", "title": "Pesquisadores de Bitcoin propõem assinaturas resistentes a quantum que preservam funcionalidades de carteiras", "summary": "Um novo esquema de assinatura permitiria aos usuários de Bitcoin monitorar fundos sem expor chaves de gasto e receber pagamentos com mais privacidade, ao custo de transações significativamente maiores na blockchain.", "url": "https://decrypt.co/384286/bitcoin-researchers-propose-quantum-resistant-signatures", "vvs": 129.91, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 0.3, "convergence": 8, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Bitcoin Researchers Propose Quantum-Resistant Signatures That Preserve Wallet Features"}, {"id": "rss_8d4e8dd2ac6fb4a832e3", "platform": "rss", "media_type": "text", "source": "CoinDesk", "category": "crypto_breaking", "title": "Comitê do Senado dos EUA avança indicados à CFTC para votação final", "summary": "A Commodity Futures Trading Commission está mais perto de deixar o status incomum de comissão de membro único, com uma votação de confirmação pendente para duas adições.", "url": "https://www.coindesk.com/policy/2026/11/30/u-s-senate-committee-advances-cftc-nominees-to-final-vote", "vvs": 123.18, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 0.5, "convergence": 4, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "U.S. Senate committee advances CFTC nominees to final vote"}, {"id": "rss_998dd8f776d247a3ccb8", "platform": "rss", "media_type": "text", "source": "CNBC Top News", "category": "macro_us", "title": "Futuros de ações sobem após S&P 500 registrar terceira perda mensal consecutiva: atualizações ao vivo", "summary": "Os mercados aguardam dados sobre vagas de emprego e pedidos da indústria.", "url": "https://www.cnbc.com/2026/11/30/stock-market-today-live-updates.html", "vvs": 117.54, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 0.2, "convergence": 4, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Leitura Institucional do Tasso (Ex-IBM / Fed / Liquidez Global) + BTC", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Stock futures rise after S&P 500 posts third straight monthly loss: Live updates"}, {"id": "rss_8f96852ae48ddd367266", "platform": "rss", "media_type": "text", "source": "The Block", "category": "crypto_breaking", "title": "Trump Media quita dívida de US$ 883,5 milhões com empréstimo lastreado em bitcoin enquanto tokens WLFI e TRUMP caem", "summary": "A Trump Media recomprou US$ 883,5 milhões em notas conversíveis com caixa e cerca de US$ 450 milhões em financiamento lastreado em bitcoin, deixando nenhuma pendente.", "url": "https://www.theblock.co/news/business/2026-11-30-trump-media-clears-883-5-million-debt-with-bitcoin-backed-loan-as-wlfi-and-trump-tokens-slide-448153", "vvs": 109.52, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 1.7, "convergence": 8, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Leitura Institucional do Tasso (Ex-IBM / Fed / Liquidez Global) + BTC", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Trump Media clears $883.5 million debt with bitcoin-backed loan as WLFI and TRUMP tokens slide"}, {"id": "rss_06a5fdcef8038d8e675b", "platform": "rss", "media_type": "text", "source": "Cointelegraph Global", "category": "crypto_breaking", "title": "USD1 recuperou sua paridade, mas clientes da Gate conseguirão receber seus tokens de volta no prazo?", "summary": "A Gate disse que os clientes poderiam receber seus USD1 de volta no dia seguinte à solicitação, mas o pool de empréstimos por trás de seu produto de rendimento quase não tem tokens restantes para saque.", "url": "https://cointelegraph.com/news/usd1-recovered-peg-can-gates-customers-get-tokens-back-time?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound", "vvs": 107.77, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 1.0, "convergence": 7, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Filtro de Receita Real (Ciclo 2026–27) + Planilha do Milhão (Grupo VIP)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "CARTEIRA (Diagnóstico Carteira Ideal)", "title_original": "USD1 recovered its peg, but can Gate’s customers get their tokens back on time?"}, {"id": "rss_63e7639910b2f76f0fb9", "platform": "rss", "media_type": "text", "source": "Cointelegraph Global", "category": "crypto_breaking", "title": "Mercado Bitcoin restaura mais serviços de negociação após hack de US$ 49 milhões", "summary": "A exchange brasileira relatou saques de clientes abaixo de 2% com a retomada dos saques em moeda fiduciária, enquanto saques de cripto para carteiras externas seguem suspensos.", "url": "https://cointelegraph.com/news/mercado-bitcoin-restores-trading-services-49m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound", "vvs": 105.38, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 1.1, "convergence": 8, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Mercado Bitcoin restores more trading services after $49M hack"}, {"id": "rss_9cf7abfabac9b6ae915e", "platform": "rss", "media_type": "text", "source": "Decrypt", "category": "crypto_breaking", "title": "Este chatbot de IA consegue processar prompts criptografados — mas ainda não compartilhe seus segredos com ele", "summary": "O novo chatbot da Belfort Labs usa criptografia totalmente homomórfica para processar dados sem descriptografá-los, embora sua prévia pública de pesquisa ainda não tenha as garantias de privacidade necessárias para lidar com informações pessoais sensíveis.", "url": "https://decrypt.co/384276/ai-chatbot-process-encrypted-prompts-dont-share-your-secrets", "vvs": 104.78, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 1.0, "convergence": 5, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Filtro de Receita Real (Ciclo 2026–27) + Planilha do Milhão (Grupo VIP)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "CARTEIRA (Diagnóstico Carteira Ideal)", "title_original": "This AI Chatbot Can Process Encrypted Prompts—But Don't Share Your Secrets With It Just Yet"}, {"id": "rss_e7fd8ab3fd4c019bfdd7", "platform": "rss", "media_type": "text", "source": "InfoMoney", "category": "macro_br", "title": "Bitcoin perde US$ 350 bilhões e tem pior mês desde a crise das criptomoedas de 2022", "summary": "Ian Maule/Bloomberg \" data-large-file=\"https://www.infomoney.com.br/wp-content/uploads/2026/07/460455595-3.jpg?fit=1280%2C853&quality=70&strip=all\" />Criptomoeda acumula queda de mais de 24% neste mês The post Bitcoin perde US$ 350 bilhões", "url": "https://www.infomoney.com.br/mercados/bitcoin-perde-us-350-bilhoes-e-tem-pior-mes-desde-a-crise-das-criptomoedas-de-2022/", "vvs": 95.76, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 0.7, "convergence": 8, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Bitcoin perde US$ 350 bilhões e tem pior mês desde a crise das criptomoedas de 2022"}, {"id": "yt_9bdaf496eba08d4b8994", "platform": "youtube", "media_type": "short", "source": "YT · Coin Bureau", "category": "crypto_breaking", "title": "Uma senha adivinhada expôs 190 mil usuários de cripto", "summary": "Análise em vídeo: Uma senha adivinhada expôs 190 mil usuários de cripto", "url": "https://www.youtube.com/shorts/nAwICivY2OE", "vvs": 95.37, "outlier": 0.19, "views": 766, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 766, "is_trend": true, "age_h": 2.7, "convergence": 4, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Reel / Short 9:16", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "One Guessed Password Exposed 190K Crypto Users"}, {"id": "rss_034524678e4d6a0b07da", "platform": "rss", "media_type": "text", "source": "MarketWatch Top Stories", "category": "macro_us", "title": "As ações vão subir em dezembro? O que a história mostra para Dow, S&P 500 e Nasdaq", "summary": "Dezembro costuma ser um bom mês para as ações, mas o S&P 500 caiu nos últimos dois dezembros — nunca recuou no mês por três anos consecutivos.", "url": "https://www.marketwatch.com/story/will-stocks-go-up-in-december-what-history-shows-for-the-dow-s-p-500-and-nasdaq-2dd8622a?mod=mw_rss_topstories", "vvs": 93.7, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 1.3, "convergence": 5, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Leitura Institucional do Tasso (Ex-IBM / Fed / Liquidez Global) + BTC", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Will stocks go up in December? What history shows for the Dow, S&P 500 and Nasdaq."}, {"id": "yt_5f01255b66de8ee7aeb5", "platform": "youtube", "media_type": "video", "source": "YT · Bankless", "category": "altcoins_defi", "title": "Nova defesa do Ethereum contra explorações de contratos inteligentes", "summary": "📣FEED RSS SPOTIFY PREMIUM | USE CÓDIGO: SPOTIFY24 https://bankless.cc/spotify-premium --- E se o DeFi pudesse impedir transações maliciosas antes de serem liquidadas? O fundador da Phylax, Odysseas Lamtzidis, e o cofundador da Gattaca, Kubi Mensah, juntam-se a David Hoffm", "url": "https://www.youtube.com/watch?v=ivjKcrht9wk", "vvs": 88.0, "outlier": 1.0, "views": 3518, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 3518, "is_trend": true, "age_h": 11.1, "convergence": 7, "action_tag": "🧵 THREAD / ROTEIRO ANALÍTICO", "fm_angle": "Filtro de Receita Real (Ciclo 2026–27) + Planilha do Milhão (Grupo VIP)", "rec_format": "Reel Breakdown + Thread X", "rec_preset": "#04 Palco Central Editorial", "rec_cta": "CARTEIRA (Diagnóstico Carteira Ideal)", "title_original": "Ethereum’s New Defense Against Smart Contract Exploits"}, {"id": "rss_315dcb280d52651451e3", "platform": "rss", "media_type": "text", "source": "Cointelegraph Global", "category": "crypto_breaking", "title": "Investidores liderados pela Galaxy compram US$ 103 milhões em tokens SKY para aliviar aperto de liquidez", "summary": "A venda de 3,2 bilhões de tokens SKY ajudou a quitar quase 93% da dívida devida pela empresa do cofundador da Sky, Rune Christensen, ao pool de empréstimos stUSDS.", "url": "https://cointelegraph.com/news/galaxy-leads-103m-sky-token-deal-to-repay-sky-co-founders-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound", "vvs": 85.85, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 1.5, "convergence": 4, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Galaxy-led investors buy $103M in SKY tokens to ease liquidity crunch"}, {"id": "rss_15e9e032e5f1f74119d9", "platform": "rss", "media_type": "text", "source": "CNBC Top News", "category": "macro_us", "title": "Juiz dos EUA adia execução de atirador de Fort Hood, Nidal Hasan", "summary": "O presidente Donald Trump aprovou em outubro a execução de Hasan por um pelotão de fuzilamento militar em Fort Hood, chamando-o de \"um homem muito mau e perverso.\"", "url": "https://www.cnbc.com/2026/11/30/us-judge-delays-execution-of-fort-hood-shooter-nidal-hasan.html", "vvs": 85.19, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 1.2, "convergence": 4, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Leitura Institucional do Tasso (Ex-IBM / Fed / Liquidez Global) + BTC", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "U.S. judge delays execution of Fort Hood shooter Nidal Hasan"}, {"id": "yt_f47cb09f6fd25d7b462d", "platform": "youtube", "media_type": "video", "source": "YT · Benjamin Cowen", "category": "macro_us", "title": "Ethereum: Dubious Speculation", "summary": "Into The Cryptoverse Premium BLACK Friday Sale (use discount code blackfriday for 50% off your 1st invoice): https://intothecryptoverse.com For inquiries and to subscribe to the monthly newsletter (free): https://www.benjamincowen.com/ Into", "url": "https://www.youtube.com/watch?v=MNuNpDbFXjI", "vvs": 85.17, "outlier": 1.46, "views": 147113, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 147113, "is_trend": true, "age_h": 55.3, "convergence": 5, "action_tag": "🧵 THREAD / ROTEIRO ANALÍTICO", "fm_angle": "Leitura Institucional do Tasso (Ex-IBM / Fed / Liquidez Global) + BTC", "rec_format": "Reel Breakdown + Thread X", "rec_preset": "#04 Palco Central Editorial", "rec_cta": "CARTEIRA (Diagnóstico Carteira Ideal)", "title_original": "Ethereum: Dubious Speculation"}, {"id": "rss_5a32e287682af9579278", "platform": "rss", "media_type": "text", "source": "CNBC Top News", "category": "macro_us", "title": "Escritório que venceu tarifas do 'dia da libertação' de Trump avalia processo contra novas taxas propostas", "summary": "\"Estamos analisando seriamente um desafio\" aos novos planos tarifários de Trump, disse a presidente e CEO do Liberty Justice Center, Sara Albrecht, à CNBC.", "url": "https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html", "vvs": 83.51, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 1.7, "convergence": 5, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Leitura Institucional do Tasso (Ex-IBM / Fed / Liquidez Global) + BTC", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties"}, {"id": "rss_41d7aa55c3d5eb054f67", "platform": "rss", "media_type": "text", "source": "CoinDesk", "category": "crypto_breaking", "title": "Claude da Anthropic descobre grande avanço em criptografia, mas pesquisadores dizem que Bitcoin e Ethereum estão seguros", "summary": "Um artigo produzido com o Claude da Anthropic foca em criptografia baseada em redes, uma defesa potencial contra computadores quânticos, mas não ameaça o Bitcoin, disseram pesquisadores.", "url": "https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe", "vvs": 83.31, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 3.1, "convergence": 8, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Filtro de Receita Real (Ciclo 2026–27) + Planilha do Milhão (Grupo VIP)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "CARTEIRA (Diagnóstico Carteira Ideal)", "title_original": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe"}, {"id": "rss_3f9392a85549a9862e7b", "platform": "rss", "media_type": "text", "source": "Decrypt", "category": "crypto_breaking", "title": "Jensen Huang sobrevive a escândalo de caso extraconjugal. Conselho da Nvidia pode não ter a mesma sorte", "summary": "A fabricante de chips estaria avaliando mudanças em seu conselho apenas uma semana após reconduzir seu CEO em meio a um escândalo envolvendo casos extraconjugais e preocupações de segurança nacional dos EUA sobre exportações de chips.", "url": "https://decrypt.co/384277/jensen-huang-affair-scandal-nvidia-board-could-lose-seats", "vvs": 83.19, "outlier": 1.0, "views": 0, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 0, "is_trend": true, "age_h": 1.4, "convergence": 4, "action_tag": "🔥 BREAKING / REAGIR AGORA", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Post X + Carrossel IG", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Jensen Huang Survived His Affair Scandal. Nvidia’s Board May Not Be So Lucky"}, {"id": "yt_f7b0db9ff056bb78cc0a", "platform": "youtube", "media_type": "video", "source": "YT · Benjamin Cowen", "category": "macro_us", "title": "Gold: Dubious Speculation", "summary": "Into The Cryptoverse Premium BLACK Friday Sale (use discount code blackfriday for 50% off your 1st invoice): https://intothecryptoverse.com For inquiries and to subscribe to the monthly newsletter (free): https://www.benjamincowen.com/ Merc", "url": "https://www.youtube.com/watch?v=81PqhlATQSo", "vvs": 72.26, "outlier": 1.17, "views": 117529, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 117529, "is_trend": true, "age_h": 33.5, "convergence": 4, "action_tag": "🧵 THREAD / ROTEIRO ANALÍTICO", "fm_angle": "Leitura Institucional do Tasso (Ex-IBM / Fed / Liquidez Global) + BTC", "rec_format": "Reel Breakdown + Thread X", "rec_preset": "#04 Palco Central Editorial", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Gold: Dubious Speculation"}, {"id": "yt_d2bd141974e8967993bb", "platform": "youtube", "media_type": "short", "source": "YT · Coin Bureau", "category": "crypto_breaking", "title": "Por que o ouro começou a cair repentinamente?", "summary": "Análise em vídeo: Por que o ouro começou a cair repentinamente?", "url": "https://www.youtube.com/shorts/yJyLWdyqaYI", "vvs": 66.1, "outlier": 1.0, "views": 4026, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 4026, "is_trend": true, "age_h": 31.7, "convergence": 4, "action_tag": "🧵 THREAD / ROTEIRO ANALÍTICO", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Reel / Short 9:16", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Why Gold Suddenly Started Falling?"}, {"id": "yt_1907c0d42d9422ad09d2", "platform": "youtube", "media_type": "short", "source": "YT · Coin Bureau", "category": "crypto_breaking", "title": "Japão se une para combater hackers de criptomoedas", "summary": "Análise em vídeo: Japão se une para combater hackers de criptomoedas", "url": "https://www.youtube.com/shorts/nyhYme4EpMk", "vvs": 59.07, "outlier": 0.75, "views": 3002, "likes": 0, "replies": 0, "shares": 0, "saves": 0, "perf_score": 3002, "is_trend": true, "age_h": 55.7, "convergence": 4, "action_tag": "🧵 THREAD / ROTEIRO ANALÍTICO", "fm_angle": "Setup Trade Monstruoso (EMA 20/50/100/200 + MA200, RSI, MACD, Gestão 1–2%)", "rec_format": "Reel / Short 9:16", "rec_preset": "#03 Notícias, Prints & Checklists", "rec_cta": "GORILA (GorilAI / Grupo VIP)", "title_original": "Japan Teams Up To Fight Crypto Hackers"}];
+    const INITIAL_QUEUE = [{"id": "pub-005-gta-trunk", "code": "005-TL-GTA-GLE-Trunk", "title": "Autocustódia — GTA VI Trunk Shot", "stage": "Pronto para Postar", "platform": "Instagram / Meta Ads", "format": "Reel 9:16 (13s)", "target_account": "A definir (teste criativo)", "preset": "GTA VI Cinematic Trunk Shot", "cta_keyword": "SEGURO", "next_owner": "Social Media", "missing_action": "Nada pendente — copiar legenda, subir vídeo final e marcar como Postado.", "asset_url": "https://xpnd.company/c/005-TL-GTA-GLE-Trunk.html", "design_notes": "Corte seco no Frame 0. Legenda em Chalet London / Outfit ExtraBold na y:62%. Drop musical no Take 2. Compliance aprovado.", "copy": "HOOK A: Zerei o jogo. Enchi o bolso. Final feliz.\nHOOK B: Ganhar dinheiro é a fase 1. A fase 2 quase ninguém passa.\nHOOK C: Você lutou anos para encher a mala. E deixa ela aberta?\n\nLEGENDA SUGERIDA:\nConstruir patrimônio dá trabalho. Proteger exige método.\nComente SEGURO aqui embaixo para receber o Manual Prático de Autocustódia direto no seu Direct."}, {"id": "pub-004-gta-cine", "code": "004-TL-GTA-Adventure-Cine", "title": "Autocustódia — Versão Cinematográfica Mala", "stage": "Em Produção", "platform": "Meta Ads / Reels", "format": "Vídeo Gravado 9:16", "target_account": "@tassolago", "preset": "#08 Tipografia Gigante & Recorte", "cta_keyword": "SEGURO", "next_owner": "Tasso Lago (Captação)", "missing_action": "Falta gravação dos 3 takes do A-roll (storyboard já aprovado em 01-pre-producao).", "asset_url": "https://xpnd.company/c/004-TL-GTA-Adventure-Cine.html", "design_notes": "Após receber o A-roll bruto, rodar Modo 2 do ad-creative-factory (FFmpeg Frame 0 + Relight + Preset #08).", "copy": "Storyboard e teleprompter travados em briefing-lock.json. Aguardando retorno do vídeo bruto para iniciar pós-produção."}, {"id": "pub-radar-x-001", "code": "RADAR-X-001", "title": "Liquidez Institucional vs Ruído de 15 Minutos", "stage": "Em Revisão", "platform": "Twitter / X", "format": "Thread Analítica (5 tweets)", "target_account": "@TassoLago", "preset": "#03 Notícias, Prints & Checklists", "cta_keyword": "TERMINAL", "next_owner": "Gabriel (Revisão Final)", "missing_action": "Falta validar tom dos tweets 3–5 e anexar print limpo do FM On-Chain Terminal no Tweet 2.", "asset_url": "", "design_notes": "Sem link no Tweet 1. Link apenas na resposta final com CTA para FM On-Chain Terminal.", "copy": "1/ O varejo olha preço de 15 minutos. O institucional olha liquidez, ETF e fluxo on-chain.\n\nEnquanto todo mundo entra em pânico com ruído de curto prazo, 3 dados mostram o que realmente está acontecendo agora (fio rápido):"}, {"id": "pub-radar-ig-002", "code": "RADAR-IG-002", "title": "Por que o Institucional Absorve Quedas no Bitcoin", "stage": "Aguardando Design", "platform": "Instagram", "format": "Carrossel (7 slides)", "target_account": "A definir", "preset": "#04 Palco Central Editorial", "cta_keyword": "CARTEIRA", "next_owner": "Design (Carrossel)", "missing_action": "Falta diagramar os 7 slides 1080×1350 no padrão visual do DESIGN.md da Financial Move.", "asset_url": "", "design_notes": "Capa limpa com contraste forte, fonte Inter, gráfico de fluxo ETF no slide 3 e CTA CARTEIRA no slide 7.", "copy": "SLIDE 1 (CAPA): Quem realmente compra quando o Bitcoin cai?\nSLIDE 2: O varejo vende no susto da manchete. O institucional olha liquidez de 12 meses.\nSLIDE 7 (CTA): Comente CARTEIRA para receber o diagnóstico gratuito da sua exposição."}, {"id": "pub-radar-yt-003", "code": "RADAR-YT-003", "title": "Análise Outlier Coin Bureau — Quem Derrubou o Bitcoin?", "stage": "Para Iniciar", "platform": "YouTube Shorts / Reels", "format": "Reel Breakdown 9:16 (45s)", "target_account": "A definir", "preset": "#02 Breakdown Viral (Mini-PiP + Setas)", "cta_keyword": "GORILA", "next_owner": "Social Media / IA (Roteiro)", "missing_action": "Falta rodar ad-creative-factory Modo 1 para gerar os 3 Hooks 5P e o teleprompter.", "asset_url": "", "design_notes": "Inspirado no outlier 36.9× do Coin Bureau captado no Radar. Usar Mini-PiP com dados de liquidação.", "copy": "Pauta aprovada a partir do Radar Multi-Canal. Próximo passo: redigir roteiro completo no tom do Tasso Lago."}];
+    const STAGES = ["Para Iniciar", "Em Produção", "Em Revisão", "Aguardando Design", "Pronto para Postar", "Postado"];
+    const INITIAL_WATCHLIST = [{"id": "x:watcherguru", "platform": "x", "platform_label": "Twitter / X", "handle": "@WatcherGuru", "name": "@WatcherGuru", "url": "https://x.com/WatcherGuru", "category": "crypto_breaking", "why": "Breaking news ultrarrápido de cripto e macro com altíssima velocidade de RTs.", "weight": 1.25, "raw": {"handle": "WatcherGuru", "category": "crypto_breaking", "weight": 1.25, "approx_followers": 3000000, "why": "Breaking news ultrarrápido de cripto e macro com altíssima velocidade de RTs."}}, {"id": "x:wublockchain", "platform": "x", "platform_label": "Twitter / X", "handle": "@WuBlockchain", "name": "@WuBlockchain", "url": "https://x.com/WuBlockchain", "category": "crypto_breaking", "why": "Cobertura asiática, exchanges, liquidez e notícias exclusivas institucionais.", "weight": 1.2, "raw": {"handle": "WuBlockchain", "category": "crypto_breaking", "weight": 1.2, "approx_followers": 500000, "why": "Cobertura asiática, exchanges, liquidez e notícias exclusivas institucionais."}}, {"id": "x:tier10k", "platform": "x", "platform_label": "Twitter / X", "handle": "@tier10k", "name": "@tier10k", "url": "https://x.com/tier10k", "category": "crypto_breaking", "why": "Manchetes de primeiro segundo (SEC, ETFs, macro) que movem preço na hora.", "weight": 1.3, "raw": {"handle": "tier10k", "category": "crypto_breaking", "weight": 1.3, "approx_followers": 400000, "why": "Manchetes de primeiro segundo (SEC, ETFs, macro) que movem preço na hora."}}, {"id": "x:coindesk", "platform": "x", "platform_label": "Twitter / X", "handle": "@CoinDesk", "name": "@CoinDesk", "url": "https://x.com/CoinDesk", "category": "crypto_breaking", "why": "Referência institucional global em cripto e regulação.", "weight": 1.0, "raw": {"handle": "CoinDesk", "category": "crypto_breaking", "weight": 1.0, "approx_followers": 3200000, "why": "Referência institucional global em cripto e regulação."}}, {"id": "x:cointelegraph", "platform": "x", "platform_label": "Twitter / X", "handle": "@Cointelegraph", "name": "@Cointelegraph", "url": "https://x.com/Cointelegraph", "category": "crypto_breaking", "why": "Volume alto de pautas de adoção, ETFs e altcoins.", "weight": 1.0, "raw": {"handle": "Cointelegraph", "category": "crypto_breaking", "weight": 1.0, "approx_followers": 2500000, "why": "Volume alto de pautas de adoção, ETFs e altcoins."}}, {"id": "x:theblockco", "platform": "x", "platform_label": "Twitter / X", "handle": "@TheBlockCo", "name": "@TheBlockCo", "url": "https://x.com/TheBlockCo", "category": "crypto_breaking", "why": "Dados de fluxo institucional, ETFs e infraestrutura Web3.", "weight": 1.15, "raw": {"handle": "TheBlockCo", "category": "crypto_breaking", "weight": 1.15, "approx_followers": 450000, "why": "Dados de fluxo institucional, ETFs e infraestrutura Web3."}}, {"id": "x:lookonchain", "platform": "x", "platform_label": "Twitter / X", "handle": "@lookonchain", "name": "@lookonchain", "url": "https://x.com/lookonchain", "category": "onchain_alpha", "why": "Movimentação de baleias, smart money e liquidações on-chain — ouro para storyboard.", "weight": 1.35, "raw": {"handle": "lookonchain", "category": "onchain_alpha", "weight": 1.35, "approx_followers": 600000, "why": "Movimentação de baleias, smart money e liquidações on-chain — ouro para storyboard."}}, {"id": "x:sentorahq", "platform": "x", "platform_label": "Twitter / X", "handle": "@SentoraHQ", "name": "@SentoraHQ", "url": "https://x.com/SentoraHQ", "category": "onchain_alpha", "why": "Métricas on-chain e saúde de rede (sucessora da IntoTheBlock).", "weight": 1.15, "raw": {"handle": "SentoraHQ", "category": "onchain_alpha", "weight": 1.15, "approx_followers": 100000, "why": "Métricas on-chain e saúde de rede (sucessora da IntoTheBlock)."}}, {"id": "x:kobeissiletter", "platform": "x", "platform_label": "Twitter / X", "handle": "@KobeissiLetter", "name": "@KobeissiLetter", "url": "https://x.com/KobeissiLetter", "category": "macro_us", "why": "Melhor formato de threads virais de mercado americano, Fed, juros e liquidez.", "weight": 1.35, "raw": {"handle": "KobeissiLetter", "category": "macro_us", "weight": 1.35, "approx_followers": 900000, "why": "Melhor formato de threads virais de mercado americano, Fed, juros e liquidez."}}, {"id": "x:deitaone", "platform": "x", "platform_label": "Twitter / X", "handle": "@DeItaone", "name": "@DeItaone", "url": "https://x.com/DeItaone", "category": "macro_us", "why": "Wire em tempo real de Wall Street, Fed, Trump, CPI, Payroll e geopolítica.", "weight": 1.25, "raw": {"handle": "DeItaone", "category": "macro_us", "weight": 1.25, "approx_followers": 850000, "why": "Wire em tempo real de Wall Street, Fed, Trump, CPI, Payroll e geopolítica."}}, {"id": "x:zerohedge", "platform": "x", "platform_label": "Twitter / X", "handle": "@zerohedge", "name": "@zerohedge", "url": "https://x.com/zerohedge", "category": "macro_us", "why": "Narrativas contrarian sobre dívida americana, dólar, juros e ativos de risco.", "weight": 1.1, "raw": {"handle": "zerohedge", "category": "macro_us", "weight": 1.1, "approx_followers": 2000000, "why": "Narrativas contrarian sobre dívida americana, dólar, juros e ativos de risco."}}, {"id": "x:firstsquawk", "platform": "x", "platform_label": "Twitter / X", "handle": "@firstsquawk", "name": "@firstsquawk", "url": "https://x.com/firstsquawk", "category": "macro_us", "why": "Alertas instantâneos de mercado americano e bancos centrais.", "weight": 1.15, "raw": {"handle": "firstsquawk", "category": "macro_us", "weight": 1.15, "approx_followers": 350000, "why": "Alertas instantâneos de mercado americano e bancos centrais."}}, {"id": "x:fedguy12", "platform": "x", "platform_label": "Twitter / X", "handle": "@fedguy12", "name": "@fedguy12", "url": "https://x.com/fedguy12", "category": "macro_us", "why": "Análise técnica profunda de liquidez do Fed e Tesouro americano.", "weight": 1.15, "raw": {"handle": "fedguy12", "category": "macro_us", "weight": 1.15, "approx_followers": 150000, "why": "Análise técnica profunda de liquidez do Fed e Tesouro americano."}}, {"id": "x:paradigmaedu", "platform": "x", "platform_label": "Twitter / X", "handle": "@ParadigmaEdu", "name": "@ParadigmaEdu", "url": "https://x.com/ParadigmaEdu", "category": "concorrentes_br", "why": "Concorrente direto BR (research + educação cripto) com forte presença opinativa no X.", "weight": 1.3, "raw": {"handle": "ParadigmaEdu", "category": "concorrentes_br", "weight": 1.3, "approx_followers": 60000, "why": "Concorrente direto BR (research + educação cripto) com forte presença opinativa no X."}}, {"id": "x:orlandooncrypto", "platform": "x", "platform_label": "Twitter / X", "handle": "@orlandooncrypto", "name": "@orlandooncrypto", "url": "https://x.com/orlandooncrypto", "category": "concorrentes_br", "why": "Analista/educador cripto BR ativo em análises diárias e narrativas de ciclo.", "weight": 1.2, "raw": {"handle": "orlandooncrypto", "category": "concorrentes_br", "weight": 1.2, "approx_followers": 40000, "why": "Analista/educador cripto BR ativo em análises diárias e narrativas de ciclo."}}, {"id": "x:castacrypto", "platform": "x", "platform_label": "Twitter / X", "handle": "@castacrypto", "name": "@castacrypto", "url": "https://x.com/castacrypto", "category": "concorrentes_br", "why": "Pautas de pagamentos globais, stablecoins, dólar e infraestrutura cripto BR.", "weight": 1.15, "raw": {"handle": "castacrypto", "category": "concorrentes_br", "weight": 1.15, "approx_followers": 30000, "why": "Pautas de pagamentos globais, stablecoins, dólar e infraestrutura cripto BR."}}, {"id": "x:bitnadaoficial", "platform": "x", "platform_label": "Twitter / X", "handle": "@bitnadaoficial", "name": "@bitnadaoficial", "url": "https://x.com/bitnadaoficial", "category": "concorrentes_br", "why": "Educador cripto BR relevante (BitNada) para mapear o que o varejo brasileiro consome.", "weight": 1.15, "raw": {"handle": "bitnadaoficial", "category": "concorrentes_br", "weight": 1.15, "approx_followers": 80000, "why": "Educador cripto BR relevante (BitNada) para mapear o que o varejo brasileiro consome."}}, {"id": "x:augustobackes", "platform": "x", "platform_label": "Twitter / X", "handle": "@AugustoBackes", "name": "@AugustoBackes", "url": "https://x.com/AugustoBackes", "category": "concorrentes_br", "why": "Trader/educador cripto BR focado em análise gráfica e ciclos de mercado.", "weight": 1.1, "raw": {"handle": "AugustoBackes", "category": "concorrentes_br", "weight": 1.1, "approx_followers": 100000, "why": "Trader/educador cripto BR focado em análise gráfica e ciclos de mercado."}}, {"id": "x:areabitcoin", "platform": "x", "platform_label": "Twitter / X", "handle": "@areabitcoin", "name": "@areabitcoin", "url": "https://x.com/areabitcoin", "category": "concorrentes_br", "why": "Escola focada em Bitcoin, autocustódia e proteção contra o Real.", "weight": 1.1, "raw": {"handle": "areabitcoin", "category": "concorrentes_br", "weight": 1.1, "approx_followers": 50000, "why": "Escola focada em Bitcoin, autocustódia e proteção contra o Real."}}, {"id": "x:criptomaniacos_", "platform": "x", "platform_label": "Twitter / X", "handle": "@criptomaniacos_", "name": "@criptomaniacos_", "url": "https://x.com/criptomaniacos_", "category": "concorrentes_br", "why": "Educação cripto e altseason no Brasil.", "weight": 1.1, "raw": {"handle": "criptomaniacos_", "category": "concorrentes_br", "weight": 1.1, "approx_followers": 80000, "why": "Educação cripto e altseason no Brasil."}}, {"id": "x:portaldobitcoin", "platform": "x", "platform_label": "Twitter / X", "handle": "@portaldobitcoin", "name": "@portaldobitcoin", "url": "https://x.com/portaldobitcoin", "category": "concorrentes_br", "why": "Termômetro editorial de notícias cripto no Brasil.", "weight": 1.0, "raw": {"handle": "portaldobitcoin", "category": "concorrentes_br", "weight": 1.0, "approx_followers": 96000, "why": "Termômetro editorial de notícias cripto no Brasil."}}, {"id": "x:livecoinsbr", "platform": "x", "platform_label": "Twitter / X", "handle": "@livecoinsBR", "name": "@livecoinsBR", "url": "https://x.com/livecoinsBR", "category": "concorrentes_br", "why": "Portal brasileiro rápido em regulação, Receita Federal, exchanges e Bitcoin.", "weight": 1.0, "raw": {"handle": "livecoinsBR", "category": "concorrentes_br", "weight": 1.0, "approx_followers": 44000, "why": "Portal brasileiro rápido em regulação, Receita Federal, exchanges e Bitcoin."}}, {"id": "x:criptofacil", "platform": "x", "platform_label": "Twitter / X", "handle": "@criptofacil", "name": "@criptofacil", "url": "https://x.com/criptofacil", "category": "concorrentes_br", "why": "Cobertura diária de mercado cripto em português.", "weight": 1.0, "raw": {"handle": "criptofacil", "category": "concorrentes_br", "weight": 1.0, "approx_followers": 50000, "why": "Cobertura diária de mercado cripto em português."}}, {"id": "youtube:@coinbureau", "platform": "youtube", "platform_label": "YouTube", "handle": "@CoinBureau", "name": "Coin Bureau", "url": "https://www.youtube.com/@CoinBureau", "category": "crypto_breaking", "why": "Referência global em estrutura de vídeos cripto e tendências macro.", "weight": 1.25, "raw": {"name": "Coin Bureau", "handle": "@CoinBureau", "channel_id": "UCqK_GSMbpiV8spgD3ZGloSw", "category": "crypto_breaking", "weight": 1.25, "why": "Referência global em estrutura de vídeos cripto e tendências macro."}}, {"id": "youtube:@intothecryptoverse", "platform": "youtube", "platform_label": "YouTube", "handle": "@intothecryptoverse", "name": "Benjamin Cowen", "url": "https://www.youtube.com/@intothecryptoverse", "category": "macro_us", "why": "Ciclos de Bitcoin, dominância, Fed e leitura quantitativa.", "weight": 1.25, "raw": {"name": "Benjamin Cowen", "handle": "@intothecryptoverse", "channel_id": "UCRvqjQPSeaWn-uEx-w0XOIg", "category": "macro_us", "weight": 1.25, "why": "Ciclos de Bitcoin, dominância, Fed e leitura quantitativa."}}, {"id": "youtube:@bankless", "platform": "youtube", "platform_label": "YouTube", "handle": "@Bankless", "name": "Bankless", "url": "https://www.youtube.com/@Bankless", "category": "altcoins_defi", "why": "Narrativas institucionais de Ethereum, DeFi, RWA e IA.", "weight": 1.15, "raw": {"name": "Bankless", "handle": "@Bankless", "channel_id": "UCAl9Ld79qaZxp9JzEOwd3aA", "category": "altcoins_defi", "weight": 1.15, "why": "Narrativas institucionais de Ethereum, DeFi, RWA e IA."}}, {"id": "youtube:@augustobackes", "platform": "youtube", "platform_label": "YouTube", "handle": "@AugustoBackes", "name": "Augusto Backes", "url": "https://www.youtube.com/@AugustoBackes", "category": "concorrentes_br", "why": "Concorrente BR de grande alcance em ciclos e trade cripto (resolvido via YOUTUBE_API_KEY).", "weight": 1.2, "raw": {"name": "Augusto Backes", "handle": "@AugustoBackes", "channel_id": "", "category": "concorrentes_br", "weight": 1.2, "why": "Concorrente BR de grande alcance em ciclos e trade cripto (resolvido via YOUTUBE_API_KEY)."}}, {"id": "youtube:@bitnada", "platform": "youtube", "platform_label": "YouTube", "handle": "@BitNada", "name": "BitNada", "url": "https://www.youtube.com/@BitNada", "category": "concorrentes_br", "why": "Termômetro de títulos e thumbnails que performam no varejo cripto BR.", "weight": 1.15, "raw": {"name": "BitNada", "handle": "@BitNada", "channel_id": "", "category": "concorrentes_br", "weight": 1.15, "why": "Termômetro de títulos e thumbnails que performam no varejo cripto BR."}}, {"id": "youtube:@areabitcoin", "platform": "youtube", "platform_label": "YouTube", "handle": "@AreaBitcoin", "name": "Area Bitcoin", "url": "https://www.youtube.com/@AreaBitcoin", "category": "concorrentes_br", "why": "Referência BR em Bitcoin, autocustódia e proteção contra o Real.", "weight": 1.15, "raw": {"name": "Area Bitcoin", "handle": "@AreaBitcoin", "channel_id": "", "category": "concorrentes_br", "weight": 1.15, "why": "Referência BR em Bitcoin, autocustódia e proteção contra o Real."}}, {"id": "youtube:@criptomaniacos", "platform": "youtube", "platform_label": "YouTube", "handle": "@Criptomaniacos", "name": "Criptomaniacos", "url": "https://www.youtube.com/@Criptomaniacos", "category": "concorrentes_br", "why": "Altcoins, ciclos e formatos de alta retenção no Brasil.", "weight": 1.1, "raw": {"name": "Criptomaniacos", "handle": "@Criptomaniacos", "channel_id": "", "category": "concorrentes_br", "weight": 1.1, "why": "Altcoins, ciclos e formatos de alta retenção no Brasil."}}, {"id": "instagram:paradigma.education", "platform": "instagram", "platform_label": "Instagram", "handle": "@paradigma.education", "name": "@paradigma.education", "url": "https://www.instagram.com/paradigma.education/", "category": "concorrentes_br", "why": "Research e Reels opinativos cripto no Brasil.", "weight": 1.3, "raw": {"handle": "paradigma.education", "category": "concorrentes_br", "weight": 1.3, "why": "Research e Reels opinativos cripto no Brasil."}}, {"id": "instagram:augustobackes", "platform": "instagram", "platform_label": "Instagram", "handle": "@augustobackes", "name": "@augustobackes", "url": "https://www.instagram.com/augustobackes/", "category": "concorrentes_br", "why": "Reels de ciclo cripto e ganchos de mercado no BR.", "weight": 1.2, "raw": {"handle": "augustobackes", "category": "concorrentes_br", "weight": 1.2, "why": "Reels de ciclo cripto e ganchos de mercado no BR."}}, {"id": "instagram:areabitcoin", "platform": "instagram", "platform_label": "Instagram", "handle": "@areabitcoin", "name": "@areabitcoin", "url": "https://www.instagram.com/areabitcoin/", "category": "concorrentes_br", "why": "Autocustódia, Bitcoin e proteção patrimonial.", "weight": 1.2, "raw": {"handle": "areabitcoin", "category": "concorrentes_br", "weight": 1.2, "why": "Autocustódia, Bitcoin e proteção patrimonial."}}, {"id": "instagram:criptomaniacosoficial", "platform": "instagram", "platform_label": "Instagram", "handle": "@criptomaniacosoficial", "name": "@criptomaniacosoficial", "url": "https://www.instagram.com/criptomaniacosoficial/", "category": "concorrentes_br", "why": "Formatos de alto alcance no público cripto BR.", "weight": 1.15, "raw": {"handle": "criptomaniacosoficial", "category": "concorrentes_br", "weight": 1.15, "why": "Formatos de alto alcance no público cripto BR."}}, {"id": "instagram:bitnada", "platform": "instagram", "platform_label": "Instagram", "handle": "@bitnada", "name": "@bitnada", "url": "https://www.instagram.com/bitnada/", "category": "concorrentes_br", "why": "Notícias rápidas e Reels diários de mercado.", "weight": 1.15, "raw": {"handle": "bitnada", "category": "concorrentes_br", "weight": 1.15, "why": "Notícias rápidas e Reels diários de mercado."}}, {"id": "meta_ads:autocustodia bitcoin", "platform": "meta_ads", "platform_label": "Meta Ads", "handle": "Busca: \"autocustodia bitcoin\" (BR)", "name": "autocustodia bitcoin", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=autocustodia bitcoin", "category": "ads_concorrentes", "why": "Monitoramento de anúncios ativos na Biblioteca de Anúncios (BR) para 'autocustodia bitcoin'.", "weight": 1.35, "raw": {"query": "autocustodia bitcoin", "country": "BR", "category": "ads_concorrentes", "weight": 1.35}}, {"id": "meta_ads:renda fixa cripto dolar", "platform": "meta_ads", "platform_label": "Meta Ads", "handle": "Busca: \"renda fixa cripto dolar\" (BR)", "name": "renda fixa cripto dolar", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=renda fixa cripto dolar", "category": "ads_concorrentes", "why": "Monitoramento de anúncios ativos na Biblioteca de Anúncios (BR) para 'renda fixa cripto dolar'.", "weight": 1.35, "raw": {"query": "renda fixa cripto dolar", "country": "BR", "category": "ads_concorrentes", "weight": 1.35}}, {"id": "meta_ads:trade criptomoedas sinais", "platform": "meta_ads", "platform_label": "Meta Ads", "handle": "Busca: \"trade criptomoedas sinais\" (BR)", "name": "trade criptomoedas sinais", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=trade criptomoedas sinais", "category": "ads_concorrentes", "why": "Monitoramento de anúncios ativos na Biblioteca de Anúncios (BR) para 'trade criptomoedas sinais'.", "weight": 1.25, "raw": {"query": "trade criptomoedas sinais", "country": "BR", "category": "ads_concorrentes", "weight": 1.25}}, {"id": "rss:coindesk", "platform": "rss", "platform_label": "RSS / Portal", "handle": "CoinDesk", "name": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss", "category": "crypto_breaking", "why": "Feed editorial automático (crypto_breaking) a custo $0.", "weight": 1.25, "raw": {"name": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss", "category": "crypto_breaking", "weight": 1.25}}, {"id": "rss:cointelegraph global", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Cointelegraph Global", "name": "Cointelegraph Global", "url": "https://cointelegraph.com/rss", "category": "crypto_breaking", "why": "Feed editorial automático (crypto_breaking) a custo $0.", "weight": 1.15, "raw": {"name": "Cointelegraph Global", "url": "https://cointelegraph.com/rss", "category": "crypto_breaking", "weight": 1.15}}, {"id": "rss:the block", "platform": "rss", "platform_label": "RSS / Portal", "handle": "The Block", "name": "The Block", "url": "https://www.theblock.co/rss.xml", "category": "crypto_breaking", "why": "Feed editorial automático (crypto_breaking) a custo $0.", "weight": 1.25, "raw": {"name": "The Block", "url": "https://www.theblock.co/rss.xml", "category": "crypto_breaking", "weight": 1.25}}, {"id": "rss:decrypt", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Decrypt", "name": "Decrypt", "url": "https://decrypt.co/feed", "category": "crypto_breaking", "why": "Feed editorial automático (crypto_breaking) a custo $0.", "weight": 1.1, "raw": {"name": "Decrypt", "url": "https://decrypt.co/feed", "category": "crypto_breaking", "weight": 1.1}}, {"id": "rss:federal reserve press", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Federal Reserve Press", "name": "Federal Reserve Press", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "category": "macro_us", "why": "Feed editorial automático (macro_us) a custo $0.", "weight": 1.4, "raw": {"name": "Federal Reserve Press", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "category": "macro_us", "weight": 1.4}}, {"id": "rss:cnbc top news", "platform": "rss", "platform_label": "RSS / Portal", "handle": "CNBC Top News", "name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "category": "macro_us", "why": "Feed editorial automático (macro_us) a custo $0.", "weight": 1.2, "raw": {"name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "category": "macro_us", "weight": 1.2}}, {"id": "rss:marketwatch top stories", "platform": "rss", "platform_label": "RSS / Portal", "handle": "MarketWatch Top Stories", "name": "MarketWatch Top Stories", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "category": "macro_us", "why": "Feed editorial automático (macro_us) a custo $0.", "weight": 1.2, "raw": {"name": "MarketWatch Top Stories", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "category": "macro_us", "weight": 1.2}}, {"id": "rss:infomoney", "platform": "rss", "platform_label": "RSS / Portal", "handle": "InfoMoney", "name": "InfoMoney", "url": "https://www.infomoney.com.br/feed/", "category": "macro_br", "why": "Feed editorial automático (macro_br) a custo $0.", "weight": 1.05, "raw": {"name": "InfoMoney", "url": "https://www.infomoney.com.br/feed/", "category": "macro_br", "weight": 1.05}}, {"id": "rss:portal do bitcoin", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Portal do Bitcoin", "name": "Portal do Bitcoin", "url": "https://portaldobitcoin.uol.com.br/feed/", "category": "concorrentes_br", "why": "Feed editorial automático (concorrentes_br) a custo $0.", "weight": 1.1, "raw": {"name": "Portal do Bitcoin", "url": "https://portaldobitcoin.uol.com.br/feed/", "category": "concorrentes_br", "weight": 1.1}}, {"id": "rss:livecoins", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Livecoins", "name": "Livecoins", "url": "https://livecoins.com.br/feed/", "category": "concorrentes_br", "why": "Feed editorial automático (concorrentes_br) a custo $0.", "weight": 1.1, "raw": {"name": "Livecoins", "url": "https://livecoins.com.br/feed/", "category": "concorrentes_br", "weight": 1.1}}, {"id": "rss:criptofacil", "platform": "rss", "platform_label": "RSS / Portal", "handle": "CriptoFacil", "name": "CriptoFacil", "url": "https://www.criptofacil.com/feed/", "category": "concorrentes_br", "why": "Feed editorial automático (concorrentes_br) a custo $0.", "weight": 1.05, "raw": {"name": "CriptoFacil", "url": "https://www.criptofacil.com/feed/", "category": "concorrentes_br", "weight": 1.05}}];
+    const INITIAL_SOURCES_CFG = {"target_account": "@TassoLago", "poll_windows_brt": ["07:30", "11:30", "15:30", "19:30"], "x_watchlist": [{"handle": "WatcherGuru", "category": "crypto_breaking", "weight": 1.25, "approx_followers": 3000000, "why": "Breaking news ultrarrápido de cripto e macro com altíssima velocidade de RTs."}, {"handle": "WuBlockchain", "category": "crypto_breaking", "weight": 1.2, "approx_followers": 500000, "why": "Cobertura asiática, exchanges, liquidez e notícias exclusivas institucionais."}, {"handle": "tier10k", "category": "crypto_breaking", "weight": 1.3, "approx_followers": 400000, "why": "Manchetes de primeiro segundo (SEC, ETFs, macro) que movem preço na hora."}, {"handle": "CoinDesk", "category": "crypto_breaking", "weight": 1.0, "approx_followers": 3200000, "why": "Referência institucional global em cripto e regulação."}, {"handle": "Cointelegraph", "category": "crypto_breaking", "weight": 1.0, "approx_followers": 2500000, "why": "Volume alto de pautas de adoção, ETFs e altcoins."}, {"handle": "TheBlockCo", "category": "crypto_breaking", "weight": 1.15, "approx_followers": 450000, "why": "Dados de fluxo institucional, ETFs e infraestrutura Web3."}, {"handle": "lookonchain", "category": "onchain_alpha", "weight": 1.35, "approx_followers": 600000, "why": "Movimentação de baleias, smart money e liquidações on-chain — ouro para storyboard."}, {"handle": "SentoraHQ", "category": "onchain_alpha", "weight": 1.15, "approx_followers": 100000, "why": "Métricas on-chain e saúde de rede (sucessora da IntoTheBlock)."}, {"handle": "KobeissiLetter", "category": "macro_us", "weight": 1.35, "approx_followers": 900000, "why": "Melhor formato de threads virais de mercado americano, Fed, juros e liquidez."}, {"handle": "DeItaone", "category": "macro_us", "weight": 1.25, "approx_followers": 850000, "why": "Wire em tempo real de Wall Street, Fed, Trump, CPI, Payroll e geopolítica."}, {"handle": "zerohedge", "category": "macro_us", "weight": 1.1, "approx_followers": 2000000, "why": "Narrativas contrarian sobre dívida americana, dólar, juros e ativos de risco."}, {"handle": "firstsquawk", "category": "macro_us", "weight": 1.15, "approx_followers": 350000, "why": "Alertas instantâneos de mercado americano e bancos centrais."}, {"handle": "fedguy12", "category": "macro_us", "weight": 1.15, "approx_followers": 150000, "why": "Análise técnica profunda de liquidez do Fed e Tesouro americano."}, {"handle": "ParadigmaEdu", "category": "concorrentes_br", "weight": 1.3, "approx_followers": 60000, "why": "Concorrente direto BR (research + educação cripto) com forte presença opinativa no X."}, {"handle": "orlandooncrypto", "category": "concorrentes_br", "weight": 1.2, "approx_followers": 40000, "why": "Analista/educador cripto BR ativo em análises diárias e narrativas de ciclo."}, {"handle": "castacrypto", "category": "concorrentes_br", "weight": 1.15, "approx_followers": 30000, "why": "Pautas de pagamentos globais, stablecoins, dólar e infraestrutura cripto BR."}, {"handle": "bitnadaoficial", "category": "concorrentes_br", "weight": 1.15, "approx_followers": 80000, "why": "Educador cripto BR relevante (BitNada) para mapear o que o varejo brasileiro consome."}, {"handle": "AugustoBackes", "category": "concorrentes_br", "weight": 1.1, "approx_followers": 100000, "why": "Trader/educador cripto BR focado em análise gráfica e ciclos de mercado."}, {"handle": "areabitcoin", "category": "concorrentes_br", "weight": 1.1, "approx_followers": 50000, "why": "Escola focada em Bitcoin, autocustódia e proteção contra o Real."}, {"handle": "criptomaniacos_", "category": "concorrentes_br", "weight": 1.1, "approx_followers": 80000, "why": "Educação cripto e altseason no Brasil."}, {"handle": "portaldobitcoin", "category": "concorrentes_br", "weight": 1.0, "approx_followers": 96000, "why": "Termômetro editorial de notícias cripto no Brasil."}, {"handle": "livecoinsBR", "category": "concorrentes_br", "weight": 1.0, "approx_followers": 44000, "why": "Portal brasileiro rápido em regulação, Receita Federal, exchanges e Bitcoin."}, {"handle": "criptofacil", "category": "concorrentes_br", "weight": 1.0, "approx_followers": 50000, "why": "Cobertura diária de mercado cripto em português."}], "rss_feeds": [{"name": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss", "category": "crypto_breaking", "weight": 1.25}, {"name": "Cointelegraph Global", "url": "https://cointelegraph.com/rss", "category": "crypto_breaking", "weight": 1.15}, {"name": "The Block", "url": "https://www.theblock.co/rss.xml", "category": "crypto_breaking", "weight": 1.25}, {"name": "Decrypt", "url": "https://decrypt.co/feed", "category": "crypto_breaking", "weight": 1.1}, {"name": "Federal Reserve Press", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "category": "macro_us", "weight": 1.4}, {"name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "category": "macro_us", "weight": 1.2}, {"name": "MarketWatch Top Stories", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "category": "macro_us", "weight": 1.2}, {"name": "InfoMoney", "url": "https://www.infomoney.com.br/feed/", "category": "macro_br", "weight": 1.05}, {"name": "Portal do Bitcoin", "url": "https://portaldobitcoin.uol.com.br/feed/", "category": "concorrentes_br", "weight": 1.1}, {"name": "Livecoins", "url": "https://livecoins.com.br/feed/", "category": "concorrentes_br", "weight": 1.1}, {"name": "CriptoFacil", "url": "https://www.criptofacil.com/feed/", "category": "concorrentes_br", "weight": 1.05}, {"name": "Financial Move Blog (Deduplicação)", "url": "https://financialmove.com.br/feed", "category": "proprio", "weight": 0.5}], "youtube_watchlist": [{"name": "Coin Bureau", "handle": "@CoinBureau", "channel_id": "UCqK_GSMbpiV8spgD3ZGloSw", "category": "crypto_breaking", "weight": 1.25, "why": "Referência global em estrutura de vídeos cripto e tendências macro."}, {"name": "Benjamin Cowen", "handle": "@intothecryptoverse", "channel_id": "UCRvqjQPSeaWn-uEx-w0XOIg", "category": "macro_us", "weight": 1.25, "why": "Ciclos de Bitcoin, dominância, Fed e leitura quantitativa."}, {"name": "Bankless", "handle": "@Bankless", "channel_id": "UCAl9Ld79qaZxp9JzEOwd3aA", "category": "altcoins_defi", "weight": 1.15, "why": "Narrativas institucionais de Ethereum, DeFi, RWA e IA."}, {"name": "Augusto Backes", "handle": "@AugustoBackes", "channel_id": "", "category": "concorrentes_br", "weight": 1.2, "why": "Concorrente BR de grande alcance em ciclos e trade cripto (resolvido via YOUTUBE_API_KEY)."}, {"name": "BitNada", "handle": "@BitNada", "channel_id": "", "category": "concorrentes_br", "weight": 1.15, "why": "Termômetro de títulos e thumbnails que performam no varejo cripto BR."}, {"name": "Area Bitcoin", "handle": "@AreaBitcoin", "channel_id": "", "category": "concorrentes_br", "weight": 1.15, "why": "Referência BR em Bitcoin, autocustódia e proteção contra o Real."}, {"name": "Criptomaniacos", "handle": "@Criptomaniacos", "channel_id": "", "category": "concorrentes_br", "weight": 1.1, "why": "Altcoins, ciclos e formatos de alta retenção no Brasil."}], "instagram_watchlist": [{"handle": "paradigma.education", "category": "concorrentes_br", "weight": 1.3, "why": "Research e Reels opinativos cripto no Brasil."}, {"handle": "augustobackes", "category": "concorrentes_br", "weight": 1.2, "why": "Reels de ciclo cripto e ganchos de mercado no BR."}, {"handle": "areabitcoin", "category": "concorrentes_br", "weight": 1.2, "why": "Autocustódia, Bitcoin e proteção patrimonial."}, {"handle": "criptomaniacosoficial", "category": "concorrentes_br", "weight": 1.15, "why": "Formatos de alto alcance no público cripto BR."}, {"handle": "bitnada", "category": "concorrentes_br", "weight": 1.15, "why": "Notícias rápidas e Reels diários de mercado."}], "meta_ads_watchlist": [{"query": "autocustodia bitcoin", "country": "BR", "category": "ads_concorrentes", "weight": 1.35}, {"query": "renda fixa cripto dolar", "country": "BR", "category": "ads_concorrentes", "weight": 1.35}, {"query": "trade criptomoedas sinais", "country": "BR", "category": "ads_concorrentes", "weight": 1.25}], "topic_pillars": {"bitcoin_ciclo_institucional": ["bitcoin", "btc", "etf", "blackrock", "ibit", "strategy", "microstrategy", "reserva", "halving", "treasury"], "macro_eua_fed_liquidez": ["fed", "fomc", "powell", "cpi", "pce", "payroll", "juros", "rate", "treasury", "nasdaq", "s&p", "sp500", "dolar", "dollar", "tariff", "trump"], "onchain_baleias_derivativos": ["liquidation", "liquidated", "liquidação", "whale", "baleia", "funding", "open interest", "etf inflow", "outflow", "hyperliquid", "bybit", "on-chain"], "altcoins_defi_rwa_ia": ["ethereum", "eth", "solana", "sol", "stablecoin", "defi", "rwa", "ai", "agent", "token", "layer", "yield"], "brasil_risco_protecao": ["brasil", "real", "brl", "selic", "lula", "receita", "imposto", "autocustodia", "autocustódia", "pix", "dolarizar", "inflação"]}};
+    const INITIAL_FJ = [{"id": "fj-exemplo-paradigma", "slug": "paradigma-education", "name": "Paradigma Education (Exemplo de Estrutura)", "handle": "@paradigma.education", "domain": "paradigma.education", "youtube": "@ParadigmaEducation", "niche": "Research & Educação Cripto BR", "status": "Pronto para rodar (Etapa 1B)", "snapshot_date": "Aguardando 1ª execução", "active_ads": 0, "estimated_spend_brl": "A estimar (calibrado CPM BR)", "funnels_count": 0, "top_angles": "Research institucional, macro, ciclos de Bitcoin e altcoins.", "dossier_url": "", "is_placeholder": true}];
+    const STAGE_STORAGE_KEY = "fm_ford_stages_v1";
+    const MANUAL_ITEMS_KEY = "fm_manual_intake_items_v1";
+    const WATCH_DELTA_KEY = "fm_watch_delta_v1";
+    const FJ_QUEUE_KEY = "fm_fj_queue_v1";
+
+    const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+    const ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+    const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+    function esc(s) {
+      const v = (s === 0 || s === false) ? String(s) : String(s || "");
+      return v.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+    }
+
+    function fmtNum(n) {
+      n = Number(n || 0);
+      if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + "K";
+      return String(n);
+    }
+
+    function copyWithMorph(btn, text, doneLabel) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = ICON_CHECK + " " + doneLabel;
+        setTimeout(() => { btn.innerHTML = orig; }, 1600);
+      });
+    }
+
+    function getStageOverrides() {
+      try { return JSON.parse(localStorage.getItem(STAGE_STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+
+    function setItemStage(id, newStage) {
+      const map = getStageOverrides();
+      map[id] = newStage;
+      localStorage.setItem(STAGE_STORAGE_KEY, JSON.stringify(map));
+      renderProduction();
+    }
+
+    function getManualItems() {
+      try { return JSON.parse(localStorage.getItem(MANUAL_ITEMS_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveManualItem(item) {
+      const list = getManualItems();
+      if (!list.some(x => x.id === item.id)) {
+        list.unshift(item);
+        localStorage.setItem(MANUAL_ITEMS_KEY, JSON.stringify(list));
+      }
+    }
+
+    function removeManualItem(id) {
+      const list = getManualItems().filter(x => x.id !== id);
+      localStorage.setItem(MANUAL_ITEMS_KEY, JSON.stringify(list));
+    }
+
+    function getSelectedRadarIds() {
+      const all = getQueueItems();
+      return new Set(all.filter(x => x.radar_source_id).map(x => x.radar_source_id));
+    }
+
+    async function toggleRadarToPreProd(it) {
+      const existing = getManualItems().find(x => x.radar_source_id === it.id);
+      if (existing) {
+        removeManualItem(existing.id);
+        renderRadar();
+        renderProduction();
+        return;
+      }
+      const code = "RADAR-" + String(it.platform || "FM").toUpperCase().slice(0, 2) + "-" + String(Date.now()).slice(-3);
+      const prodItem = {
+        id: "pre-" + it.id,
+        radar_source_id: it.id,
+        code,
+        title: it.title,
+        stage: "Para Iniciar",
+        platform: (PLAT_LABELS[it.platform] || it.platform) + " → FM",
+        format: it.rec_format || "Reel / Thread",
+        target_account: "A definir",
+        preset: it.rec_preset || "Validar no Cardápio",
+        cta_keyword: (it.rec_cta || "TERMINAL").split(" ")[0],
+        next_owner: "Agente IA (Pré-Produção FM)",
+        missing_action: "Reestruturar copy no tom do Tasso Lago, validar preset do Cardápio e definir layout/design.",
+        asset_url: it.url,
+        reverse_engineering: `Origem: ${it.source} (${it.platform}) · Outlier ${it.outlier || 1}× · Views ${it.views || 0} · Ângulo FM: ${it.fm_angle}`,
+        design_notes: `Adaptar referência para o padrão Financial Move (DESIGN.md). Preset sugerido: ${it.rec_preset}.`,
+        copy: `Referência selecionada do Radar Multi-Canal:\n${it.title}\n\nResumo: ${it.summary}\nLink: ${it.url}`
+      };
+      saveManualItem(prodItem);
+      if (isLocalServer) {
+        try {
+          await fetch("/api/queue-add", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(prodItem)
+          });
+        } catch {}
+      }
+      renderRadar();
+      renderProduction();
+    }
+
+    function updateRadarBatchBar() {
+      const selected = getManualItems().filter(x => x.radar_source_id);
+      const bar = document.getElementById("radar-batch-bar");
+      bar.classList.toggle("hidden", selected.length === 0);
+      if (selected.length > 0) {
+        document.getElementById("radar-batch-label").innerHTML =
+          `<strong>${selected.length}</strong> pauta(s) do Radar selecionada(s) para <strong>Pré-Produção</strong> (Etapa 1 da Linha de Produção).`;
+      }
+    }
+
+    function getQueueItems() {
+      const overrides = getStageOverrides();
+      const combined = [...getManualItems(), ...INITIAL_QUEUE];
+      return combined.map(item => ({
+        ...item,
+        stage: overrides[item.id] || item.stage || "Para Iniciar"
+      }));
+    }
+
+    /* Page Routing (#radar | #producao | #apontamentos | #fence-jump) */
+    function switchPage(page) {
+      const valid = ["radar", "producao", "apontamentos", "fence-jump"];
+      const target = valid.includes(page) ? page : "radar";
+      valid.forEach(p => {
+        document.getElementById("page-" + p).classList.toggle("hidden", p !== target);
+      });
+      document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === target));
+      if (window.location.hash !== "#" + target) {
+        history.replaceState(null, "", "#" + target);
+      }
+    }
+
+    document.querySelectorAll("[data-page]").forEach(btn => {
+      btn.addEventListener("click", () => switchPage(btn.dataset.page));
+    });
+
+    /* PAGE 1: RADAR */
+    let rFilter = "all";
+    let kwFilter = "";
+    let searchQuery = "";
+
+    function renderRadar() {
+      const el = document.getElementById("radar-list");
+      let filtered = RADAR.filter(it => {
+        if (kwFilter) {
+          const hay = `${it.title} ${it.summary}`.toLowerCase();
+          if (!hay.includes(kwFilter.toLowerCase())) return false;
+        }
+        if (searchQuery) {
+          const hay = `${it.title} ${it.summary} ${it.source} ${it.fm_angle}`.toLowerCase();
+          if (!hay.includes(searchQuery.toLowerCase())) return false;
+        }
+        if (rFilter === "all" || rFilter === "top_perf") return true;
+        if (rFilter === "trends") return Boolean(it.is_trend);
+        if (rFilter === "outliers") return Number(it.outlier || 1) >= 1.5;
+        return it.platform === rFilter;
+      });
+
+      if (rFilter === "top_perf") {
+        filtered = [...filtered].sort((a, b) => Number(b.perf_score || 0) - Number(a.perf_score || 0));
+      }
+
+      document.getElementById("nav-r-cnt").textContent = RADAR.length;
+
+      if (!filtered.length) {
+        el.innerHTML = '<div class="empty-state">Nenhum sinal encontrado para este filtro. Se este canal ainda não estiver ativo, conecte a respectiva chave no <code>radar-conteudo/.env</code>.</div>';
+        return;
+      }
+
+      const selectedSet = getSelectedRadarIds();
+      updateRadarBatchBar();
+
+      el.innerHTML = filtered.map((it, idx) => {
+        const isSel = selectedSet.has(it.id);
+        const outlier = Number(it.outlier || 1);
+        const outlierHtml = outlier >= 1.5 ? `<span class="outlier-pill">${outlier.toFixed(1)}×</span>` : "";
+        const trendHtml = it.is_trend ? `<span class="trend-pill">Trend</span>` : "";
+        const metricBits = [];
+        if (it.views) metricBits.push(`<span>${fmtNum(it.views)} views</span>`);
+        if (it.likes) metricBits.push(`<span>${fmtNum(it.likes)} likes</span>`);
+        if (it.replies) metricBits.push(`<span>${fmtNum(it.replies)} com.</span>`);
+        if (it.shares) metricBits.push(`<span>${fmtNum(it.shares)} shares</span>`);
+        if (it.saves) metricBits.push(`<span>${fmtNum(it.saves)} salv.</span>`);
+        metricBits.push(`<span>VVS ${esc(it.vvs)}</span>`);
+        metricBits.push(`<span>${esc(it.age_h)}h</span>`);
+        return `
+          <article class="radar-row">
+            <div class="r-chan">
+              <span class="r-plat-label">${esc(it.platform)} · ${esc(it.media_type)}</span>
+              <span class="r-source-name">${esc(it.source)}</span>
+              <div class="r-metrics-col">
+                ${outlierHtml}
+                ${trendHtml}
+                ${metricBits.join("")}
+              </div>
+            </div>
+            <div class="r-main">
+              <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
+              <p class="r-summary">${esc(it.summary)}</p>
+            </div>
+            <div class="r-routing">
+              <span><strong>Ângulo:</strong> ${esc(it.fm_angle)}</span>
+              <span class="r-preset">${esc(it.rec_format)} · ${esc(it.rec_preset)} · CTA ${esc(it.rec_cta)}</span>
+            </div>
+            <div class="r-actions">
+              <a class="btn btn-quiet" href="${esc(it.url)}" target="_blank" rel="noopener">${ICON_EXT} Original</a>
+              <button type="button" class="btn" data-copy-r="${idx}">${ICON_COPY} Eng. Reversa</button>
+              <button type="button" class="btn ${isSel ? "btn-selected" : "btn-ink"}" data-preprod-r="${idx}">${isSel ? ICON_CHECK + " Na Esteira" : ICON_PLUS + " Pré-Produção"}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      el.querySelectorAll("[data-preprod-r]").forEach(btn => {
+        const it = filtered[Number(btn.dataset.preprodR)];
+        btn.addEventListener("click", () => toggleRadarToPreProd(it));
+      });
+
+      el.querySelectorAll("[data-copy-r]").forEach(btn => {
+        const it = filtered[Number(btn.dataset.copyR)];
+        const briefing = [
+          "Ative fm-radar-intel + viral-motion-clone para fazer ENGENHARIA REVERSA e preparar replicação para Financial Move:",
+          `- Origem: ${it.source} (${it.platform})`,
+          `- Título (PT-BR): ${it.title}`,
+          `- Link original: ${it.url}`,
+          `- Performance: Views=${it.views || 0}, Likes=${it.likes || 0}, Shares=${it.shares || 0}, Salvamentos=${it.saves || 0}, Outlier=${it.outlier || 1}x`,
+          `- Ângulo Financial Move: ${it.fm_angle}`,
+          `- Formato sugerido: ${it.rec_format} | Preset inicial: ${it.rec_preset} | CTA: ${it.rec_cta}`,
+          "Entregue: (1) Engenharia reversa ponto a ponto (Hook 0-3s, retenção, estrutura de copy, ritmo e CTA); (2) Validação no Cardápio Viral Motion Clone (se encaixa em um dos 51 presets ou se devemos criar um NOVO PRESET); (3) Passo a passo de replicação no tom do Tasso Lago e inclusão na Linha de Produção (fila-publicacao.json)."
+        ].join("\n");
+        btn.addEventListener("click", () => copyWithMorph(btn, briefing, "Prompt copiado"));
+      });
+    }
+
+    document.querySelectorAll("[data-rfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-rfilter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        rFilter = btn.dataset.rfilter;
+        renderRadar();
+      });
+    });
+
+    document.querySelectorAll("[data-kw]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const w = btn.dataset.kw;
+        if (kwFilter === w) {
+          kwFilter = "";
+          btn.classList.remove("active");
+        } else {
+          kwFilter = w;
+          document.querySelectorAll("[data-kw]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        }
+        renderRadar();
+      });
+    });
+
+    document.getElementById("radar-search").addEventListener("input", e => {
+      searchQuery = e.target.value || "";
+      renderRadar();
+    });
+
+    document.getElementById("btn-go-prod-line").addEventListener("click", () => {
+      stageFilter = "Para Iniciar";
+      renderProduction();
+      switchPage("producao");
+    });
+
+    document.getElementById("btn-copy-batch-prod").addEventListener("click", e => {
+      const selected = getManualItems().filter(x => x.radar_source_id);
+      const lines = [
+        "Ative fm-radar-intel + ad-creative-factory para reestruturar estas pautas selecionadas do Radar no padrão Financial Move (copy no tom do Tasso Lago, validação de preset do Cardápio e atualização da Linha de Produção):"
+      ];
+      selected.forEach((it, i) => {
+        lines.push(`${i + 1}. [${it.format}] ${it.title} | Preset: ${it.preset} | CTA: ${it.cta_keyword} | Link: ${it.asset_url}`);
+      });
+      copyWithMorph(e.currentTarget, lines.join("\n"), "Lote copiado");
+    });
+
+    /* PAGE 2: LINHA DE PRODUÇÃO */
+    let stageFilter = "all";
+    let prodView = "list";
+
+    function renderDots(stageIdx) {
+      return '<span class="step-dots" aria-label="Progresso na esteira">' + STAGES.map((_, i) => {
+        let cls = "step-dot";
+        if (stageIdx === STAGES.length - 1) cls += " done";
+        else if (i < stageIdx) cls += " filled";
+        else if (i === stageIdx) cls += " current";
+        return `<span class="${cls}"></span>`;
+      }).join("") + "</span>";
+    }
+
+    function renderProduction() {
+      const items = getQueueItems();
+      document.getElementById("nav-p-cnt").textContent = items.length;
+
+      // Render Henry Ford Stepper
+      const stepper = document.getElementById("ford-stepper");
+      stepper.innerHTML = STAGES.map((st, idx) => {
+        const cnt = items.filter(it => it.stage === st).length;
+        const active = stageFilter === st ? "active" : "";
+        return `
+          <button type="button" class="stage-step ${active}" data-step="${esc(st)}">
+            <span class="stage-step-top"><span>ETAPA ${idx + 1}</span></span>
+            <span class="stage-step-num">${cnt}</span>
+            <span class="stage-step-name">${esc(st)}</span>
+          </button>
+        `;
+      }).join("");
+
+      stepper.querySelectorAll("[data-step]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stageFilter = stageFilter === btn.dataset.step ? "all" : btn.dataset.step;
+          document.querySelector("[data-sfilter='all']").classList.toggle("active", stageFilter === "all");
+          renderProduction();
+        });
+      });
+
+      const listEl = document.getElementById("prod-list");
+      const boardEl = document.getElementById("prod-board");
+      listEl.classList.toggle("hidden", prodView !== "list");
+      boardEl.classList.toggle("hidden", prodView !== "board");
+
+      const filtered = stageFilter === "all" ? items : items.filter(it => it.stage === stageFilter);
+
+      if (prodView === "list") {
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="empty-state">Nenhuma peça neste estágio da esteira.</div>';
+          return;
+        }
+        listEl.innerHTML = filtered.map((item, idx) => {
+          const sIdx = Math.max(0, STAGES.indexOf(item.stage));
+          const nextStage = sIdx < STAGES.length - 1 ? STAGES[sIdx + 1] : null;
+          const isDone = item.stage === "Postado";
+          const assetBtn = item.asset_url
+            ? `<a class="btn" href="${esc(item.asset_url)}" target="_blank" rel="noopener">${ICON_EXT} Storyboard / Asset</a>`
+            : "";
+          const options = STAGES.map(st => `<option value="${esc(st)}" ${st === item.stage ? "selected" : ""}>${esc(st)}</option>`).join("");
+          return `
+            <article class="prod-item ${isDone ? "is-done" : ""}">
+              <div>
+                <div class="p-head-row">
+                  <span class="stage-badge sb-${sIdx}">${esc(item.stage)}</span>
+                  ${renderDots(sIdx)}
+                  <span class="p-plat">${esc(item.platform)} · ${esc(item.format)}</span>
+                </div>
+                <h3 class="p-title">
+                  ${item.code && item.title && item.title !== item.code ? `<span class="p-code">${esc(item.code)}</span>` : ""}${esc(item.title || item.code)}
+                </h3>
+                <div class="p-specs">
+                  <span><strong>Conta</strong>${esc(item.target_account || "A definir")}</span>
+                  <span><strong>Preset</strong>${esc(item.preset || "Livre")}</span>
+                  <span><strong>CTA</strong>${esc(item.cta_keyword || "—")}</span>
+                </div>
+                ${item.reverse_engineering ? `<div class="re-box"><strong>Engenharia Reversa:</strong> ${esc(item.reverse_engineering)}</div>` : ""}
+                <div class="copy-sheet">${esc(item.copy)}</div>
+                ${item.design_notes ? `<p class="design-note"><strong>Direção de design e corte:</strong> ${esc(item.design_notes)}</p>` : ""}
+              </div>
+
+              <div class="ops-panel">
+                <div class="ops-row">
+                  <span class="ops-label">Próximo responsável</span>
+                  <span class="ops-val">${esc(item.next_owner || "Social Media")}</span>
+                </div>
+                <div class="ops-row">
+                  <span class="ops-label">O que está faltando</span>
+                  <span class="ops-missing">${esc(item.missing_action || "Sem pendências registradas.")}</span>
+                </div>
+                <div class="ops-row">
+                  <label class="ops-label" for="sel-${idx}">Estágio atual</label>
+                  <select id="sel-${idx}" class="stage-select" data-stage-sel="${esc(item.id)}">${options}</select>
+                </div>
+                <div class="ops-actions">
+                  <button type="button" class="btn btn-ink" data-copy-p="${idx}">${ICON_COPY} Copiar copy</button>
+                  ${assetBtn}
+                  ${nextStage ? `<button type="button" class="btn" data-adv-p="${esc(item.id)}" data-next="${esc(nextStage)}">Avançar: ${esc(nextStage)} ${ICON_ARROW}</button>` : ""}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-copy-p]").forEach(btn => {
+          const item = filtered[Number(btn.dataset.copyP)];
+          btn.addEventListener("click", () => copyWithMorph(btn, item.copy || "", "Copiado"));
+        });
+        listEl.querySelectorAll("[data-stage-sel]").forEach(sel => {
+          sel.addEventListener("change", () => setItemStage(sel.dataset.stageSel, sel.value));
+        });
+        listEl.querySelectorAll("[data-adv-p]").forEach(btn => {
+          btn.addEventListener("click", () => setItemStage(btn.dataset.advP, btn.dataset.next));
+        });
+      } else {
+        boardEl.innerHTML = STAGES.map((st, sIdx) => {
+          const colItems = items.filter(it => it.stage === st);
+          const cards = colItems.length
+            ? colItems.map(it => `
+                <div class="board-card">
+                  <div class="board-card-meta">${esc(it.code || "")} · ${esc(it.platform)}</div>
+                  <div class="board-card-title">${esc(it.title || it.code)}</div>
+                  <div class="board-card-owner">Resp.: ${esc(it.next_owner || "—")}</div>
+                  <div class="board-card-missing">${esc(it.missing_action || "")}</div>
+                </div>
+              `).join("")
+            : '<div class="board-card-meta">Sem itens</div>';
+          return `
+            <div class="board-col">
+              <div class="board-col-head">
+                <span>${esc(st)}</span>
+                <span class="nav-cnt">${colItems.length}</span>
+              </div>
+              ${cards}
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    document.querySelector("[data-sfilter='all']").addEventListener("click", e => {
+      stageFilter = "all";
+      e.target.classList.add("active");
+      renderProduction();
+    });
+
+    document.querySelectorAll("[data-pview]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-pview]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        prodView = btn.dataset.pview;
+        renderProduction();
+      });
+    });
+
+    document.getElementById("manual-intake-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const urlInput = document.getElementById("manual-url");
+      const fmtInput = document.getElementById("manual-format");
+      const noteInput = document.getElementById("manual-note");
+      const url = (urlInput.value || "").trim();
+      if (!url) return;
+      const fmt = fmtInput.value;
+      const note = (noteInput.value || "").trim();
+      const platform = url.includes("instagram") ? "Instagram" : (url.includes("youtu") ? "YouTube" : (url.includes("x.com") || url.includes("twitter") ? "Twitter / X" : (url.includes("facebook.com/ads") ? "Meta Ads" : "Referência Web")));
+      const code = "MANUAL-" + String(Date.now()).slice(-4);
+      const item = {
+        id: "manual-" + Date.now(),
+        code,
+        title: note ? `Referência Manual: ${note}` : `Referência Manual (${platform})`,
+        stage: "Para Iniciar",
+        platform,
+        format: fmt,
+        target_account: "A definir",
+        preset: "Validar no Cardápio (ou criar novo)",
+        cta_keyword: "A definir",
+        next_owner: "Agente IA (Engenharia Reversa)",
+        missing_action: "Colar comando copiado no Antigravity para engenharia reversa ponto a ponto (copy, estrutura, hook e preset).",
+        asset_url: url,
+        design_notes: note || "Referência adicionada manualmente pela equipe.",
+        copy: `Link ingerido manualmente: ${url}\nAguardando análise de engenharia reversa.`
+      };
+      saveManualItem(item);
+      const cmd = [
+        "Ative fm-radar-intel + viral-motion-clone para fazer ENGENHARIA REVERSA COMPLETA desta referência manual:",
+        `- Link: ${url}`,
+        `- Plataforma detectada: ${platform} | Formato alvo: ${fmt}`,
+        note ? `- Observação da equipe: ${note}` : "",
+        "Entregue ponto a ponto: (1) Mecanismo do Hook (0-3s), estrutura da copy, ritmo e CTA; (2) Em qual dos 51 presets do Cardápio Viral Motion Clone se encaixa — ou se devemos criar um NOVO PRESET; (3) Passo a passo para replicar no tom do Tasso Lago e atualizar este item em fila-publicacao.json + painel."
+      ].filter(Boolean).join("\n");
+      const submitBtn = e.target.querySelector("button[type='submit']");
+      copyWithMorph(submitBtn, cmd, "Adicionado e comando copiado");
+      urlInput.value = "";
+      noteInput.value = "";
+      renderProduction();
+    });
+
+    /* PAGE 3: APONTAMENTOS (WATCHLIST + SYNC) */
+    let wFilter = "all";
+    let wSearch = "";
+    let isLocalServer = false;
+
+    const PLAT_LABELS = {
+      x: "Twitter / X",
+      youtube: "YouTube",
+      instagram: "Instagram",
+      meta_ads: "Meta Ads",
+      rss: "RSS / Portal"
+    };
+
+    const CAT_LABELS = {
+      concorrentes_br: "Concorrentes BR",
+      crypto_breaking: "Cripto Breaking",
+      onchain_alpha: "On-Chain Alpha",
+      macro_us: "Macro EUA / Global",
+      macro_br: "Macro Brasil",
+      altcoins_defi: "Altcoins & DeFi",
+      empresas_estrategia: "Empresas & Estratégia",
+      ads_concorrentes: "Ads Concorrentes"
+    };
+
+    function getWatchDelta() {
+      try { return JSON.parse(localStorage.getItem(WATCH_DELTA_KEY) || '{"added":[],"removed":[]}'); }
+      catch { return { added: [], removed: [] }; }
+    }
+
+    function saveWatchDelta(delta) {
+      localStorage.setItem(WATCH_DELTA_KEY, JSON.stringify(delta));
+    }
+
+    function buildUpdatedSourcesCfg() {
+      const cfg = JSON.parse(JSON.stringify(INITIAL_SOURCES_CFG || {}));
+      const delta = getWatchDelta();
+      const removedSet = new Set(delta.removed || []);
+
+      const filterById = (arr, prefix, keyFn) => (arr || []).filter(item => !removedSet.has(prefix + ":" + keyFn(item).toLowerCase()));
+      cfg.x_watchlist = filterById(cfg.x_watchlist, "x", a => String(a.handle || "").replace(/^@/, ""));
+      cfg.youtube_watchlist = filterById(cfg.youtube_watchlist, "youtube", c => String(c.handle || c.channel_id || c.name || ""));
+      cfg.instagram_watchlist = filterById(cfg.instagram_watchlist, "instagram", a => String(a.handle || "").replace(/^@/, ""));
+      cfg.meta_ads_watchlist = filterById(cfg.meta_ads_watchlist, "meta_ads", a => String(a.query || ""));
+      cfg.rss_feeds = (cfg.rss_feeds || []).filter(f => !removedSet.has("rss:" + String(f.name || "").toLowerCase()));
+
+      for (const a of (delta.added || [])) {
+        const clean = String(a.handle || "").replace(/^@/, "").trim();
+        if (a.platform === "x") {
+          cfg.x_watchlist.push({ handle: clean, category: a.category, weight: 1.2, approx_followers: 50000, why: a.why });
+        } else if (a.platform === "youtube") {
+          cfg.youtube_watchlist.push({ name: clean, handle: "@" + clean, channel_id: "", category: a.category, weight: 1.2, why: a.why });
+        } else if (a.platform === "instagram") {
+          cfg.instagram_watchlist.push({ handle: clean, category: a.category, weight: 1.2, why: a.why });
+        } else if (a.platform === "meta_ads") {
+          cfg.meta_ads_watchlist.push({ query: clean, country: "BR", category: a.category, weight: 1.3 });
+        } else if (a.platform === "rss") {
+          cfg.rss_feeds.push({ name: clean, url: a.url || clean, category: a.category, weight: 1.1 });
+        }
+      }
+      return cfg;
+    }
+
+    async function maybeAutoSyncLocal() {
+      if (!isLocalServer) return;
+      try {
+        const updated = buildUpdatedSourcesCfg();
+        const res = await fetch("/api/watchlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updated)
+        });
+        if (res.ok) {
+          document.getElementById("watch-sync-hint").textContent = "Sincronizado automaticamente em radar-conteudo/config/sources.json.";
+        }
+      } catch {}
+    }
+
+    function renderWatchlist() {
+      const delta = getWatchDelta();
+      const removedSet = new Set(delta.removed || []);
+      const combined = [...(delta.added || []), ...INITIAL_WATCHLIST];
+      const activeCount = combined.filter(r => !removedSet.has(r.id)).length;
+      document.getElementById("nav-w-cnt").textContent = activeCount;
+
+      const banner = document.getElementById("watch-sync-banner");
+      const hasChanges = (delta.added || []).length > 0 || (delta.removed || []).length > 0;
+      banner.classList.toggle("hidden", !hasChanges || isLocalServer);
+      if (hasChanges) {
+        document.getElementById("watch-sync-summary").textContent =
+          `Alterações pendentes para sincronizar no motor: +${(delta.added || []).length} adicionado(s), -${(delta.removed || []).length} removido(s).`;
+      }
+
+      const filtered = combined.filter(r => {
+        if (wFilter !== "all" && r.platform !== wFilter) return false;
+        if (wSearch) {
+          const hay = `${r.handle} ${r.name} ${r.why} ${r.category}`.toLowerCase();
+          if (!hay.includes(wSearch.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      const el = document.getElementById("watch-list");
+      if (!filtered.length) {
+        el.innerHTML = '<div class="empty-state">Nenhum apontamento encontrado neste filtro.</div>';
+        return;
+      }
+
+      el.innerHTML = filtered.map(r => {
+        const isRemoved = removedSet.has(r.id);
+        const catLabel = CAT_LABELS[r.category] || r.category;
+        return `
+          <article class="watch-row ${isRemoved ? "is-removed" : ""}">
+            <div>
+              <div class="r-plat-label">${esc(r.platform_label || PLAT_LABELS[r.platform] || r.platform)}</div>
+              <div class="watch-cat">${esc(catLabel)}</div>
+            </div>
+            <div>
+              <a class="watch-handle" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.handle)}</a>
+              ${r.name && r.name !== r.handle ? `<div class="watch-cat">${esc(r.name)}</div>` : ""}
+            </div>
+            <div class="watch-why">${esc(r.why)}</div>
+            <div class="action-row">
+              <button type="button" class="btn btn-quiet" data-wspy="${esc(r.id)}">Espionar</button>
+              <button type="button" class="btn btn-quiet" data-wtoggle="${esc(r.id)}">${isRemoved ? "Restaurar" : "Remover"}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      el.querySelectorAll("[data-wspy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const r = filtered.find(x => x.id === btn.dataset.wspy);
+          if (!r) return;
+          document.getElementById("fj-name").value = (r.name || r.handle || "").replace(/^@/, "");
+          document.getElementById("fj-handle").value = r.platform === "instagram" ? r.handle : "";
+          document.getElementById("fj-youtube").value = r.platform === "youtube" ? r.handle : "";
+          document.getElementById("fj-queries").value = (r.name || r.handle || "").replace(/^@/, "");
+          switchPage("fence-jump");
+          document.getElementById("fj-name").focus();
+        });
+      });
+
+      el.querySelectorAll("[data-wtoggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.wtoggle;
+          const d = getWatchDelta();
+          // If it was added in this session, remove from added directly
+          const addedIdx = (d.added || []).findIndex(x => x.id === id);
+          if (addedIdx >= 0) {
+            d.added.splice(addedIdx, 1);
+          } else {
+            const rIdx = (d.removed || []).indexOf(id);
+            if (rIdx >= 0) d.removed.splice(rIdx, 1);
+            else d.removed.push(id);
+          }
+          saveWatchDelta(d);
+          renderWatchlist();
+          maybeAutoSyncLocal();
+        });
+      });
+    }
+
+    document.getElementById("watch-add-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const plat = document.getElementById("w-platform").value;
+      const rawHandle = (document.getElementById("w-handle").value || "").trim();
+      const cat = document.getElementById("w-category").value;
+      const why = (document.getElementById("w-why").value || "").trim();
+      if (!rawHandle || !why) return;
+
+      const clean = rawHandle.replace(/^@/, "");
+      const displayHandle = (plat === "x" || plat === "instagram" || plat === "youtube") ? "@" + clean : clean;
+      const url = plat === "x" ? `https://x.com/${clean}`
+        : plat === "instagram" ? `https://www.instagram.com/${clean}/`
+        : plat === "youtube" ? `https://www.youtube.com/@${clean}`
+        : plat === "meta_ads" ? `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=${encodeURIComponent(clean)}`
+        : clean;
+
+      const d = getWatchDelta();
+      d.added.unshift({
+        id: `${plat}:${clean.toLowerCase()}`,
+        platform: plat,
+        platform_label: PLAT_LABELS[plat] || plat,
+        handle: displayHandle,
+        name: displayHandle,
+        url,
+        category: cat,
+        why,
+        weight: 1.2
+      });
+      saveWatchDelta(d);
+      document.getElementById("w-handle").value = "";
+      document.getElementById("w-why").value = "";
+      renderWatchlist();
+      maybeAutoSyncLocal();
+    });
+
+    document.querySelectorAll("[data-wfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-wfilter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        wFilter = btn.dataset.wfilter;
+        renderWatchlist();
+      });
+    });
+
+    document.getElementById("watch-search").addEventListener("input", e => {
+      wSearch = e.target.value || "";
+      renderWatchlist();
+    });
+
+    document.getElementById("btn-copy-watch-sync").addEventListener("click", e => {
+      const d = getWatchDelta();
+      const lines = ["Atualize radar-conteudo/config/sources.json com estes ajustes da Página Apontamentos e reconstrua o painel:"];
+      if ((d.added || []).length) {
+        lines.push("ADICIONAR:");
+        d.added.forEach(a => lines.push(`- [${a.platform}] ${a.handle} (${a.category}) — ${a.why}`));
+      }
+      if ((d.removed || []).length) {
+        lines.push("REMOVER:");
+        d.removed.forEach(id => lines.push(`- ${id}`));
+      }
+      copyWithMorph(e.currentTarget, lines.join("\n"), "Comando copiado");
+    });
+
+    document.getElementById("btn-download-sources").addEventListener("click", () => {
+      const updated = buildUpdatedSourcesCfg();
+      const blob = new Blob([JSON.stringify(updated, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sources.json";
+      a.click();
+    });
+
+    document.getElementById("btn-reset-watch").addEventListener("click", () => {
+      localStorage.removeItem(WATCH_DELTA_KEY);
+      renderWatchlist();
+    });
+
+    // Detect if opened via local_server.py for automatic direct save to sources.json
+    if (window.location.protocol.startsWith("http") && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")) {
+      fetch("/api/ping").then(r => r.ok ? r.json() : null).then(j => {
+        if (j && j.ok) {
+          isLocalServer = true;
+          document.getElementById("watch-sync-hint").textContent = "Modo local ativo: adições e remoções salvam automaticamente em sources.json.";
+          renderWatchlist();
+        }
+      }).catch(() => {});
+    }
+
+    /* PAGE 4: FENCE JUMP */
+    function getFjLocalQueue() {
+      try { return JSON.parse(localStorage.getItem(FJ_QUEUE_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveFjLocalItem(item) {
+      const list = getFjLocalQueue();
+      list.unshift(item);
+      localStorage.setItem(FJ_QUEUE_KEY, JSON.stringify(list));
+    }
+
+    function buildFjCommand(item) {
+      const parts = [
+        "Rode o Fence Jump (motor isolado Financial Move, salvando em radar-conteudo/outputs/fence_jump/) para espionar:",
+        `- Player: ${item.name}`,
+        item.handle ? `- Instagram: ${item.handle}` : "",
+        item.domain ? `- Domínio / LP: ${item.domain}` : "",
+        item.youtube ? `- YouTube: ${item.youtube}` : "",
+        item.queries ? `- Termos Meta Ads: ${item.queries}` : "",
+        "Entregue: anúncios ativos, estimativa calibrada de investimento (CPM BR/US), funis/LPs mapeadas, dossiê HTML e atualização de radar-conteudo/outputs/fence_jump/index.json + rebuild do painel."
+      ];
+      return parts.filter(Boolean).join("\n");
+    }
+
+    function renderFenceJump() {
+      const list = [...getFjLocalQueue(), ...INITIAL_FJ];
+      document.getElementById("nav-fj-cnt").textContent = list.length;
+      const el = document.getElementById("fj-list");
+      if (!list.length) {
+        el.innerHTML = '<div class="empty-state">Nenhuma espionagem registrada ainda. Preencha um concorrente acima ou clique em "Espionar" na página Apontamentos.</div>';
+        return;
+      }
+
+      el.innerHTML = list.map((d, idx) => {
+        const statusCls = d.dossier_url ? "st-ready" : "st-review";
+        const dossierBtn = d.dossier_url
+          ? `<a class="btn btn-ink" href="${esc(d.dossier_url)}" target="_blank" rel="noopener">${ICON_EXT} Abrir Dossiê</a>`
+          : "";
+        return `
+          <article class="fj-row">
+            <div>
+              <div class="p-head-row">
+                <span class="status-tag ${statusCls}">${esc(d.status || "Aguardando execução")}</span>
+                <span class="watch-cat">${esc(d.snapshot_date || "")}</span>
+              </div>
+              <h3 class="p-title">${esc(d.name)}</h3>
+              <div class="watch-cat">
+                ${d.handle ? esc(d.handle) + " · " : ""}${d.domain ? esc(d.domain) + " · " : ""}${esc(d.niche || "")}
+              </div>
+            </div>
+            <div>
+              <div class="fj-kpi-lbl">Anúncios ativos</div>
+              <div class="fj-kpi-val">${esc(d.active_ads ?? 0)} ads</div>
+              <div class="watch-cat" style="margin-top:4px;">${esc(d.funnels_count ?? 0)} funis / LPs</div>
+            </div>
+            <div>
+              <div class="fj-kpi-lbl">Investimento estimado</div>
+              <div class="fj-kpi-val">${esc(d.estimated_spend_brl || "A calcular")}</div>
+            </div>
+            <div class="watch-why">
+              <strong>Principais ângulos &amp; oferta:</strong><br/>
+              ${esc(d.top_angles || "Aguardando execução do Fence Jump.")}
+            </div>
+            <div class="action-row">
+              ${dossierBtn}
+              <button type="button" class="btn" data-fj-cmd="${idx}">${ICON_COPY} Comando Espião</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      el.querySelectorAll("[data-fj-cmd]").forEach(btn => {
+        const d = list[Number(btn.dataset.fjCmd)];
+        btn.addEventListener("click", () => copyWithMorph(btn, buildFjCommand(d), "Comando copiado"));
+      });
+    }
+
+    document.getElementById("fj-run-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const name = (document.getElementById("fj-name").value || "").trim();
+      if (!name) return;
+      const item = {
+        id: "fj-" + Date.now(),
+        name,
+        handle: (document.getElementById("fj-handle").value || "").trim(),
+        domain: (document.getElementById("fj-domain").value || "").trim(),
+        youtube: (document.getElementById("fj-youtube").value || "").trim(),
+        queries: (document.getElementById("fj-queries").value || "").trim(),
+        niche: "Espionagem solicitada",
+        status: isLocalServer ? "Executando localmente..." : "Comando copiado (colar no Antigravity)",
+        snapshot_date: "Agora",
+        active_ads: 0,
+        funnels_count: 0,
+        estimated_spend_brl: "Em processamento",
+        top_angles: "Espionagem iniciada sob demanda via Fence Jump."
+      };
+      const submitBtn = e.target.querySelector("button[type='submit']");
+      if (isLocalServer) {
+        try {
+          const res = await fetch("/api/fence-jump", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(item)
+          });
+          if (res.ok) {
+            saveFjLocalItem(item);
+            renderFenceJump();
+            submitBtn.textContent = "Fence Jump iniciado!";
+            setTimeout(() => { submitBtn.textContent = "Rodar Fence Jump"; }, 2000);
+          }
+        } catch {}
+      } else {
+        saveFjLocalItem(item);
+        renderFenceJump();
+        copyWithMorph(submitBtn, buildFjCommand(item), "Comando copiado");
+      }
+      e.target.reset();
+    });
+
+    renderRadar();
+    renderProduction();
+    renderWatchlist();
+    renderFenceJump();
+    const initialHash = window.location.hash.replace("#", "");
+    switchPage(["radar", "producao", "apontamentos", "fence-jump"].includes(initialHash) ? initialHash : "radar");
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Financial Move — Controle de Custos (30 Dias)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f9f9f7;
+      --surface: #ffffff;
+      --tint: #f2f1ec;
+      --ink: #111110;
+      --ink-2: #4a4945;
+      --ink-3: #75736d;
+      --hairline: #e6e4dd;
+      --fm-orange: #ff9800;
+      --ok: #03a04a;
+      --ok-soft: #ecfdf3;
+      --warn: #b45309;
+      --warn-soft: #fff7ed;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); color: var(--ink); font-family: "Inter", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; font-size: 14px; line-height: 1.5; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--hairline); }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .fm-logo { height: 24px; width: auto; display: block; }
+    .sep { color: #d4d1c8; }
+    .brand-sub { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+    .btn {
+      appearance: none; background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
+      border-radius: 6px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: background-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+    .btn:hover { background: #2b2a28; }
+    .btn:active { transform: scale(0.97); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 22px; flex-wrap: wrap; }
+    .head h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+    .head p { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
+    .meta { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface);
+      overflow: hidden; margin-bottom: 28px;
+    }
+    @media (max-width: 820px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { padding: 16px 18px; border-right: 1px solid var(--hairline); }
+    .kpi:last-child { border-right: none; }
+    .kpi-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); }
+    .kpi-val { margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .kpi-val.ok { color: var(--ok); }
+    .kpi-sub { margin-top: 4px; font-size: 12px; color: var(--ink-3); }
+    .sec-title { margin: 0 0 12px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .table-wrap { background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px; overflow-x: auto; margin-bottom: 28px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); padding: 11px 14px; border-bottom: 1px solid var(--hairline); background: var(--paper); }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--hairline); vertical-align: middle; font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    .sub { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+    .num { text-align: right; font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 500; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+    .tag-ink { background: var(--tint); color: var(--ink); }
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-muted { background: var(--tint); color: var(--ink-3); }
+    .bar-cell { width: 190px; white-space: nowrap; }
+    .bar-track { display: inline-block; width: 110px; height: 6px; background: var(--tint); border-radius: 3px; overflow: hidden; vertical-align: middle; margin-right: 8px; }
+    .bar-fill { height: 100%; border-radius: 3px; }
+    .fill-ink { background: var(--ink); }
+    .fill-orange { background: var(--fm-orange); }
+    .pct { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .foot-note { font-size: 12px; color: var(--ink-3); }
+    @media print { .no-print { display: none !important; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="fm-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 571.87 97.77" role="img" aria-label="Financial Move"><defs><style>.fm-w{fill:#111110;}.fm-k{fill:url(#fm-f);}.fm-l{fill:url(#fm-g);}.fm-m{fill:url(#fm-i);}.fm-o{fill:url(#fm-h);}.fm-p{fill:url(#fm-e);}</style><linearGradient id="fm-e" x1="-4.12" y1="46.79" x2="17.5" y2="130.69" gradientTransform="translate(0 143.63) scale(1 -1)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF9800"/><stop offset="1" stop-color="#FFCF00"/></linearGradient><linearGradient id="fm-f" x1="39.74" y1="46.07" x2="23.51" y2="119.36" xlink:href="#fm-e"/><linearGradient id="fm-g" x1="42.72" y1="47.78" x2="70.18" y2="141.43" xlink:href="#fm-e"/><linearGradient id="fm-h" x1="73.24" y1="46.07" x2="89.49" y2="119.36" xlink:href="#fm-e"/><linearGradient id="fm-i" x1="117.11" y1="46.79" x2="95.48" y2="130.69" xlink:href="#fm-e"/></defs><g><path class="fm-w" d="M186.07,41h-6.06c-.78,0-1.29,.07-1.53,.21-1.37,.78-2.46,1.95-3.29,3.5-.1,.19-.14,.63-.14,1.32v3.87h8.91v3.8h-8.91v27.61h-3.94v-27.61h-5.19v-3.8h5.19v-4.02c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.17-.88,2.67-1.32,4.53-1.32h6.14v3.8h-.01Zm10.75,40.33h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.7,38.58h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.63-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.12,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81,.01h-3.94l-.65-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.74-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.22-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.22,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.52,1.39,.93,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.74,5.19h.02Zm-10.16-3.66c.83-.44,1.83-1.09,2.99-1.97,1.21-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.22,.68-.22,1.16v1.46c0,.49,.07,.88,.22,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h.01Zm44.83,3.66h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.62-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.11,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81-6.13c-1.21,2.24-2.65,3.94-4.31,5.12-1.21,.93-2.71,1.39-4.45,1.39h-7.45c-1.81,0-3.31-.46-4.53-1.39-1.02-.74-2.11-1.9-3.29-3.5-.68-1.02-1.02-2.32-1.02-3.87v-14.61c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.21-.93,2.73-1.39,4.53-1.39h7.23c1.76,0,3.24,.46,4.45,1.39,1.32,.97,2.76,2.71,4.31,5.19l-3.8,1.25c-.3-.63-.81-1.32-1.53-2.04-.73-.78-1.39-1.34-1.97-1.68-.34-.19-.78-.3-1.32-.3h-7.3c-.54,0-.97,.1-1.32,.3-1.46,.83-2.6,2.02-3.43,3.58-.14,.3-.22,.7-.22,1.25v14.32c0,.53,.07,.95,.22,1.25,.34,.63,.83,1.32,1.46,2.04,.68,.68,1.32,1.19,1.9,1.53,.34,.19,.78,.3,1.32,.3h7.6c.53,0,.97-.1,1.32-.3,.58-.34,1.25-.88,1.97-1.6,.74-.78,1.22-1.44,1.46-1.97l.07-.14,3.8,1.32v-.03Zm13.52,6.14h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.34,38.58h-3.94l-.66-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.73-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.21-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.5-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.21,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.53,1.39,.92,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.73,5.19h.01Zm-10.15-3.66c.83-.44,1.83-1.09,2.99-1.97,1.22-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.21,.68-.21,1.16v1.46c0,.49,.07,.88,.21,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h0Zm24.81,3.66h-3.94c-.05-.3-.17-.93-.37-1.9-.19-.97-.3-1.71-.3-2.2V37.49h3.94v38.86c0,.58,.1,1.46,.3,2.63,.19,1.16,.32,1.95,.37,2.34h0Zm69.6-.01h-7.3v-22.21c0-.14-.02-.3-.07-.44-.44-.83-1.2-1.58-2.27-2.27-.09-.05-.3-.07-.58-.07h-3.36c-1.02,0-2.43,.97-4.24,2.92v22.07h-7.3v-22.21c0-.19-.02-.34-.07-.44-.39-.74-1.19-1.48-2.41-2.27-.1-.05-.3-.07-.58-.07h-3.36c-.3,0-.61,.07-.95,.21-.3,.1-.56,.21-.81,.37-.25,.1-.51,.3-.81,.58-.3,.25-.51,.44-.65,.58-.14,.14-.37,.39-.65,.74-.25,.3-.39,.46-.44,.51v21.99h-7.3v-25.06l-.73-6.5h7.16l.37,1.68c1.9-1.37,3.43-2.04,4.61-2.04h3.65c2.04,0,3.82,.53,5.33,1.6,.58,.44,1.29,1.07,2.12,1.9l1.6-1.25c2-1.51,3.75-2.27,5.26-2.27h3.66c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v22.35l-.03,.02Zm35.64-9.2c0,1.85-.42,3.34-1.25,4.45-.88,1.32-2.04,2.51-3.51,3.58-1.46,1.02-3.24,1.53-5.33,1.53h-6.87c-2.04,0-3.8-.51-5.26-1.53-.53-.39-1.19-.97-1.97-1.76-.78-.78-1.32-1.39-1.6-1.83-.83-1.12-1.25-2.6-1.25-4.45v-13.15c0-1.85,.42-3.34,1.25-4.45,.78-1.16,1.97-2.34,3.58-3.5,1.51-1.07,3.27-1.6,5.26-1.6h6.87c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.68,2.29,3.51,3.5,.83,1.12,1.25,2.6,1.25,4.45v13.15h-.01Zm-19.73-12.93v13.29c0,.53,.81,1.27,2.41,2.2,.09,.05,.24,.07,.44,.07h6.72c.09,0,.25-.05,.44-.14,1.56-.88,2.36-1.58,2.41-2.11v-13.29c0-.14-.02-.3-.07-.44-.58-.97-1.39-1.76-2.41-2.34-.09-.05-.21-.07-.37-.07h-6.72c-.14,0-.27,.02-.37,.07-1.07,.63-1.88,1.41-2.41,2.34l-.07,.44h0Zm54.96-9.43l-11.39,31.56h-7.74l-11.62-31.56h8.18l7.38,21.4,7.45-21.4h7.74Zm31.46,19.29h-19.8v2.99l.07,.37c.34,.53,.81,1.07,1.39,1.6,.63,.49,1.12,.74,1.46,.74h7.09c.74,0,1.63-.63,2.71-1.9l.22-.3,6.79,2.04c-.34,.83-1.05,1.83-2.11,2.99-1.02,1.12-1.88,1.92-2.55,2.41-1.65,1.12-3.41,1.68-5.26,1.68h-6.87c-2.09,0-3.87-.51-5.33-1.53-1.37-1.02-2.53-2.2-3.51-3.5-.92-1.27-1.39-2.78-1.39-4.53v-13.15c0-1.71,.46-3.19,1.39-4.45,.97-1.32,2.14-2.48,3.51-3.5,1.51-1.07,3.29-1.6,5.33-1.6h6.72c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v10.08h-.01Zm-7.3-6.49v-3.43c0-.25-.02-.39-.07-.44-.53-.88-1.34-1.63-2.41-2.27-.1-.05-.25-.07-.44-.07h-6.65c-.34,0-.83,.27-1.46,.81-.58,.49-1.05,1-1.39,1.53l-.07,.44v3.43h12.49Z"/><path class="fm-p" d="M0,97.77H13.43V19.87L0,11.81V97.77Z"/><path class="fm-k" d="M38.32,23.9V97.77h-13.43V31.96l13.43-8.06Z"/><path class="fm-l" d="M63.2,0h-13.43V97.77h13.43V0Z"/><path class="fm-o" d="M74.67,23.9V97.77h13.43V31.96l-13.43-8.06Z"/><path class="fm-m" d="M112.98,97.77h-13.43V19.87l13.43-8.06V97.77Z"/></g></svg>
+        <span class="sep">/</span>
+        <span class="brand-sub">Controle de Custos · Operação IA</span>
+      </div>
+      <button type="button" class="btn no-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <div>
+        <h1>Estimativa &amp; Realizado — Ciclo 30 Dias</h1>
+        <p>Visão financeira da operação Financial Move (Plano Ultra + Radar Multi-Canal + Fence Jump + Voz &amp; Vídeo IA).</p>
+      </div>
+      <div class="meta">Ciclo 2026-11-30 → 2026-12-30 · Câmbio R$ 5.80 · Atualizado 30/11/2026 21:47 BRT</div>
+    </div>
+
+    <section class="kpi-strip" aria-label="Resumo financeiro">
+      <div class="kpi">
+        <div class="kpi-lbl">Base Fixa (Plano Ultra)</div>
+        <div class="kpi-val">R$ 779,90</div>
+        <div class="kpi-sub">Custo mensal fixo alocado</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">APIs Variáveis (Est. 30d)</div>
+        <div class="kpi-val">R$ 144,71</div>
+        <div class="kpi-sub">US$ 24.95 · Radar, Ads, Voz e Vídeo</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Total Estimado (30 dias)</div>
+        <div class="kpi-val">R$ 924,61</div>
+        <div class="kpi-sub">Teto operacional projetado</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Realizado Variável (Ciclo)</div>
+        <div class="kpi-val ok">R$ 0,00</div>
+        <div class="kpi-sub">0.0% do orçamento variável · 1 execuções</div>
+      </div>
+    </section>
+
+    <h2 class="sec-title">Composição do Orçamento Mensal (Fixo + Variável)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Item / Canal</th>
+            <th>Status</th>
+            <th class="num">Estimativa (30d)</th>
+            <th>Peso no Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Plano Antigravity / Google AI Ultra (Base Operacional)</strong><div class='sub'>Google · Fixo (100%)</div></td><td><span class='tag tag-ink'>Fixo</span></td><td class='num'>R$ 779,90</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-ink' style='width:84.3%'></div></div><span class='pct'>84.3%</span></td></tr><tr><td><strong>Hospedagem Painel Equipe (xpnd.company/c/radar-fm.html)</strong><div class='sub'>Infra XPND · Fixo (100%)</div></td><td><span class='tag tag-ink'>Fixo</span></td><td class='num'>R$ 0,00</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-ink' style='width:0.0%'></div></div><span class='pct'>0.0%</span></td></tr><tr><td><strong>Notícias RSS (12 feeds) + CoinGecko</strong><div class='sub'>Público / Gratuito · US$ 0,00</div></td><td><span class='tag tag-ok'>Ativo</span></td><td class='num'>R$ 0,00</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:0.0%'></div></div><span class='pct'>0.0%</span></td></tr><tr><td><strong>YouTube (RSS Oficial + Data API v3)</strong><div class='sub'>Google Cloud (10k unid./dia grátis) · US$ 0,00</div></td><td><span class='tag tag-ok'>Ativo (RSS) · Aguardando YOUTUBE_API_KEY</span></td><td class='num'>R$ 0,00</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:0.0%'></div></div><span class='pct'>0.0%</span></td></tr><tr><td><strong>Twitter / X (23 contas · 2x/dia)</strong><div class='sub'>TwitterAPI.io (Pay-per-use) · US$ 0,15 / 1.000 tweets</div></td><td><span class='tag tag-warn'>Etapa 1B (amanhã 10:00)</span></td><td class='num'>R$ 14,50</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:1.6%'></div></div><span class='pct'>1.6%</span></td></tr><tr><td><strong>Instagram Reels (15-20 perfis · 3x/sem)</strong><div class='sub'>Apify (US$ 5/mês grátis no Free Plan) · US$ 1,00 / 1.000 reels</div></td><td><span class='tag tag-warn'>Etapa 1B (coberto pelos $5 grátis)</span></td><td class='num'>R$ 0,00</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:0.0%'></div></div><span class='pct'>0.0%</span></td></tr><tr><td><strong>Meta Ad Library (Radar de Anúncios)</strong><div class='sub'>Apify / Playwright Fence Jump · US$ 0,00 (nativo) ou US$ 5,80 / 1k ads</div></td><td><span class='tag tag-warn'>Etapa 1B</span></td><td class='num'>R$ 11,60</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:1.3%'></div></div><span class='pct'>1.3%</span></td></tr><tr><td><strong>Fence Jump — Espionagem Profunda (~15 players/mês)</strong><div class='sub'>Motor Isolado Híbrido (OSINT + APIs) · ~US$ 0,03 / concorrente</div></td><td><span class='tag tag-ok'>Pronto (Página 4)</span></td><td class='num'>R$ 2,61</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:0.3%'></div></div><span class='pct'>0.3%</span></td></tr><tr><td><strong>Tradução PT-BR + Curadoria Auxiliar</strong><div class='sub'>OpenRouter Free + Cache Local · US$ 0,00</div></td><td><span class='tag tag-ok'>Ativo</span></td><td class='num'>R$ 0,00</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:0.0%'></div></div><span class='pct'>0.0%</span></td></tr><tr><td><strong>ElevenLabs (Voz IA / Clonagem Tasso &amp; Gorila)</strong><div class='sub'>ElevenLabs (Starter $5 ou Creator $22) · US$ 5–22/mês (a definir)</div></td><td><span class='tag tag-warn'>Etapa 1B (amanhã 10:00)</span></td><td class='num'>R$ 29,00</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:3.1%'></div></div><span class='pct'>3.1%</span></td></tr><tr><td><strong>Higgsfield AI (Vídeo Cinematográfico &amp; Motion)</strong><div class='sub'>Higgsfield Cloud API (Pay-per-use / Créditos) · Por geração / créditos</div></td><td><span class='tag tag-warn'>Etapa 1B (amanhã 10:00 — ajustar após 1ª recarga)</span></td><td class='num'>R$ 87,00</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:9.4%'></div></div><span class='pct'>9.4%</span></td></tr><tr><td><strong>Publicação Automatizada (Etapa 2 — Standby)</strong><div class='sub'>Typefully Creator / Hub IG+YT · ~US$ 8,25/mês (opcional)</div></td><td><span class='tag tag-muted'>Standby</span></td><td class='num'>R$ 0,00</td><td class='bar-cell'><div class='bar-track'><div class='bar-fill fill-orange' style='width:0.0%'></div></div><span class='pct'>0.0%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-title">Execuções Registradas no Ciclo (Atualização Automática · 0 Tokens)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data / Hora</th>
+            <th>Categoria</th>
+            <th>Descrição</th>
+            <th class="num">Itens</th>
+            <th class="num">Custo Real</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class='mono'>2026-11-30 21:35 BRT</td><td><strong>Setup &amp; Arquitetura (Dia 1)</strong><div class='sub'>Antigravity Ultra + RSS + YouTube RSS + OpenRouter Free</div></td><td>Auditoria completa, Radar Multi-Canal (152 itens), Tradutor PT-BR, Painel 4 Páginas + Fence Jump + Brand Book DESIGN.md</td><td class='num'>152</td><td class='num'>R$ 0,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="foot-note">
+      Telemetria acumulada: 152 itens processados · 45,000 tokens estimados (cobertos pelo Plano Ultra / OpenRouter Free).
+      Este painel é regenerado automaticamente em Python puro (0 tokens de IA) a partir de <code>radar-conteudo/data/custos-operacao-fm.json</code>.
+    </p>
+  </main>
+</body>
+</html>
