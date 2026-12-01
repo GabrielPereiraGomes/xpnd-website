@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #f7f6f2;
@@ -353,7 +354,23 @@
     .enr-pill { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
     .enr-ok { background: var(--ok-soft); color: var(--ok); }
     .enr-seek { background: var(--gold-bg); color: var(--warn); }
+    .plat-toggle:disabled { cursor: not-allowed; opacity: 0.65; }
     @media (max-width: 1080px) { .sel-row { grid-template-columns: 1fr; gap: 8px; } }
+
+    /* Supabase Auth Gate (Acesso Restrito Financial Move) */
+    .auth-gate { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .auth-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .auth-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .auth-desc { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+    .auth-form { display: flex; flex-direction: column; gap: 10px; }
+    .auth-msg { font-size: 12.5px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2); }
+    .auth-msg.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+    .auth-msg.err { background: #fef2f2; color: var(--danger); border-color: var(--danger); }
+    .auth-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border); }
+    .auth-pill.is-admin { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+    .sug-panel { border: 1px solid var(--gold-bar); background: var(--gold-bg); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+    .sug-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .sug-row:first-of-type { border-top: none; }
 
     .ford-stepper {
       display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -420,6 +437,22 @@
   </style>
 </head>
 <body>
+<!-- AUTH GATE (ACESSO RESTRITO FINANCIAL MOVE VIA SUPABASE AUTH) -->
+<div class="auth-gate hidden" id="auth-gate">
+  <div class="auth-card">
+    <div><svg class="fm-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 571.87 97.77" role="img" aria-label="Financial Move"><defs><style>.fm-w{fill:var(--ink,#111110);}.fm-k{fill:url(#fm-f);}.fm-l{fill:url(#fm-g);}.fm-m{fill:url(#fm-i);}.fm-o{fill:url(#fm-h);}.fm-p{fill:url(#fm-e);}</style><linearGradient id="fm-e" x1="-4.12" y1="46.79" x2="17.5" y2="130.69" gradientTransform="translate(0 143.63) scale(1 -1)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF9800"/><stop offset="1" stop-color="#FFCF00"/></linearGradient><linearGradient id="fm-f" x1="39.74" y1="46.07" x2="23.51" y2="119.36" xlink:href="#fm-e"/><linearGradient id="fm-g" x1="42.72" y1="47.78" x2="70.18" y2="141.43" xlink:href="#fm-e"/><linearGradient id="fm-h" x1="73.24" y1="46.07" x2="89.49" y2="119.36" xlink:href="#fm-e"/><linearGradient id="fm-i" x1="117.11" y1="46.79" x2="95.48" y2="130.69" xlink:href="#fm-e"/></defs><g><path class="fm-w" d="M186.07,41h-6.06c-.78,0-1.29,.07-1.53,.21-1.37,.78-2.46,1.95-3.29,3.5-.1,.19-.14,.63-.14,1.32v3.87h8.91v3.8h-8.91v27.61h-3.94v-27.61h-5.19v-3.8h5.19v-4.02c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.17-.88,2.67-1.32,4.53-1.32h6.14v3.8h-.01Zm10.75,40.33h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.7,38.58h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.63-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.12,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81,.01h-3.94l-.65-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.74-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.22-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.22,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.52,1.39,.93,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.74,5.19h.02Zm-10.16-3.66c.83-.44,1.83-1.09,2.99-1.97,1.21-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.22,.68-.22,1.16v1.46c0,.49,.07,.88,.22,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h.01Zm44.83,3.66h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.62-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.11,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81-6.13c-1.21,2.24-2.65,3.94-4.31,5.12-1.21,.93-2.71,1.39-4.45,1.39h-7.45c-1.81,0-3.31-.46-4.53-1.39-1.02-.74-2.11-1.9-3.29-3.5-.68-1.02-1.02-2.32-1.02-3.87v-14.61c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.21-.93,2.73-1.39,4.53-1.39h7.23c1.76,0,3.24,.46,4.45,1.39,1.32,.97,2.76,2.71,4.31,5.19l-3.8,1.25c-.3-.63-.81-1.32-1.53-2.04-.73-.78-1.39-1.34-1.97-1.68-.34-.19-.78-.3-1.32-.3h-7.3c-.54,0-.97,.1-1.32,.3-1.46,.83-2.6,2.02-3.43,3.58-.14,.3-.22,.7-.22,1.25v14.32c0,.53,.07,.95,.22,1.25,.34,.63,.83,1.32,1.46,2.04,.68,.68,1.32,1.19,1.9,1.53,.34,.19,.78,.3,1.32,.3h7.6c.53,0,.97-.1,1.32-.3,.58-.34,1.25-.88,1.97-1.6,.74-.78,1.22-1.44,1.46-1.97l.07-.14,3.8,1.32v-.03Zm13.52,6.14h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.34,38.58h-3.94l-.66-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.73-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.21-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.5-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.21,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.53,1.39,.92,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.73,5.19h.01Zm-10.15-3.66c.83-.44,1.83-1.09,2.99-1.97,1.22-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.21,.68-.21,1.16v1.46c0,.49,.07,.88,.21,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h0Zm24.81,3.66h-3.94c-.05-.3-.17-.93-.37-1.9-.19-.97-.3-1.71-.3-2.2V37.49h3.94v38.86c0,.58,.1,1.46,.3,2.63,.19,1.16,.32,1.95,.37,2.34h0Zm69.6-.01h-7.3v-22.21c0-.14-.02-.3-.07-.44-.44-.83-1.2-1.58-2.27-2.27-.09-.05-.3-.07-.58-.07h-3.36c-1.02,0-2.43,.97-4.24,2.92v22.07h-7.3v-22.21c0-.19-.02-.34-.07-.44-.39-.74-1.19-1.48-2.41-2.27-.1-.05-.3-.07-.58-.07h-3.36c-.3,0-.61,.07-.95,.21-.3,.1-.56,.21-.81,.37-.25,.1-.51,.3-.81,.58-.3,.25-.51,.44-.65,.58-.14,.14-.37,.39-.65,.74-.25,.3-.39,.46-.44,.51v21.99h-7.3v-25.06l-.73-6.5h7.16l.37,1.68c1.9-1.37,3.43-2.04,4.61-2.04h3.65c2.04,0,3.82,.53,5.33,1.6,.58,.44,1.29,1.07,2.12,1.9l1.6-1.25c2-1.51,3.75-2.27,5.26-2.27h3.66c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v22.35l-.03,.02Zm35.64-9.2c0,1.85-.42,3.34-1.25,4.45-.88,1.32-2.04,2.51-3.51,3.58-1.46,1.02-3.24,1.53-5.33,1.53h-6.87c-2.04,0-3.8-.51-5.26-1.53-.53-.39-1.19-.97-1.97-1.76-.78-.78-1.32-1.39-1.6-1.83-.83-1.12-1.25-2.6-1.25-4.45v-13.15c0-1.85,.42-3.34,1.25-4.45,.78-1.16,1.97-2.34,3.58-3.5,1.51-1.07,3.27-1.6,5.26-1.6h6.87c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.68,2.29,3.51,3.5,.83,1.12,1.25,2.6,1.25,4.45v13.15h-.01Zm-19.73-12.93v13.29c0,.53,.81,1.27,2.41,2.2,.09,.05,.24,.07,.44,.07h6.72c.09,0,.25-.05,.44-.14,1.56-.88,2.36-1.58,2.41-2.11v-13.29c0-.14-.02-.3-.07-.44-.58-.97-1.39-1.76-2.41-2.34-.09-.05-.21-.07-.37-.07h-6.72c-.14,0-.27,.02-.37,.07-1.07,.63-1.88,1.41-2.41,2.34l-.07,.44h0Zm54.96-9.43l-11.39,31.56h-7.74l-11.62-31.56h8.18l7.38,21.4,7.45-21.4h7.74Zm31.46,19.29h-19.8v2.99l.07,.37c.34,.53,.81,1.07,1.39,1.6,.63,.49,1.12,.74,1.46,.74h7.09c.74,0,1.63-.63,2.71-1.9l.22-.3,6.79,2.04c-.34,.83-1.05,1.83-2.11,2.99-1.02,1.12-1.88,1.92-2.55,2.41-1.65,1.12-3.41,1.68-5.26,1.68h-6.87c-2.09,0-3.87-.51-5.33-1.53-1.37-1.02-2.53-2.2-3.51-3.5-.92-1.27-1.39-2.78-1.39-4.53v-13.15c0-1.71,.46-3.19,1.39-4.45,.97-1.32,2.14-2.48,3.51-3.5,1.51-1.07,3.29-1.6,5.33-1.6h6.72c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v10.08h-.01Zm-7.3-6.49v-3.43c0-.25-.02-.39-.07-.44-.53-.88-1.34-1.63-2.41-2.27-.1-.05-.25-.07-.44-.07h-6.65c-.34,0-.83,.27-1.46,.81-.58,.49-1.05,1-1.39,1.53l-.07,.44v3.43h12.49Z"/><path class="fm-p" d="M0,97.77H13.43V19.87L0,11.81V97.77Z"/><path class="fm-k" d="M38.32,23.9V97.77h-13.43V31.96l13.43-8.06Z"/><path class="fm-l" d="M63.2,0h-13.43V97.77h13.43V0Z"/><path class="fm-o" d="M74.67,23.9V97.77h13.43V31.96l-13.43-8.06Z"/><path class="fm-m" d="M112.98,97.77h-13.43V19.87l13.43-8.06V97.77Z"/></g></svg></div>
+    <div>
+      <div class="auth-title">Acesso Restrito · Radar Financial Move</div>
+      <p class="auth-desc">Painel interno protegido. Informe seu e-mail autorizado para receber o link mágico de acesso (sem senha).</p>
+    </div>
+    <form class="auth-form" id="auth-login-form">
+      <input type="email" id="auth-email" class="intake-input" placeholder="seu.email@financialmove.com.br" required />
+      <button type="submit" class="btn btn-gold" id="auth-submit-btn">Enviar link de acesso</button>
+    </form>
+    <div class="auth-msg hidden" id="auth-msg"></div>
+  </div>
+</div>
+
 <div class="shell" id="app-shell">
   <aside class="sidebar">
     <div class="sb-top">
@@ -453,6 +486,10 @@
     </nav>
 
     <div class="sb-foot">
+      <div id="auth-status-box" class="hidden" style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+        <span class="auth-pill" id="auth-role-pill">Conectado</span>
+        <button type="button" class="btn btn-quiet" id="btn-auth-logout" style="padding:2px 6px;font-size:11px;">Sair</button>
+      </div>
       <div class="sb-foot-lbl">Fontes de captura</div>
       <div class="sb-src"><span class="dot on"></span><span>YouTube</span><span class="sb-cnt">30</span></div><div class="sb-src"><span class="dot "></span><span>X</span><span class="sb-cnt">0</span></div><div class="sb-src"><span class="dot "></span><span>Instagram</span><span class="sb-cnt">0</span></div><div class="sb-src"><span class="dot "></span><span>Meta Ads</span><span class="sb-cnt">0</span></div><div class="sb-src"><span class="dot on"></span><span>RSS</span><span class="sb-cnt">134</span></div>
       <div style="margin-top:8px;font-size:10.5px;">Atualizado 01/12/2026 10:43 BRT</div>
@@ -650,8 +687,8 @@
 
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">Adicionar perfil &amp; buscar canais (IG / YT / X)</span>
-          <span class="panel-sub" id="watch-sync-hint">Sincronização bidirecional com Planilha Oficial e sources.json.</span>
+          <span class="panel-title" id="watch-form-title">Adicionar perfil &amp; buscar canais (IG / YT / X)</span>
+          <span class="panel-sub" id="watch-sync-hint">Sincronização em tempo real com Supabase.</span>
         </div>
         <form class="watch-form" id="watch-add-form">
           <input type="text" id="w-name" class="intake-input" placeholder="Nome ou @ do perfil (ex: Raoul Pal)" required />
@@ -667,8 +704,16 @@
             <option value="Inclusão Manual (Time)">Time</option>
           </select>
           <input type="text" id="w-why" class="intake-input" placeholder="Foco / por que acompanhar (opcional)" />
-          <button type="submit" class="btn btn-gold">+ Incluir &amp; Buscar Canais</button>
+          <button type="submit" class="btn btn-gold" id="w-submit-btn">+ Incluir &amp; Buscar Canais</button>
         </form>
+      </div>
+
+      <div class="sug-panel hidden" id="sug-queue-panel">
+        <div class="panel-head" style="margin-bottom:6px;">
+          <span class="panel-title">Sugestões pendentes do Time</span>
+          <span class="panel-sub" id="sug-count-lbl">0 pendentes</span>
+        </div>
+        <div id="sug-queue-list"></div>
       </div>
 
       <div class="sync-banner hidden" id="watch-sync-banner">
@@ -724,6 +769,7 @@
   const INITIAL_WATCHLIST = [{"id": "x:watcherguru", "platform": "x", "platform_label": "Twitter / X", "handle": "@WatcherGuru", "name": "@WatcherGuru", "url": "https://x.com/WatcherGuru", "category": "crypto_breaking", "why": "Breaking news ultrarrápido de cripto e macro com altíssima velocidade de RTs.", "weight": 1.25}, {"id": "x:wublockchain", "platform": "x", "platform_label": "Twitter / X", "handle": "@WuBlockchain", "name": "@WuBlockchain", "url": "https://x.com/WuBlockchain", "category": "crypto_breaking", "why": "Cobertura asiática, exchanges, liquidez e notícias exclusivas institucionais.", "weight": 1.2}, {"id": "x:tier10k", "platform": "x", "platform_label": "Twitter / X", "handle": "@tier10k", "name": "@tier10k", "url": "https://x.com/tier10k", "category": "crypto_breaking", "why": "Manchetes de primeiro segundo (SEC, ETFs, macro) que movem preço na hora.", "weight": 1.3}, {"id": "x:coindesk", "platform": "x", "platform_label": "Twitter / X", "handle": "@CoinDesk", "name": "@CoinDesk", "url": "https://x.com/CoinDesk", "category": "crypto_breaking", "why": "Referência institucional global em cripto e regulação.", "weight": 1.0}, {"id": "x:cointelegraph", "platform": "x", "platform_label": "Twitter / X", "handle": "@Cointelegraph", "name": "@Cointelegraph", "url": "https://x.com/Cointelegraph", "category": "crypto_breaking", "why": "Volume alto de pautas de adoção, ETFs e altcoins.", "weight": 1.0}, {"id": "x:theblockco", "platform": "x", "platform_label": "Twitter / X", "handle": "@TheBlockCo", "name": "@TheBlockCo", "url": "https://x.com/TheBlockCo", "category": "crypto_breaking", "why": "Dados de fluxo institucional, ETFs e infraestrutura Web3.", "weight": 1.15}, {"id": "x:lookonchain", "platform": "x", "platform_label": "Twitter / X", "handle": "@lookonchain", "name": "@lookonchain", "url": "https://x.com/lookonchain", "category": "onchain_alpha", "why": "Movimentação de baleias, smart money e liquidações on-chain — ouro para storyboard.", "weight": 1.35}, {"id": "x:sentorahq", "platform": "x", "platform_label": "Twitter / X", "handle": "@SentoraHQ", "name": "@SentoraHQ", "url": "https://x.com/SentoraHQ", "category": "onchain_alpha", "why": "Métricas on-chain e saúde de rede (sucessora da IntoTheBlock).", "weight": 1.15}, {"id": "x:kobeissiletter", "platform": "x", "platform_label": "Twitter / X", "handle": "@KobeissiLetter", "name": "@KobeissiLetter", "url": "https://x.com/KobeissiLetter", "category": "macro_us", "why": "Melhor formato de threads virais de mercado americano, Fed, juros e liquidez.", "weight": 1.35}, {"id": "x:deitaone", "platform": "x", "platform_label": "Twitter / X", "handle": "@DeItaone", "name": "@DeItaone", "url": "https://x.com/DeItaone", "category": "macro_us", "why": "Wire em tempo real de Wall Street, Fed, Trump, CPI, Payroll e geopolítica.", "weight": 1.25}, {"id": "x:zerohedge", "platform": "x", "platform_label": "Twitter / X", "handle": "@zerohedge", "name": "@zerohedge", "url": "https://x.com/zerohedge", "category": "macro_us", "why": "Narrativas contrarian sobre dívida americana, dólar, juros e ativos de risco.", "weight": 1.1}, {"id": "x:firstsquawk", "platform": "x", "platform_label": "Twitter / X", "handle": "@firstsquawk", "name": "@firstsquawk", "url": "https://x.com/firstsquawk", "category": "macro_us", "why": "Alertas instantâneos de mercado americano e bancos centrais.", "weight": 1.15}, {"id": "x:fedguy12", "platform": "x", "platform_label": "Twitter / X", "handle": "@fedguy12", "name": "@fedguy12", "url": "https://x.com/fedguy12", "category": "macro_us", "why": "Análise técnica profunda de liquidez do Fed e Tesouro americano.", "weight": 1.15}, {"id": "x:paradigmaedu", "platform": "x", "platform_label": "Twitter / X", "handle": "@ParadigmaEdu", "name": "@ParadigmaEdu", "url": "https://x.com/ParadigmaEdu", "category": "concorrentes_br", "why": "Concorrente direto BR (research + educação cripto) com forte presença opinativa no X.", "weight": 1.3}, {"id": "x:orlandooncrypto", "platform": "x", "platform_label": "Twitter / X", "handle": "@orlandooncrypto", "name": "@orlandooncrypto", "url": "https://x.com/orlandooncrypto", "category": "concorrentes_br", "why": "Analista/educador cripto BR ativo em análises diárias e narrativas de ciclo.", "weight": 1.2}, {"id": "x:castacrypto", "platform": "x", "platform_label": "Twitter / X", "handle": "@castacrypto", "name": "@castacrypto", "url": "https://x.com/castacrypto", "category": "concorrentes_br", "why": "Pautas de pagamentos globais, stablecoins, dólar e infraestrutura cripto BR.", "weight": 1.15}, {"id": "x:bitnadaoficial", "platform": "x", "platform_label": "Twitter / X", "handle": "@bitnadaoficial", "name": "@bitnadaoficial", "url": "https://x.com/bitnadaoficial", "category": "concorrentes_br", "why": "Educador cripto BR relevante (BitNada) para mapear o que o varejo brasileiro consome.", "weight": 1.15}, {"id": "x:augustobackes", "platform": "x", "platform_label": "Twitter / X", "handle": "@AugustoBackes", "name": "@AugustoBackes", "url": "https://x.com/AugustoBackes", "category": "concorrentes_br", "why": "Trader/educador cripto BR focado em análise gráfica e ciclos de mercado.", "weight": 1.1}, {"id": "x:areabitcoin", "platform": "x", "platform_label": "Twitter / X", "handle": "@areabitcoin", "name": "@areabitcoin", "url": "https://x.com/areabitcoin", "category": "concorrentes_br", "why": "Escola focada em Bitcoin, autocustódia e proteção contra o Real.", "weight": 1.1}, {"id": "x:criptomaniacos_", "platform": "x", "platform_label": "Twitter / X", "handle": "@criptomaniacos_", "name": "@criptomaniacos_", "url": "https://x.com/criptomaniacos_", "category": "concorrentes_br", "why": "Educação cripto e altseason no Brasil.", "weight": 1.1}, {"id": "x:portaldobitcoin", "platform": "x", "platform_label": "Twitter / X", "handle": "@portaldobitcoin", "name": "@portaldobitcoin", "url": "https://x.com/portaldobitcoin", "category": "concorrentes_br", "why": "Termômetro editorial de notícias cripto no Brasil.", "weight": 1.0}, {"id": "x:livecoinsbr", "platform": "x", "platform_label": "Twitter / X", "handle": "@livecoinsBR", "name": "@livecoinsBR", "url": "https://x.com/livecoinsBR", "category": "concorrentes_br", "why": "Portal brasileiro rápido em regulação, Receita Federal, exchanges e Bitcoin.", "weight": 1.0}, {"id": "x:criptofacil", "platform": "x", "platform_label": "Twitter / X", "handle": "@criptofacil", "name": "@criptofacil", "url": "https://x.com/criptofacil", "category": "concorrentes_br", "why": "Cobertura diária de mercado cripto em português.", "weight": 1.0}, {"id": "youtube:@bankless", "platform": "youtube", "platform_label": "YouTube", "handle": "@Bankless", "name": "Bankless", "url": "https://www.youtube.com/@Bankless", "category": "altcoins_defi", "why": "Narrativas institucionais de Ethereum, DeFi, RWA e IA.", "weight": 1.15}, {"id": "youtube:@augustobackes", "platform": "youtube", "platform_label": "YouTube", "handle": "@AugustoBackes", "name": "Augusto Backes", "url": "https://www.youtube.com/@AugustoBackes", "category": "concorrentes_br", "why": "Concorrente BR de grande alcance em ciclos e trade cripto (resolvido via YOUTUBE_API_KEY).", "weight": 1.2}, {"id": "youtube:@bitnada", "platform": "youtube", "platform_label": "YouTube", "handle": "@BitNada", "name": "BitNada", "url": "https://www.youtube.com/@BitNada", "category": "concorrentes_br", "why": "Termômetro de títulos e thumbnails que performam no varejo cripto BR.", "weight": 1.15}, {"id": "youtube:@areabitcoin", "platform": "youtube", "platform_label": "YouTube", "handle": "@AreaBitcoin", "name": "Area Bitcoin", "url": "https://www.youtube.com/@AreaBitcoin", "category": "concorrentes_br", "why": "Referência BR em Bitcoin, autocustódia e proteção contra o Real.", "weight": 1.15}, {"id": "youtube:@criptomaniacos", "platform": "youtube", "platform_label": "YouTube", "handle": "@Criptomaniacos", "name": "Criptomaniacos", "url": "https://www.youtube.com/@Criptomaniacos", "category": "concorrentes_br", "why": "Altcoins, ciclos e formatos de alta retenção no Brasil.", "weight": 1.1}, {"id": "instagram:paradigma.education", "platform": "instagram", "platform_label": "Instagram", "handle": "@paradigma.education", "name": "@paradigma.education", "url": "https://www.instagram.com/paradigma.education/", "category": "concorrentes_br", "why": "Research e Reels opinativos cripto no Brasil.", "weight": 1.3}, {"id": "instagram:augustobackes", "platform": "instagram", "platform_label": "Instagram", "handle": "@augustobackes", "name": "@augustobackes", "url": "https://www.instagram.com/augustobackes/", "category": "concorrentes_br", "why": "Reels de ciclo cripto e ganchos de mercado no BR.", "weight": 1.2}, {"id": "instagram:areabitcoin", "platform": "instagram", "platform_label": "Instagram", "handle": "@areabitcoin", "name": "@areabitcoin", "url": "https://www.instagram.com/areabitcoin/", "category": "concorrentes_br", "why": "Autocustódia, Bitcoin e proteção patrimonial.", "weight": 1.2}, {"id": "instagram:criptomaniacosoficial", "platform": "instagram", "platform_label": "Instagram", "handle": "@criptomaniacosoficial", "name": "@criptomaniacosoficial", "url": "https://www.instagram.com/criptomaniacosoficial/", "category": "concorrentes_br", "why": "Formatos de alto alcance no público cripto BR.", "weight": 1.15}, {"id": "instagram:bitnada", "platform": "instagram", "platform_label": "Instagram", "handle": "@bitnada", "name": "@bitnada", "url": "https://www.instagram.com/bitnada/", "category": "concorrentes_br", "why": "Notícias rápidas e Reels diários de mercado.", "weight": 1.15}, {"id": "meta_ads:autocustodia bitcoin", "platform": "meta_ads", "platform_label": "Meta Ads", "handle": "Busca: \"autocustodia bitcoin\" (BR)", "name": "autocustodia bitcoin", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=autocustodia bitcoin", "category": "ads_concorrentes", "why": "Monitoramento de anúncios ativos na Meta Ad Library (BR) para 'autocustodia bitcoin'.", "weight": 1.35}, {"id": "meta_ads:renda fixa cripto dolar", "platform": "meta_ads", "platform_label": "Meta Ads", "handle": "Busca: \"renda fixa cripto dolar\" (BR)", "name": "renda fixa cripto dolar", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=renda fixa cripto dolar", "category": "ads_concorrentes", "why": "Monitoramento de anúncios ativos na Meta Ad Library (BR) para 'renda fixa cripto dolar'.", "weight": 1.35}, {"id": "meta_ads:trade criptomoedas sinais", "platform": "meta_ads", "platform_label": "Meta Ads", "handle": "Busca: \"trade criptomoedas sinais\" (BR)", "name": "trade criptomoedas sinais", "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=trade criptomoedas sinais", "category": "ads_concorrentes", "why": "Monitoramento de anúncios ativos na Meta Ad Library (BR) para 'trade criptomoedas sinais'.", "weight": 1.25}, {"id": "rss:coindesk", "platform": "rss", "platform_label": "RSS / Portal", "handle": "CoinDesk", "name": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss", "category": "crypto_breaking", "why": "Feed editorial automático (crypto_breaking) a custo $0.", "weight": 1.25}, {"id": "rss:cointelegraph global", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Cointelegraph Global", "name": "Cointelegraph Global", "url": "https://cointelegraph.com/rss", "category": "crypto_breaking", "why": "Feed editorial automático (crypto_breaking) a custo $0.", "weight": 1.15}, {"id": "rss:the block", "platform": "rss", "platform_label": "RSS / Portal", "handle": "The Block", "name": "The Block", "url": "https://www.theblock.co/rss.xml", "category": "crypto_breaking", "why": "Feed editorial automático (crypto_breaking) a custo $0.", "weight": 1.25}, {"id": "rss:decrypt", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Decrypt", "name": "Decrypt", "url": "https://decrypt.co/feed", "category": "crypto_breaking", "why": "Feed editorial automático (crypto_breaking) a custo $0.", "weight": 1.1}, {"id": "rss:federal reserve press", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Federal Reserve Press", "name": "Federal Reserve Press", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "category": "macro_us", "why": "Feed editorial automático (macro_us) a custo $0.", "weight": 1.4}, {"id": "rss:cnbc top news", "platform": "rss", "platform_label": "RSS / Portal", "handle": "CNBC Top News", "name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "category": "macro_us", "why": "Feed editorial automático (macro_us) a custo $0.", "weight": 1.2}, {"id": "rss:marketwatch top stories", "platform": "rss", "platform_label": "RSS / Portal", "handle": "MarketWatch Top Stories", "name": "MarketWatch Top Stories", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "category": "macro_us", "why": "Feed editorial automático (macro_us) a custo $0.", "weight": 1.2}, {"id": "rss:infomoney", "platform": "rss", "platform_label": "RSS / Portal", "handle": "InfoMoney", "name": "InfoMoney", "url": "https://www.infomoney.com.br/feed/", "category": "macro_br", "why": "Feed editorial automático (macro_br) a custo $0.", "weight": 1.05}, {"id": "rss:portal do bitcoin", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Portal do Bitcoin", "name": "Portal do Bitcoin", "url": "https://portaldobitcoin.uol.com.br/feed/", "category": "concorrentes_br", "why": "Feed editorial automático (concorrentes_br) a custo $0.", "weight": 1.1}, {"id": "rss:livecoins", "platform": "rss", "platform_label": "RSS / Portal", "handle": "Livecoins", "name": "Livecoins", "url": "https://livecoins.com.br/feed/", "category": "concorrentes_br", "why": "Feed editorial automático (concorrentes_br) a custo $0.", "weight": 1.1}, {"id": "rss:criptofacil", "platform": "rss", "platform_label": "RSS / Portal", "handle": "CriptoFacil", "name": "CriptoFacil", "url": "https://www.criptofacil.com/feed/", "category": "concorrentes_br", "why": "Feed editorial automático (concorrentes_br) a custo $0.", "weight": 1.05}];
   const INITIAL_SOURCES_CFG = {"target_account": "@TassoLago", "poll_windows_brt": ["07:30", "11:30", "15:30", "19:30"], "x_watchlist": [{"handle": "WatcherGuru", "category": "crypto_breaking", "weight": 1.25, "approx_followers": 3000000, "why": "Breaking news ultrarrápido de cripto e macro com altíssima velocidade de RTs."}, {"handle": "WuBlockchain", "category": "crypto_breaking", "weight": 1.2, "approx_followers": 500000, "why": "Cobertura asiática, exchanges, liquidez e notícias exclusivas institucionais."}, {"handle": "tier10k", "category": "crypto_breaking", "weight": 1.3, "approx_followers": 400000, "why": "Manchetes de primeiro segundo (SEC, ETFs, macro) que movem preço na hora."}, {"handle": "CoinDesk", "category": "crypto_breaking", "weight": 1.0, "approx_followers": 3200000, "why": "Referência institucional global em cripto e regulação."}, {"handle": "Cointelegraph", "category": "crypto_breaking", "weight": 1.0, "approx_followers": 2500000, "why": "Volume alto de pautas de adoção, ETFs e altcoins."}, {"handle": "TheBlockCo", "category": "crypto_breaking", "weight": 1.15, "approx_followers": 450000, "why": "Dados de fluxo institucional, ETFs e infraestrutura Web3."}, {"handle": "lookonchain", "category": "onchain_alpha", "weight": 1.35, "approx_followers": 600000, "why": "Movimentação de baleias, smart money e liquidações on-chain — ouro para storyboard."}, {"handle": "SentoraHQ", "category": "onchain_alpha", "weight": 1.15, "approx_followers": 100000, "why": "Métricas on-chain e saúde de rede (sucessora da IntoTheBlock)."}, {"handle": "KobeissiLetter", "category": "macro_us", "weight": 1.35, "approx_followers": 900000, "why": "Melhor formato de threads virais de mercado americano, Fed, juros e liquidez."}, {"handle": "DeItaone", "category": "macro_us", "weight": 1.25, "approx_followers": 850000, "why": "Wire em tempo real de Wall Street, Fed, Trump, CPI, Payroll e geopolítica."}, {"handle": "zerohedge", "category": "macro_us", "weight": 1.1, "approx_followers": 2000000, "why": "Narrativas contrarian sobre dívida americana, dólar, juros e ativos de risco."}, {"handle": "firstsquawk", "category": "macro_us", "weight": 1.15, "approx_followers": 350000, "why": "Alertas instantâneos de mercado americano e bancos centrais."}, {"handle": "fedguy12", "category": "macro_us", "weight": 1.15, "approx_followers": 150000, "why": "Análise técnica profunda de liquidez do Fed e Tesouro americano."}, {"handle": "ParadigmaEdu", "category": "concorrentes_br", "weight": 1.3, "approx_followers": 60000, "why": "Concorrente direto BR (research + educação cripto) com forte presença opinativa no X."}, {"handle": "orlandooncrypto", "category": "concorrentes_br", "weight": 1.2, "approx_followers": 40000, "why": "Analista/educador cripto BR ativo em análises diárias e narrativas de ciclo."}, {"handle": "castacrypto", "category": "concorrentes_br", "weight": 1.15, "approx_followers": 30000, "why": "Pautas de pagamentos globais, stablecoins, dólar e infraestrutura cripto BR."}, {"handle": "bitnadaoficial", "category": "concorrentes_br", "weight": 1.15, "approx_followers": 80000, "why": "Educador cripto BR relevante (BitNada) para mapear o que o varejo brasileiro consome."}, {"handle": "AugustoBackes", "category": "concorrentes_br", "weight": 1.1, "approx_followers": 100000, "why": "Trader/educador cripto BR focado em análise gráfica e ciclos de mercado."}, {"handle": "areabitcoin", "category": "concorrentes_br", "weight": 1.1, "approx_followers": 50000, "why": "Escola focada em Bitcoin, autocustódia e proteção contra o Real."}, {"handle": "criptomaniacos_", "category": "concorrentes_br", "weight": 1.1, "approx_followers": 80000, "why": "Educação cripto e altseason no Brasil."}, {"handle": "portaldobitcoin", "category": "concorrentes_br", "weight": 1.0, "approx_followers": 96000, "why": "Termômetro editorial de notícias cripto no Brasil."}, {"handle": "livecoinsBR", "category": "concorrentes_br", "weight": 1.0, "approx_followers": 44000, "why": "Portal brasileiro rápido em regulação, Receita Federal, exchanges e Bitcoin."}, {"handle": "criptofacil", "category": "concorrentes_br", "weight": 1.0, "approx_followers": 50000, "why": "Cobertura diária de mercado cripto em português."}], "rss_feeds": [{"name": "CoinDesk", "url": "https://www.coindesk.com/arc/outboundfeeds/rss", "category": "crypto_breaking", "weight": 1.25}, {"name": "Cointelegraph Global", "url": "https://cointelegraph.com/rss", "category": "crypto_breaking", "weight": 1.15}, {"name": "The Block", "url": "https://www.theblock.co/rss.xml", "category": "crypto_breaking", "weight": 1.25}, {"name": "Decrypt", "url": "https://decrypt.co/feed", "category": "crypto_breaking", "weight": 1.1}, {"name": "Federal Reserve Press", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "category": "macro_us", "weight": 1.4}, {"name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "category": "macro_us", "weight": 1.2}, {"name": "MarketWatch Top Stories", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "category": "macro_us", "weight": 1.2}, {"name": "InfoMoney", "url": "https://www.infomoney.com.br/feed/", "category": "macro_br", "weight": 1.05}, {"name": "Portal do Bitcoin", "url": "https://portaldobitcoin.uol.com.br/feed/", "category": "concorrentes_br", "weight": 1.1}, {"name": "Livecoins", "url": "https://livecoins.com.br/feed/", "category": "concorrentes_br", "weight": 1.1}, {"name": "CriptoFacil", "url": "https://www.criptofacil.com/feed/", "category": "concorrentes_br", "weight": 1.05}, {"name": "Financial Move Blog (Deduplicação)", "url": "https://financialmove.com.br/feed", "category": "proprio", "weight": 0.5}], "youtube_watchlist": [{"name": "Bankless", "handle": "@Bankless", "channel_id": "UCAl9Ld79qaZxp9JzEOwd3aA", "category": "altcoins_defi", "weight": 1.15, "why": "Narrativas institucionais de Ethereum, DeFi, RWA e IA."}, {"name": "Augusto Backes", "handle": "@AugustoBackes", "channel_id": "", "category": "concorrentes_br", "weight": 1.2, "why": "Concorrente BR de grande alcance em ciclos e trade cripto (resolvido via YOUTUBE_API_KEY)."}, {"name": "BitNada", "handle": "@BitNada", "channel_id": "", "category": "concorrentes_br", "weight": 1.15, "why": "Termômetro de títulos e thumbnails que performam no varejo cripto BR."}, {"name": "Area Bitcoin", "handle": "@AreaBitcoin", "channel_id": "", "category": "concorrentes_br", "weight": 1.15, "why": "Referência BR em Bitcoin, autocustódia e proteção contra o Real."}, {"name": "Criptomaniacos", "handle": "@Criptomaniacos", "channel_id": "", "category": "concorrentes_br", "weight": 1.1, "why": "Altcoins, ciclos e formatos de alta retenção no Brasil."}], "instagram_watchlist": [{"handle": "paradigma.education", "category": "concorrentes_br", "weight": 1.3, "why": "Research e Reels opinativos cripto no Brasil."}, {"handle": "augustobackes", "category": "concorrentes_br", "weight": 1.2, "why": "Reels de ciclo cripto e ganchos de mercado no BR."}, {"handle": "areabitcoin", "category": "concorrentes_br", "weight": 1.2, "why": "Autocustódia, Bitcoin e proteção patrimonial."}, {"handle": "criptomaniacosoficial", "category": "concorrentes_br", "weight": 1.15, "why": "Formatos de alto alcance no público cripto BR."}, {"handle": "bitnada", "category": "concorrentes_br", "weight": 1.15, "why": "Notícias rápidas e Reels diários de mercado."}], "meta_ads_watchlist": [{"query": "autocustodia bitcoin", "country": "BR", "category": "ads_concorrentes", "weight": 1.35}, {"query": "renda fixa cripto dolar", "country": "BR", "category": "ads_concorrentes", "weight": 1.35}, {"query": "trade criptomoedas sinais", "country": "BR", "category": "ads_concorrentes", "weight": 1.25}], "topic_pillars": {"bitcoin_ciclo_institucional": ["bitcoin", "btc", "etf", "blackrock", "ibit", "strategy", "microstrategy", "reserva", "halving", "treasury"], "macro_eua_fed_liquidez": ["fed", "fomc", "powell", "cpi", "pce", "payroll", "juros", "rate", "treasury", "nasdaq", "s&p", "sp500", "dolar", "dollar", "tariff", "trump"], "onchain_baleias_derivativos": ["liquidation", "liquidated", "liquidação", "whale", "baleia", "funding", "open interest", "etf inflow", "outflow", "hyperliquid", "bybit", "on-chain"], "altcoins_defi_rwa_ia": ["ethereum", "eth", "solana", "sol", "stablecoin", "defi", "rwa", "ai", "agent", "token", "layer", "yield"], "brasil_risco_protecao": ["brasil", "brl", "selic", "lula", "receita", "imposto", "autocustodia", "autocustódia", "pix", "dolarizar", "inflação", "câmbio", "banco central", "real brasileiro"]}};
   const INITIAL_SELETOR = [{"id": "augusto-backes", "tier": "Tier 1 · Cripto Direto", "name": "Augusto Backes", "origem": "Radar Atual + Gabs (X + YT)", "ig": "@augustobackes", "yt": "@AugustoBackes", "x": "@AugustoBackes", "rss": "", "yt_on": true, "ig_on": true, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.1, "enrichment": "Completo", "why": "Concorrente direto BR de grande alcance em ciclos e trade cripto."}, {"id": "bankless", "tier": "Tier 1 · Cripto Direto", "name": "Bankless", "origem": "Radar Atual (Captação Direta) + Gabs (YT)", "ig": "@banklesshq", "yt": "@Bankless", "x": "@BanklessHQ", "rss": "", "yt_on": true, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Narrativas institucionais globais que chegam ao BR dias depois."}, {"id": "casta-crypto", "tier": "Tier 1 · Cripto Direto", "name": "Casta Crypto", "origem": "Radar Atual + Gabs (X + YT)", "ig": "@castacrypto", "yt": "@castacrypto", "x": "@castacrypto", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Pautas de stablecoins, dólar e infraestrutura cripto BR."}, {"id": "criptoman-acos", "tier": "Tier 1 · Cripto Direto", "name": "Criptomaníacos", "origem": "Radar Atual (Captação Direta)", "ig": "@criptomaniacosoficial", "yt": "@Criptomaniacos", "x": "@criptomaniacos_", "rss": "", "yt_on": true, "ig_on": true, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.1, "enrichment": "Completo", "why": "Formatos de alto alcance e retenção no varejo cripto BR."}, {"id": "felipe-escudero-bitnada", "tier": "Tier 1 · Cripto Direto", "name": "Felipe Escudero (BitNada)", "origem": "Radar Atual + Gabs (Base Q1/26 + YT)", "ig": "@canalbitnada", "yt": "@BitNada", "x": "@bitnadaoficial", "rss": "", "yt_on": true, "ig_on": true, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Validar @ IG: no sources.json está @bitnada vs. @canalbitnada na base."}, {"id": "orlando-on-crypto", "tier": "Tier 1 · Cripto Direto", "name": "Orlando On Crypto", "origem": "Radar Atual + Gabs (X + YT)", "ig": "", "yt": "@orlandooncrypto", "x": "@orlandooncrypto", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.2, "enrichment": "Buscar Canais", "why": "Educador cripto BR ativo diariamente no X."}, {"id": "paradigma-education", "tier": "Tier 1 · Cripto Direto", "name": "Paradigma Education", "origem": "Radar Atual (Captação Direta) + Gabs (YT)", "ig": "@paradigma.education", "yt": "@ParadigmaEducation", "x": "@ParadigmaEdu", "rss": "", "yt_on": false, "ig_on": true, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.3, "enrichment": "Completo", "why": "Forte presença opinativa no X e Reels de research cripto BR."}, {"id": "rea-bitcoin", "tier": "Tier 1 · Cripto Direto", "name": "Área Bitcoin", "origem": "Radar Atual (Captação Direta)", "ig": "@areabitcoin", "yt": "@AreaBitcoin", "x": "@areabitcoin", "rss": "", "yt_on": true, "ig_on": true, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.1, "enrichment": "Completo", "why": "Referência BR em autocustódia e proteção patrimonial em BTC."}, {"id": "cnbc-top-news", "tier": "Tier 4 · Radar de Notícias", "name": "CNBC Top News", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@CNBC", "rss": "cnbc.com (RSS)", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": true, "weight": 1.2, "enrichment": "Completo", "why": "Termômetro de Wall Street e mercados tradicionais."}, {"id": "coindesk", "tier": "Tier 4 · Radar de Notícias", "name": "CoinDesk", "origem": "Radar Atual + Gabs (X)", "ig": "", "yt": "@CoinDesk", "x": "@CoinDesk", "rss": "coindesk.com/arc/outboundfeeds/rss | youtube.com/@CoinDesk (209k)", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": true, "weight": 1.0, "enrichment": "Completo", "why": "Referência institucional global em cripto e regulação."}, {"id": "cointelegraph", "tier": "Tier 4 · Radar de Notícias", "name": "Cointelegraph", "origem": "Radar Atual + Gabs (X)", "ig": "", "yt": "@Cointelegraph", "x": "@Cointelegraph", "rss": "cointelegraph.com/rss | youtube.com/@cointelegraph (240k)", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": true, "weight": 1.0, "enrichment": "Completo", "why": "Volume alto de pautas de adoção, ETFs e altcoins."}, {"id": "criptof-cil", "tier": "Tier 4 · Radar de Notícias", "name": "CriptoFácil", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@criptofacil", "rss": "criptofacil.com/feed/", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.0, "enrichment": "Completo", "why": "Cobertura diária de mercado cripto em português."}, {"id": "decrypt", "tier": "Tier 4 · Radar de Notícias", "name": "Decrypt", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@decryptmedia", "rss": "decrypt.co/feed", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": true, "weight": 1.2, "enrichment": "Completo", "why": "Cobertura rápida de mercado cripto, Web3 e IA."}, {"id": "federal-reserve-press", "tier": "Tier 4 · Radar de Notícias", "name": "Federal Reserve Press", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@federalreserve", "rss": "federalreserve.gov/feeds/press_all.xml", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": true, "weight": 1.2, "enrichment": "Completo", "why": "Comunicados oficiais do Fed / FOMC que definem liquidez global."}, {"id": "first-squawk", "tier": "Tier 4 · Radar de Notícias", "name": "First Squawk", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@firstsquawk", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Alertas instantâneos de mercado americano e bancos centrais."}, {"id": "infomoney", "tier": "Tier 4 · Radar de Notícias", "name": "InfoMoney", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@infomoney", "rss": "infomoney.com.br/feed/", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": true, "weight": 1.2, "enrichment": "Completo", "why": "Macro Brasil, Selic, dólar, política fiscal e investimentos."}, {"id": "joseph-wang-fedguy12", "tier": "Tier 4 · Radar de Notícias", "name": "Joseph Wang (FedGuy12)", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@fedguy12", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Análise técnica profunda de liquidez do Fed e Tesouro americano."}, {"id": "livecoins", "tier": "Tier 4 · Radar de Notícias", "name": "Livecoins", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@livecoinsBR", "rss": "livecoins.com.br/feed/", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": true, "weight": 1.0, "enrichment": "Completo", "why": "Rápido em regulação, Receita Federal, exchanges e Bitcoin no BR."}, {"id": "lookonchain", "tier": "Tier 4 · Radar de Notícias", "name": "Lookonchain", "origem": "Radar Atual + Gabs (X)", "ig": "", "yt": "", "x": "@lookonchain", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.35, "enrichment": "Completo", "why": "Movimentação de baleias, smart money e liquidações on-chain — ouro para storyboard."}, {"id": "marketwatch", "tier": "Tier 4 · Radar de Notícias", "name": "MarketWatch", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@MarketWatch", "rss": "marketwatch.com (RSS)", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": true, "weight": 1.2, "enrichment": "Completo", "why": "Abertura/fechamento de bolsas americanas e dados econômicos."}, {"id": "portal-do-bitcoin", "tier": "Tier 4 · Radar de Notícias", "name": "Portal do Bitcoin", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@portaldobitcoin", "rss": "portaldobitcoin.uol.com.br/feed/", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": true, "weight": 1.0, "enrichment": "Completo", "why": "Termômetro editorial de notícias cripto no Brasil."}, {"id": "sentorahq", "tier": "Tier 4 · Radar de Notícias", "name": "SentoraHQ", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@SentoraHQ", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Métricas on-chain e saúde de rede (sucessora da IntoTheBlock)."}, {"id": "the-block", "tier": "Tier 4 · Radar de Notícias", "name": "The Block", "origem": "Radar Atual + Gabs (X)", "ig": "", "yt": "", "x": "@TheBlockCo", "rss": "theblock.co/rss.xml", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": true, "weight": 1.15, "enrichment": "Completo", "why": "Dados de fluxo institucional, ETFs e infraestrutura Web3."}, {"id": "the-kobeissi-letter", "tier": "Tier 4 · Radar de Notícias", "name": "The Kobeissi Letter", "origem": "Radar Atual + Gabs (X)", "ig": "", "yt": "", "x": "@KobeissiLetter", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.35, "enrichment": "Completo", "why": "Melhor formato de threads virais de mercado americano, Fed, juros e liquidez."}, {"id": "walter-bloomberg-deitaone", "tier": "Tier 4 · Radar de Notícias", "name": "Walter Bloomberg (DeItaone)", "origem": "Radar Atual + Gabs (X)", "ig": "", "yt": "", "x": "@DeItaone", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Wire em tempo real de Wall Street, Fed, Trump, CPI, Payroll e geopolítica."}, {"id": "watcherguru", "tier": "Tier 4 · Radar de Notícias", "name": "WatcherGuru", "origem": "Radar Atual + Gabs (X)", "ig": "", "yt": "", "x": "@WatcherGuru", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Breaking news ultrarrápido de cripto e macro com altíssima velocidade de RTs."}, {"id": "wublockchain", "tier": "Tier 4 · Radar de Notícias", "name": "WuBlockchain", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@WuBlockchain", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.2, "enrichment": "Completo", "why": "Cobertura asiática, exchanges, liquidez e notícias exclusivas institucionais."}, {"id": "zerohedge", "tier": "Tier 4 · Radar de Notícias", "name": "ZeroHedge", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@zerohedge", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.1, "enrichment": "Completo", "why": "Narrativas contrarian sobre dívida americana, dólar, juros e ativos de risco."}, {"id": "tier10k", "tier": "Tier 4 · Radar de Notícias", "name": "tier10k", "origem": "Radar Atual (Captação Direta)", "ig": "", "yt": "", "x": "@tier10k", "rss": "", "yt_on": false, "ig_on": false, "x_on": true, "ads_on": false, "rss_on": false, "weight": 1.3, "enrichment": "Completo", "why": "Manchetes de primeiro segundo (SEC, ETFs, macro) que movem preço na hora."}, {"id": "anthony-pompliano", "tier": "Tier 1 · Cripto Direto", "name": "Anthony Pompliano", "origem": "Gabs (YT)", "ig": "", "yt": "@AnthonyPompliano", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Um dos maiores comunicadores globais de Bitcoin e macroeconomia institucional."}, {"id": "arthur-hayes", "tier": "Tier 1 · Cripto Direto", "name": "Arthur Hayes", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@CryptoHayes", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Arthur Hayes — macro + liquidez global com ganchos fortes para replicar."}, {"id": "ben-zhou", "tier": "Tier 1 · Cripto Direto", "name": "Ben Zhou", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@benbybit", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Co-founder & CEO da Bybit (corretora principal da Financial Move)."}, {"id": "benjamin-cowen", "tier": "Tier 1 · Cripto Direto", "name": "Benjamin Cowen", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@benjamincowen", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Ciclos de risco, dominância BTC e macro técnica — estilo próximo ao Tasso."}, {"id": "bernardo-pascowitch", "tier": "Tier 1 · Cripto Direto", "name": "Bernardo Pascowitch", "origem": "Gabs (Base Q1/26 + YT)", "ig": "@bernardopascowitch", "yt": "@bernardo-pascowitch", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Forte no YouTube (373k) e comunidade gratuita grande (53k Telegram)."}, {"id": "bybit-brasil", "tier": "Tier 1 · Cripto Direto", "name": "Bybit Brasil", "origem": "Gabs (IG)", "ig": "@bybit_br", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Braço brasileiro da corretora parceira principal da Financial Move."}, {"id": "cz-changpeng-zhao", "tier": "Tier 1 · Cripto Direto", "name": "CZ (Changpeng Zhao)", "origem": "Gabs (IG)", "ig": "@changpengzhao", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Ex-CEO da Binance, altíssimo alcance em narrativas globais de cripto."}, {"id": "caio-vicentino", "tier": "Tier 1 · Cripto Direto", "name": "Caio Vicentino", "origem": "Gabs (Base Q1/26 + YT)", "ig": "@caiovicentino", "yt": "@caiovicentino", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Referência em DeFi e IA — sinergia direta com tese 2026–27."}, {"id": "diego-velasques", "tier": "Tier 1 · Cripto Direto", "name": "Diego Velasques", "origem": "Gabs (Base Q1/26 + X + YT)", "ig": "@diegovelasques", "yt": "@VelaTrader", "x": "@diegovelasques4", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Concorrente direto forte em IG + YT + X (@ confirmado na lista do Gabs)."}, {"id": "jader-nogueira", "tier": "Tier 1 · Cripto Direto", "name": "Jader Nogueira", "origem": "Gabs (Base Q1/26 + YT)", "ig": "@ojadernogueira", "yt": "@JaderNogueiraa", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Base muito forte no Instagram (413k) e esteira similar à FM."}, {"id": "matt-hougan", "tier": "Tier 1 · Cripto Direto", "name": "Matt Hougan", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@Matt_Hougan", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "CIO da Bitwise — melhor leitura institucional de ETFs e tese 2026–27."}, {"id": "michael-saylor", "tier": "Tier 1 · Cripto Direto", "name": "Michael Saylor", "origem": "Gabs (IG)", "ig": "@michael_saylor", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Maior porta-voz institucional de Bitcoin do mundo — recortes virais diários."}, {"id": "paolo-ardoino", "tier": "Tier 1 · Cripto Direto", "name": "Paolo Ardoino 🤖", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@paoloardoino", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "CEO da Tether — emissão de USDT, dólar digital e liquidez global."}, {"id": "preston-pysh", "tier": "Tier 1 · Cripto Direto", "name": "Preston Pysh", "origem": "Gabs (YT)", "ig": "", "yt": "@PrestonPysh", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Debates técnicos profundos sobre Bitcoin, Treasuries e política monetária."}, {"id": "raoul-pal", "tier": "Tier 1 · Cripto Direto", "name": "Raoul Pal", "origem": "Gabs (YT)", "ig": "", "yt": "@RaoulPalTJM", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Melhor leitura de liquidez global M2 e ciclos cripto — alta sinergia com a tese FM."}, {"id": "rodolfo-marques", "tier": "Tier 1 · Cripto Direto", "name": "Rodolfo Marques", "origem": "Gabs (IG + YT)", "ig": "@vamospracrypto", "yt": "@VamosPraCripto", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Criador brasileiro focado em Cripto e DeFi com boa didática."}, {"id": "rodrigo-miranda", "tier": "Tier 1 · Cripto Direto", "name": "Rodrigo Miranda", "origem": "Gabs (Base Q1/26)", "ig": "@universidadedobitcoinoficial", "yt": "Universidade do Bitcoin", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Canal grande no YouTube (350k) e alta frequência de conteúdo."}, {"id": "waldemar-gersenzon", "tier": "Tier 1 · Cripto Direto", "name": "Waldemar Gersenzon", "origem": "Gabs (IG)", "ig": "@geracaodefi", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Concorrente direto BR no pilar de DeFi e renda fixa cripto."}, {"id": "ark-invest", "tier": "Tier 2 · TradFi e Cripto", "name": "ARK Invest", "origem": "Gabs (YT)", "ig": "", "yt": "@ARKInvest2015", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Relatórios e teses institucionais de Bitcoin, IA e tecnologia disruptiva."}, {"id": "btg-pactual", "tier": "Tier 2 · TradFi e Cripto", "name": "BTG Pactual", "origem": "Gabs (YT)", "ig": "", "yt": "@btgpactual", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Maior banco de investimentos da América Latina — pautas macro e cripto institucional."}, {"id": "bruno-perini", "tier": "Tier 2 · TradFi e Cripto", "name": "Bruno Perini", "origem": "Gabs (Base Q1/26 + YT)", "ig": "@bruno_perini", "yt": "@brunoperini", "x": "@bruno_perini", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Benchmark de escala, retenção de Reels/YT e esteira high-ticket."}, {"id": "cristina-junqueira", "tier": "Tier 2 · TradFi e Cripto", "name": "Cristina Junqueira", "origem": "Gabs (IG)", "ig": "@junqueira.cristina", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Co-fundadora do Nubank — forte autoridade em finanças e inovação."}, {"id": "fernando-ulrich", "tier": "Tier 2 · TradFi e Cripto", "name": "Fernando Ulrich", "origem": "Gabs (Base Q1/26 + YT)", "ig": "@ulrich.fernando", "yt": "@FernandoUlrichCanal", "x": "@fernandoulrich", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Ponte perfeita entre macroeconomia, juros EUA/BR e tese de Bitcoin."}, {"id": "guilherme-benchimol", "tier": "Tier 2 · TradFi e Cripto", "name": "Guilherme Benchimol", "origem": "Gabs (IG)", "ig": "@guilhermebenchimol", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Fundador da XP — maior referência de mercado financeiro e negócios no BR."}, {"id": "investidor-sardinha-raul-sena", "tier": "Tier 2 · TradFi e Cripto", "name": "Investidor Sardinha (Raul Sena)", "origem": "Gabs (YT)", "ig": "", "yt": "@investidorsardinha", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Um dos maiores canais de finanças do Brasil — excelência em retenção e posicionamento."}, {"id": "irm-os-dias-podcast", "tier": "Tier 2 · TradFi e Cripto", "name": "Irmãos Dias Podcast", "origem": "Gabs (YT)", "ig": "", "yt": "@irmaosdiaspodcast", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Grande alcance em entrevistas de mercado financeiro, bolsa e cripto."}, {"id": "market-makers", "tier": "Tier 2 · TradFi e Cripto", "name": "Market Makers", "origem": "Gabs (YT)", "ig": "", "yt": "@mmakers", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "O melhor podcast técnico de gestores e mercado financeiro do Brasil."}, {"id": "nomad-capitalist", "tier": "Tier 2 · TradFi e Cripto", "name": "Nomad Capitalist", "origem": "Gabs (YT)", "ig": "", "yt": "@nomadcapitalist", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Referência mundial em proteção patrimonial, jurisdições e dolarização — sinergia direta FM."}, {"id": "primocast", "tier": "Tier 2 · TradFi e Cripto", "name": "PrimoCast", "origem": "Gabs (YT)", "ig": "", "yt": "@PrimoCast", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Termômetro de convidados e pautas que dominam o mercado financeiro BR."}, {"id": "stormer", "tier": "Tier 2 · TradFi e Cripto", "name": "Stormer", "origem": "Gabs (YT)", "ig": "", "yt": "@StormerOficial", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Maior referência brasileira de análise técnica e swing trade (sinergia Trade Monstruoso)."}, {"id": "wealth", "tier": "Tier 2 · TradFi e Cripto", "name": "Wealth", "origem": "Gabs (IG)", "ig": "@wealth", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Uma das maiores páginas globais de cards estáticos e carrosséis financeiros."}, {"id": "alex-hormozi", "tier": "Tier 3 · Empreend. e Big Players", "name": "Alex Hormozi", "origem": "Curadoria FM + Gabs (YT)", "ig": "@hormozi", "yt": "@AlexHormozi", "x": "@AlexHormozi", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Referência global de Hooks 5P, estrutura de copy e criativos de anúncios."}, {"id": "alfredo-soares", "tier": "Tier 3 · Empreend. e Big Players", "name": "Alfredo Soares", "origem": "Gabs (Diretriz + YT)", "ig": "@alfredosoares", "yt": "@canaldoalfredosoares", "x": "@alfredosoares", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Referência em storytelling comercial, Reels práticos e distribuição diária."}, {"id": "all-in-podcast", "tier": "Tier 3 · Empreend. e Big Players", "name": "All-In Podcast", "origem": "Gabs (YT)", "ig": "", "yt": "@allin", "x": "@theallinpod", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "O podcast mais influente do Vale do Silício sobre macro, IA, política e mercados."}, {"id": "atlas-de-neg-cios-g4", "tier": "Tier 3 · Empreend. e Big Players", "name": "Atlas de Negócios (G4)", "origem": "Gabs (IG)", "ig": "@g4.atlas", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Página de mídia do G4 — benchmark nº 1 de carrosséis e posts estáticos no BR."}, {"id": "bruno-nardon", "tier": "Tier 3 · Empreend. e Big Players", "name": "Bruno Nardon", "origem": "Gabs (Diretriz)", "ig": "@bruno.nardon", "yt": "Bruno Nardon", "x": "@brunonardon", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Abordagem analítica de growth e negócios — alinhada ao perfil engenheiro do Tasso."}, {"id": "caleb-ralston", "tier": "Tier 3 · Empreend. e Big Players", "name": "Caleb Ralston", "origem": "Gabs (IG)", "ig": "@calebralston", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "O arquiteto da estratégia de conteúdo do Alex Hormozi — ouro puro."}, {"id": "cultura-builder", "tier": "Tier 3 · Empreend. e Big Players", "name": "Cultura Builder", "origem": "Gabs (IG + YT)", "ig": "@culturabuilder", "yt": "@cultura-builder", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Maior comunidade de builders de IA do Brasil — pautas de tecnologia."}, {"id": "g4-educa-o-marca", "tier": "Tier 3 · Empreend. e Big Players", "name": "G4 Educação (Marca)", "origem": "Gabs (Diretriz + YT)", "ig": "@g4educacao", "yt": "@g4.business", "x": "@g4educacao", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Máquina de conteúdo B2B e aquisição via Founder-Led Growth no Brasil."}, {"id": "g4-podcasts", "tier": "Tier 3 · Empreend. e Big Players", "name": "G4 Podcasts", "origem": "Gabs (YT)", "ig": "", "yt": "@G4Podcasts", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Entrevistas com grandes empresários brasileiros — máquina de cortes."}, {"id": "garyvee", "tier": "Tier 3 · Empreend. e Big Players", "name": "GaryVee", "origem": "Gabs (YT)", "ig": "", "yt": "@garyvee", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Referência mundial em distribuição massiva de conteúdo orgânico."}, {"id": "jo-o-adibe", "tier": "Tier 3 · Empreend. e Big Players", "name": "João Adibe", "origem": "Gabs (Diretriz)", "ig": "@joaoadibemarques", "yt": "João Adibe", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Case nº 1 de CEO brasileiro usando Instagram/Reels para gerar demanda orgânica."}, {"id": "kallaway", "tier": "Tier 3 · Empreend. e Big Players", "name": "Kallaway", "origem": "Gabs (IG)", "ig": "@kallaway", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Um dos maiores especialistas globais em engenharia de hooks e Reels."}, {"id": "leila-hormozi", "tier": "Tier 3 · Empreend. e Big Players", "name": "Leila Hormozi", "origem": "Gabs (IG)", "ig": "@leilahormozi", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Conteúdo direto e de altíssima retenção sobre gestão e escala."}, {"id": "rony-meisler", "tier": "Tier 3 · Empreend. e Big Players", "name": "Rony Meisler", "origem": "Gabs (IG)", "ig": "@rony", "yt": "", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Um dos maiores cases brasileiros de marca pessoal de CEO e storytelling."}, {"id": "school-of-hard-knocks", "tier": "Tier 3 · Empreend. e Big Players", "name": "School of Hard Knocks", "origem": "Gabs (YT)", "ig": "", "yt": "@theschoolofhardknocks", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Buscar Canais", "why": "Formato altamente replicável de entrevistas rápidas de negócios e dinheiro."}, {"id": "steven-bartlett", "tier": "Tier 3 · Empreend. e Big Players", "name": "Steven Bartlett", "origem": "Gabs (IG + YT)", "ig": "@steven", "yt": "@TheDiaryOfACEO", "x": "", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Buscar Canais", "why": "Referência mundial em cortes de podcast, hooks e autoridade de negócios."}, {"id": "tallis-gomes", "tier": "Tier 3 · Empreend. e Big Players", "name": "Tallis Gomes", "origem": "Gabs (Diretriz + YT)", "ig": "@tallisgomes", "yt": "@canaldotallisgomes", "x": "@tallisgomes", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Hooks polarizadores, posicionamento forte de CEO e cortes de alta retenção."}, {"id": "arkham", "tier": "Tier 4 · Radar de Notícias", "name": "Arkham", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@arkham", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Rastreamento on-chain de governos, fundos e baleias em tempo real."}, {"id": "barchart", "tier": "Tier 4 · Radar de Notícias", "name": "Barchart", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@Barchart", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Gráficos prontos de S&P 500, ouro, juros e BTC com milhões de views."}, {"id": "bitcoin-archive", "tier": "Tier 4 · Radar de Notícias", "name": "Bitcoin Archive", "origem": "Gabs (X)", "ig": "", "yt": "@BitcoinArchive", "x": "@BitcoinArchive", "rss": "youtube.com/@BitcoinArchive (30,5k)", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Altíssimo alcance e velocidade em manchetes de Bitcoin."}, {"id": "bitcoin-magazine", "tier": "Tier 4 · Radar de Notícias", "name": "Bitcoin Magazine", "origem": "Gabs (X)", "ig": "", "yt": "@BitcoinMagazine", "x": "@BitcoinMagazine", "rss": "youtube.com/@BitcoinMagazine (263k)", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Maior veículo especializado em Bitcoin do mundo."}, {"id": "bloomberg-crypto", "tier": "Tier 4 · Radar de Notícias", "name": "Bloomberg Crypto", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@crypto", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Bloomberg Crypto — peso institucional máximo e velocidade."}, {"id": "bloomberg-l-nea-brasil", "tier": "Tier 4 · Radar de Notícias", "name": "Bloomberg Línea Brasil", "origem": "Curadoria FM", "ig": "", "yt": "", "x": "@BloombergLineaB", "rss": "bloomberglinea.com.br", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Cobertura de negócios, macroeconomia LATAM/EUA e grandes fortunas."}, {"id": "bloomberg-originals", "tier": "Tier 4 · Radar de Notícias", "name": "Bloomberg Originals", "origem": "Gabs (YT)", "ig": "", "yt": "@business", "x": "@business", "rss": "youtube.com/@business (5,24M)", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Mini-documentários e pautas macroeconômicas de altíssimo nível visual."}, {"id": "brazil-journal", "tier": "Tier 4 · Radar de Notícias", "name": "Brazil Journal", "origem": "Curadoria FM", "ig": "", "yt": "", "x": "@BrazilJournal", "rss": "braziljournal.com/feed/", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Furos de negócios, M&A, mercado financeiro e empreendedorismo BR."}, {"id": "cnn-brasil", "tier": "Tier 4 · Radar de Notícias", "name": "CNN Brasil", "origem": "Gabs (YT)", "ig": "", "yt": "@CNNbrasil", "x": "@CNNbrasil", "rss": "youtube.com/@CNNbrasil (7,28M)", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Cobertura ao vivo de economia, Banco Central, dólar e política no Brasil."}, {"id": "coinglass", "tier": "Tier 4 · Radar de Notícias", "name": "CoinGlass", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@coinglass_com", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Heatmaps de liquidação, Open Interest e Funding para posts estáticos."}, {"id": "cointelegraph-brasil", "tier": "Tier 4 · Radar de Notícias", "name": "Cointelegraph Brasil", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@BrCointelegraph", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Cointelegraph Brasil — cobertura rápida PT-BR."}, {"id": "documenting-itcoin", "tier": "Tier 4 · Radar de Notícias", "name": "Documenting ₿itcoin 📄", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@DocumentingBTC", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Máquina de posts estáticos virais e recortes curtos de adoção BTC."}, {"id": "eric-balchunas", "tier": "Tier 4 · Radar de Notícias", "name": "Eric Balchunas", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@EricBalchunas", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Global Head de ETFs da Bloomberg — fonte nº 1 de fluxos BTC/ETH."}, {"id": "forbes-brasil", "tier": "Tier 4 · Radar de Notícias", "name": "Forbes Brasil", "origem": "Gabs (IG)", "ig": "@forbesbr", "yt": "", "x": "@forbesbr", "rss": "forbes.com.br", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Pautas de grandes fortunas, mercado financeiro e autoridade (Tasso é Forbes 30U30)."}, {"id": "james-seyffart", "tier": "Tier 4 · Radar de Notícias", "name": "James Seyffart", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@JSeyff", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Analista Bloomberg de ETFs e SEC — furos regulatórios em 1º segundo."}, {"id": "paul-atkins", "tier": "Tier 4 · Radar de Notícias", "name": "Paul Atkins", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@SECPaulSAtkins", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Chair da SEC — fonte primária de regulação cripto nos EUA."}, {"id": "polymarket", "tier": "Tier 4 · Radar de Notícias", "name": "Polymarket", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@Polymarket", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Probabilidades em tempo real (Fed, juros, eleições, BTC) — formato viral."}, {"id": "professor-hoc-heni-ozi-cukier", "tier": "Tier 4 · Radar de Notícias", "name": "Professor HOC (Heni Ozi Cukier)", "origem": "Gabs (IG)", "ig": "@professorhoc", "yt": "@professorhoc", "x": "@professorhoc", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Melhor leitura de geopolítica em PT-BR — impacto direto em dólar, petróleo e BTC."}, {"id": "times-brasil-cnbc", "tier": "Tier 4 · Radar de Notícias", "name": "Times Brasil (CNBC)", "origem": "Gabs (YT)", "ig": "", "yt": "@otimesbrasil", "x": "@otimesbrasil", "rss": "youtube.com/@otimesbrasil (299k)", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.25, "enrichment": "Completo", "why": "Licenciado exclusivo da CNBC no Brasil — notícias de mercado em tempo real."}, {"id": "whale-alert", "tier": "Tier 4 · Radar de Notícias", "name": "Whale Alert", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@whale_alert", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Alertas ao vivo de transferências milionárias na blockchain."}, {"id": "whale-insider", "tier": "Tier 4 · Radar de Notícias", "name": "Whale Insider", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@WhaleInsider", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Wire rápido estilo Watcher Guru para cripto, finanças e IA."}, {"id": "zachxbt", "tier": "Tier 4 · Radar de Notícias", "name": "ZachXBT", "origem": "Gabs (X)", "ig": "", "yt": "", "x": "@zachxbt", "rss": "", "yt_on": false, "ig_on": false, "x_on": false, "ads_on": false, "rss_on": false, "weight": 1.15, "enrichment": "Completo", "why": "Furos investigativos de hacks/golpes — ouro para pautas de autocustódia."}];
+  const SB_CFG = {"url": "https://zannixkreustbrkzxlwj.supabase.co", "anonKey": "sb_publishable_bPzJyDLBgpAcQHAbNjZ4sQ_KSFVU7CQ", "workspaceSlug": "financial-move"};
   const SELETOR_LOCAL_KEY = "fm_radar_seletor_v1";
   const INITIAL_FJ = [{"id": "fj-exemplo-paradigma", "slug": "paradigma-education", "name": "Paradigma Education (Exemplo de Estrutura)", "handle": "@paradigma.education", "domain": "paradigma.education", "youtube": "@ParadigmaEducation", "niche": "Research & Educação Cripto BR", "status": "Pronto para rodar (Etapa 1B)", "snapshot_date": "Aguardando 1ª execução", "active_ads": 0, "estimated_spend_brl": "A estimar (calibrado CPM BR)", "funnels_count": 0, "top_angles": "Research institucional, macro, ciclos de Bitcoin e altcoins.", "dossier_url": "", "is_placeholder": true}];
 
@@ -1223,6 +1269,204 @@
     renderAll();
   });
 
+  /* SUPABASE AUTH + REALTIME SYNC (ADMIN vs TIME) */
+  let sbClient = null;
+  let sbWorkspaceId = null;
+  let sbUserEmail = "";
+  let sbUserRole = (window.location.protocol === "file:" || window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") ? "admin" : "guest";
+  let pendingSuggestions = [];
+  function isAdminMode() { return sbUserRole === "admin" || isLocalServer; }
+
+  async function sbUpsertProfile(p) {
+    if (!sbClient || !sbWorkspaceId || sbUserRole !== "admin") return false;
+    const hint = document.getElementById("watch-sync-hint");
+    if (hint) hint.textContent = "Salvando no Supabase...";
+    const row = {
+      workspace_id: sbWorkspaceId,
+      slug: p.id,
+      tier: p.tier || "Tier 1 · Cripto Direto",
+      name: p.name,
+      origem: p.origem || "Inclusão Manual (Dashboard)",
+      ig: p.ig || "", yt: p.yt || "", x: p.x || "", rss: p.rss || "",
+      yt_on: !!p.yt_on, ig_on: !!p.ig_on, x_on: !!p.x_on, ads_on: !!p.ads_on, rss_on: !!p.rss_on,
+      weight: Number(p.weight || 1.15),
+      enrichment: ["Completo", "Buscar Canais", "Parcial"].includes(p.enrichment) ? p.enrichment : "Buscar Canais",
+      why: p.why || "",
+      updated_at: new Date().toISOString()
+    };
+    const { error } = await sbClient.from("radar_profiles").upsert(row, { onConflict: "workspace_id,slug" });
+    if (error) {
+      if (hint) hint.textContent = "Erro Supabase: " + error.message;
+      return false;
+    }
+    seletorDirty = false;
+    localStorage.removeItem(SELETOR_LOCAL_KEY);
+    if (hint) hint.textContent = "Salvo no Supabase em tempo real ✓";
+    return true;
+  }
+
+  async function sbDeleteProfile(slug) {
+    if (!sbClient || !sbWorkspaceId || sbUserRole !== "admin") return false;
+    const hint = document.getElementById("watch-sync-hint");
+    const { error } = await sbClient.from("radar_profiles").delete().eq("workspace_id", sbWorkspaceId).eq("slug", slug);
+    if (error) { if (hint) hint.textContent = "Erro ao remover: " + error.message; return false; }
+    seletorDirty = false;
+    localStorage.removeItem(SELETOR_LOCAL_KEY);
+    if (hint) hint.textContent = "Removido do Supabase ✓";
+    return true;
+  }
+
+  async function sbSubmitSuggestion(name, tier, origem, why) {
+    if (!sbClient || !sbWorkspaceId) return false;
+    const hint = document.getElementById("watch-sync-hint");
+    const { error } = await sbClient.from("profile_suggestions").insert({
+      workspace_id: sbWorkspaceId,
+      name, tier,
+      suggested_by: origem || "Time",
+      suggested_by_email: sbUserEmail || "",
+      notes: why || "",
+      status: "pending"
+    });
+    if (error) { if (hint) hint.textContent = "Erro ao enviar sugestão: " + error.message; return false; }
+    if (hint) hint.textContent = "Sugestão enviada para aprovação do Gabriel ✓";
+    return true;
+  }
+
+  function renderSuggestionsPanel() {
+    const panel = document.getElementById("sug-queue-panel");
+    const listEl = document.getElementById("sug-queue-list");
+    const cntEl = document.getElementById("sug-count-lbl");
+    if (!panel || !listEl) return;
+    if (!isAdminMode() || !pendingSuggestions.length) {
+      panel.classList.add("hidden");
+      return;
+    }
+    panel.classList.remove("hidden");
+    if (cntEl) cntEl.textContent = `${pendingSuggestions.length} pendente(s)`;
+    listEl.innerHTML = pendingSuggestions.map(s => `
+      <div class="sug-row">
+        <div>
+          <div class="t-title">${esc(s.name)} <span class="sel-tier">${esc(s.tier)}</span></div>
+          <div class="t-sub">Por ${esc(s.suggested_by)} (${esc(s.suggested_by_email || "time")}) ${s.notes ? "· " + esc(s.notes) : ""}</div>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-gold" data-sug-ok="${esc(s.id)}">Aprovar p/ Matriz</button>
+          <button type="button" class="btn btn-quiet" data-sug-no="${esc(s.id)}">Descartar</button>
+        </div>
+      </div>
+    `).join("");
+    listEl.querySelectorAll("[data-sug-ok]").forEach(b => b.addEventListener("click", async () => {
+      const s = pendingSuggestions.find(x => x.id === b.dataset.sugOk); if (!s) return;
+      const slug = s.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + String(Date.now()).slice(-4);
+      const np = { id: slug, tier: s.tier, name: s.name, origem: "Inclusão Manual (Time)", ig: "", yt: "", x: "", rss: "", yt_on: false, ig_on: false, x_on: false, ads_on: false, rss_on: false, weight: 1.15, enrichment: "Buscar Canais", why: s.notes || ("Sugerido por " + s.suggested_by) };
+      seletorProfiles.unshift(np);
+      await sbUpsertProfile(np);
+      if (sbClient) await sbClient.from("profile_suggestions").update({ status: "approved" }).eq("id", s.id);
+      pendingSuggestions = pendingSuggestions.filter(x => x.id !== s.id);
+      renderWatchlist();
+    }));
+    listEl.querySelectorAll("[data-sug-no]").forEach(b => b.addEventListener("click", async () => {
+      const id = b.dataset.sugNo;
+      if (sbClient) await sbClient.from("profile_suggestions").update({ status: "rejected" }).eq("id", id);
+      pendingSuggestions = pendingSuggestions.filter(x => x.id !== id);
+      renderSuggestionsPanel();
+    }));
+  }
+
+  async function loadFromSupabase() {
+    if (!sbClient) return;
+    await sbClient.rpc("claim_workspace_membership").catch(() => {});
+    const { data: wsRows } = await sbClient.from("workspaces").select("id,slug,name").eq("slug", SB_CFG.workspaceSlug || "financial-move").limit(1);
+    if (!wsRows || !wsRows.length) {
+      const msg = document.getElementById("auth-msg");
+      if (msg) { msg.textContent = "Seu e-mail não está autorizado no workspace Financial Move. Peça acesso ao Gabriel."; msg.className = "auth-msg err"; }
+      return;
+    }
+    sbWorkspaceId = wsRows[0].id;
+    const { data: memRows } = await sbClient.from("workspace_members").select("role,email").eq("workspace_id", sbWorkspaceId).ilike("email", sbUserEmail).limit(1);
+    sbUserRole = (memRows && memRows[0] && memRows[0].role) ? memRows[0].role : "member";
+
+    const { data: profRows } = await sbClient.from("radar_profiles").select("*").eq("workspace_id", sbWorkspaceId).order("tier", { ascending: true }).order("name", { ascending: true });
+    if (Array.isArray(profRows) && profRows.length) {
+      seletorProfiles = profRows.map(r => ({
+        id: r.slug, tier: r.tier, name: r.name, origem: r.origem,
+        ig: r.ig || "", yt: r.yt || "", x: r.x || "", rss: r.rss || "",
+        yt_on: !!r.yt_on, ig_on: !!r.ig_on, x_on: !!r.x_on, ads_on: !!r.ads_on, rss_on: !!r.rss_on,
+        weight: Number(r.weight || 1.15), enrichment: r.enrichment || "Buscar Canais", why: r.why || ""
+      }));
+    }
+    if (sbUserRole === "admin") {
+      const { data: sugRows } = await sbClient.from("profile_suggestions").select("*").eq("workspace_id", sbWorkspaceId).eq("status", "pending").order("created_at", { ascending: false });
+      pendingSuggestions = Array.isArray(sugRows) ? sugRows : [];
+    }
+
+    document.getElementById("auth-gate").classList.add("hidden");
+    const stBox = document.getElementById("auth-status-box");
+    const pill = document.getElementById("auth-role-pill");
+    if (stBox) stBox.classList.remove("hidden");
+    if (pill) {
+      pill.textContent = sbUserRole === "admin" ? "Admin · Gabriel" : "Time · Visualização";
+      pill.classList.toggle("is-admin", sbUserRole === "admin");
+    }
+    const hint = document.getElementById("watch-sync-hint");
+    if (hint) hint.textContent = sbUserRole === "admin" ? "Supabase conectado (Admin): alterações salvas em tempo real." : "Modo Visualização: envie sugestões de perfis para o Gabriel aprovar.";
+    const fTitle = document.getElementById("watch-form-title");
+    const fBtn = document.getElementById("w-submit-btn");
+    if (sbUserRole !== "admin") {
+      if (fTitle) fTitle.textContent = "Sugerir novo perfil para o Radar (enviado p/ aprovação)";
+      if (fBtn) fBtn.textContent = "+ Enviar Sugestão";
+    }
+    seletorDirty = false;
+    renderAll();
+  }
+
+  async function initSupabaseAuth() {
+    const isRemote = window.location.protocol === "https:" || (window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost" && window.location.protocol !== "file:");
+    if (!SB_CFG || !SB_CFG.url || !SB_CFG.anonKey || !window.supabase) return;
+    sbClient = window.supabase.createClient(SB_CFG.url, SB_CFG.anonKey);
+    const { data: { session } } = await sbClient.auth.getSession();
+    if (session && session.user) {
+      sbUserEmail = session.user.email || "";
+      await loadFromSupabase();
+      return;
+    }
+    if (isRemote) {
+      document.getElementById("auth-gate").classList.remove("hidden");
+    }
+    sbClient.auth.onAuthStateChange(async (_evt, sess) => {
+      if (sess && sess.user) {
+        sbUserEmail = sess.user.email || "";
+        await loadFromSupabase();
+      }
+    });
+  }
+
+  document.getElementById("auth-login-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!sbClient) return;
+    const email = (document.getElementById("auth-email").value || "").trim();
+    const msg = document.getElementById("auth-msg");
+    const btn = document.getElementById("auth-submit-btn");
+    if (!email) return;
+    btn.disabled = true; btn.textContent = "Enviando...";
+    const { error } = await sbClient.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: window.location.origin + window.location.pathname }
+    });
+    btn.disabled = false; btn.textContent = "Enviar link de acesso";
+    if (msg) {
+      msg.classList.remove("hidden");
+      if (error) { msg.textContent = "Erro: " + error.message; msg.className = "auth-msg err"; }
+      else { msg.textContent = "Link mágico enviado para " + email + ". Abra seu e-mail e clique no link para entrar."; msg.className = "auth-msg ok"; }
+    }
+  });
+
+  const logoutBtn = document.getElementById("btn-auth-logout");
+  if (logoutBtn) logoutBtn.addEventListener("click", async () => {
+    if (sbClient) await sbClient.auth.signOut();
+    window.location.reload();
+  });
+
   /* PAGE 4: APONTAMENTOS (PAINEL SELETOR UNIFICADO) */
   let seletorDirty = false;
   function loadSeletorState() {
@@ -1234,10 +1478,15 @@
   }
   let seletorProfiles = loadSeletorState();
   function persistSeletorLocal() {
+    if (sbClient && sbWorkspaceId && sbUserRole === "admin") return;
     seletorDirty = true;
     try { localStorage.setItem(SELETOR_LOCAL_KEY, JSON.stringify(seletorProfiles)); } catch {}
   }
-  async function syncSeletorToLocalServer() {
+  async function syncSeletorToLocalServer(changedProfile = null) {
+    if (sbClient && sbWorkspaceId && sbUserRole === "admin" && changedProfile) {
+      await sbUpsertProfile(changedProfile);
+      return;
+    }
     if (!isLocalServer) return;
     const hint = document.getElementById("watch-sync-hint");
     if (hint) hint.textContent = "Salvando em sources.json e sincronizando Planilha...";
@@ -1282,9 +1531,11 @@
     setTxt("nav-w-cnt", activeProfiles);
 
     const banner = document.getElementById("watch-sync-banner");
-    if (banner) banner.classList.toggle("hidden", !seletorDirty || isLocalServer);
+    if (banner) banner.classList.toggle("hidden", !seletorDirty || isLocalServer || !!(sbClient && sbWorkspaceId));
     if (seletorDirty) setTxt("watch-sync-summary", `Alterações locais prontas (${activeProfiles} perfis ativos · YT:${ytOn} IG:${igOn} X:${xOn}).`);
+    renderSuggestionsPanel();
 
+    const canEdit = isAdminMode();
     const q = (wSearch || "").toLowerCase();
     const filtered = list.filter(p => {
       const t = (p.tier || "").toLowerCase();
@@ -1312,8 +1563,9 @@
 
       const mkBtn = (key, lbl, hasVal) => `
         <button type="button" class="plat-toggle ${p[key] ? "is-on" : ""} ${!hasVal && !p[key] ? "is-empty" : ""}"
+          ${canEdit ? "" : "disabled"}
           data-stoggle="${esc(p.id)}" data-skey="${key}"
-          title="${hasVal ? "Ligar/desligar " + lbl : lbl + " sem handle preenchido (clique p/ marcar)"}">${lbl}</button>`;
+          title="${canEdit ? (hasVal ? "Ligar/desligar " + lbl : lbl + " sem handle preenchido") : "Somente Admin (Gabriel) pode alterar canais"}">${lbl}</button>`;
 
       const isMonitored = !!(p.yt_on || p.ig_on || p.x_on || p.ads_on || p.rss_on);
       return `
@@ -1336,56 +1588,66 @@
           ${mkBtn("rss_on", "RSS", !!cleanHandleStr(p.rss))}
         </div>
         <div class="action-row">
-          <button type="button" class="btn ${isMonitored ? "btn-ink" : "btn-gold"}" data-wmon="${esc(p.id)}">${isMonitored ? "Em monitoramento ✓" : "Incluir no monitoramento"}</button>
-          <button type="button" class="btn btn-quiet" data-wdel="${esc(p.id)}">Remover</button>
+          ${canEdit
+            ? `<button type="button" class="btn ${isMonitored ? "btn-ink" : "btn-gold"}" data-wmon="${esc(p.id)}">${isMonitored ? "Em monitoramento ✓" : "Incluir no monitoramento"}</button><button type="button" class="btn btn-quiet" data-wdel="${esc(p.id)}">Remover</button>`
+            : `<span class="enr-pill ${isMonitored ? "enr-ok" : "enr-seek"}">${isMonitored ? "Monitorado" : "Em análise"}</span>`}
         </div>
       </article>`;
     }).join("") : '<div class="empty-state">Nenhum perfil encontrado neste filtro.</div>';
 
-    el.querySelectorAll("[data-stoggle]").forEach(b => b.addEventListener("click", () => {
-      const p = seletorProfiles.find(x => x.id === b.dataset.stoggle);
-      if (!p) return;
-      const key = b.dataset.skey;
-      p[key] = !p[key];
-      persistSeletorLocal();
-      renderWatchlist();
-      syncSeletorToLocalServer();
-    }));
-    el.querySelectorAll("[data-wmon]").forEach(b => b.addEventListener("click", () => {
-      const p = seletorProfiles.find(x => x.id === b.dataset.wmon); if (!p) return;
-      const isMon = !!(p.yt_on || p.ig_on || p.x_on || p.ads_on || p.rss_on);
-      if (isMon) {
-        p.yt_on = false; p.ig_on = false; p.x_on = false; p.ads_on = false; p.rss_on = false;
-      } else {
-        const hasYt = !!cleanHandleStr(p.yt);
-        const hasIg = !!cleanHandleStr(p.ig);
-        const hasX = !!cleanHandleStr(p.x);
-        const hasRss = !!cleanHandleStr(p.rss);
-        p.yt_on = hasYt;
-        p.ig_on = hasIg;
-        p.x_on = hasX;
-        p.rss_on = hasRss;
-        if (!hasYt && !hasIg && !hasX && !hasRss) p.ig_on = true;
-      }
-      persistSeletorLocal();
-      renderWatchlist();
-      syncSeletorToLocalServer();
-    }));
-    el.querySelectorAll("[data-wdel]").forEach(b => b.addEventListener("click", () => {
-      seletorProfiles = seletorProfiles.filter(x => x.id !== b.dataset.wdel);
-      persistSeletorLocal();
-      renderWatchlist();
-      syncSeletorToLocalServer();
-    }));
+    if (canEdit) {
+      el.querySelectorAll("[data-stoggle]").forEach(b => b.addEventListener("click", () => {
+        const p = seletorProfiles.find(x => x.id === b.dataset.stoggle);
+        if (!p) return;
+        const key = b.dataset.skey;
+        p[key] = !p[key];
+        persistSeletorLocal();
+        renderWatchlist();
+        syncSeletorToLocalServer(p);
+      }));
+      el.querySelectorAll("[data-wmon]").forEach(b => b.addEventListener("click", () => {
+        const p = seletorProfiles.find(x => x.id === b.dataset.wmon); if (!p) return;
+        const isMon = !!(p.yt_on || p.ig_on || p.x_on || p.ads_on || p.rss_on);
+        if (isMon) {
+          p.yt_on = false; p.ig_on = false; p.x_on = false; p.ads_on = false; p.rss_on = false;
+        } else {
+          const hasYt = !!cleanHandleStr(p.yt);
+          const hasIg = !!cleanHandleStr(p.ig);
+          const hasX = !!cleanHandleStr(p.x);
+          const hasRss = !!cleanHandleStr(p.rss);
+          p.yt_on = hasYt;
+          p.ig_on = hasIg;
+          p.x_on = hasX;
+          p.rss_on = hasRss;
+          if (!hasYt && !hasIg && !hasX && !hasRss) p.ig_on = true;
+        }
+        persistSeletorLocal();
+        renderWatchlist();
+        syncSeletorToLocalServer(p);
+      }));
+      el.querySelectorAll("[data-wdel]").forEach(b => b.addEventListener("click", async () => {
+        const id = b.dataset.wdel;
+        seletorProfiles = seletorProfiles.filter(x => x.id !== id);
+        persistSeletorLocal();
+        renderWatchlist();
+        if (sbClient && sbWorkspaceId && sbUserRole === "admin") await sbDeleteProfile(id);
+        else syncSeletorToLocalServer();
+      }));
+    }
   }
 
-  document.getElementById("watch-add-form").addEventListener("submit", e => {
+  document.getElementById("watch-add-form").addEventListener("submit", async e => {
     e.preventDefault();
     const rawName = (document.getElementById("w-name").value || "").trim();
     const tier = document.getElementById("w-tier").value;
     const origem = document.getElementById("w-origem").value;
     const why = (document.getElementById("w-why").value || "").trim();
     if (!rawName) return;
+    if (!isAdminMode() && sbClient && sbWorkspaceId) {
+      const ok = await sbSubmitSuggestion(rawName, tier, origem, why);
+      if (ok) e.target.reset();
+      return;
+    }
     const slug = rawName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("perfil-" + Date.now());
     const newProfile = {
       id: slug + "-" + String(Date.now()).slice(-4),
@@ -1400,7 +1662,7 @@
     persistSeletorLocal();
     e.target.reset();
     renderWatchlist();
-    syncSeletorToLocalServer();
+    syncSeletorToLocalServer(newProfile);
   });
 
   document.getElementById("btn-pull-sheet").addEventListener("click", async e => {
@@ -1489,6 +1751,7 @@
   applySidebar(localStorage.getItem(SB_KEY) === "1");
   renderAll();
   switchPage(["visao-geral", "radar", "producao", "apontamentos", "fence-jump"].includes(h) ? h : "visao-geral");
+  initSupabaseAuth();
 </script>
 </body>
 </html>
