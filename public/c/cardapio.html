@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Cardápio de Edição — Viral Motion Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-muted: #F3EFE7;
+      --surface-pill: #EFEAE0;
+      --border: #E5DFD3;
+      --border-strong: #D5CEC0;
+      --text: #16161A;
+      --text-secondary: #5B574F;
+      --text-muted: #888277;
+      --terracotta: #C85A32;
+      --amber: #F5C542;
+      --amber-soft: #FEF3C7;
+      --amber-text: #78530A;
+      --ink-btn: #16161A;
+      --ink-btn-hover: #2C2C34;
+      --success: #15803D;
+      --heart: #E11D48;
+      --shadow-sm: 0 2px 8px rgba(22, 22, 26, 0.04);
+      --shadow-md: 0 12px 28px rgba(22, 22, 26, 0.08);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    ::selection {
+      background: rgba(200, 90, 50, 0.18);
+      color: var(--text);
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+      border: 2px solid var(--bg);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    :focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 40px 24px 96px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px 28px;
+      margin-bottom: 26px;
+    }
+
+    .hero-copy {
+      max-width: 600px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4.4vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+
+    .hero-title em {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terracotta);
+      font-size: 1.08em;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* 3-Step Onboarding Strip */
+    .steps-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .step-num {
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      background: var(--ink-btn);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-sep {
+      color: var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Controls: Unified Mode Tabs + Contextual Sub-filters + Search */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 0 22px;
+      margin-bottom: 34px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-pill);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .mode-tab:active { transform: scale(0.97); }
+
+    .mode-tab .count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(22, 22, 26, 0.08);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mode-tab.active {
+      background: var(--ink-btn);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tab.active .count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 310px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--text);
+      box-shadow: 0 0 0 3px rgba(22, 22, 26, 0.08);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-pills.visible {
+      display: flex;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .pill-btn:active { transform: scale(0.97); }
+
+    .pill-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pill-btn .pill-count {
+      font-size: 11px;
+      opacity: 0.75;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .section-title em {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terracotta);
+      font-size: 1.1em;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: #1A1A20;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 260ms var(--ease-out);
+    }
+
+    .badge-id {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(22, 22, 26, 0.84);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 160ms var(--ease-out), color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .fav-btn:active { transform: scale(0.94); }
+    .fav-btn.is-fav { color: var(--heart); }
+
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .vibe-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vibe-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .vibe-pill.neutral {
+      background: var(--surface-pill);
+      color: var(--text-secondary);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .when-box {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .when-box strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-slug {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: none;
+      background: var(--ink-btn);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .copy-btn:active { transform: scale(0.97); }
+    .copy-btn.copied { background: var(--success); }
+
+    /* Relight Reference Base Card */
+    .base-ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .base-ref-thumb {
+      width: 88px;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 18px;
+      color: var(--text-secondary);
+    }
+
+    .empty strong {
+      display: block;
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* Lightbox (Animated opacity + scale(0.95 -> 1)) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 16, 20, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-card {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .lightbox.open .lightbox-card {
+      transform: scale(1);
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #0F0F12;
+      display: block;
+    }
+
+    .lightbox-info {
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-cmd {
+      padding: 0 18px 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(22, 22, 26, 0.85);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .lightbox-close:active { transform: scale(0.94); }
+
+    /* Carousel Interactive Preview Stage (4:5) */
+    .thumb-wrap.carousel-stage {
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 280ms var(--ease-out);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card:hover .thumb-wrap.carousel-stage img {
+      transform: none;
+    }
+
+    .car-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(22, 22, 26, 0.72);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+      transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .car-nav.prev { left: 10px; }
+    .car-nav.next { right: 10px; }
+    .car-nav:active { transform: translateY(-50%) scale(0.92); }
+
+    .car-bottom-bar {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .car-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(22, 22, 26, 0.74);
+      backdrop-filter: blur(6px);
+      pointer-events: auto;
+    }
+
+    .car-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      transition: width 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .car-dot.active {
+      width: 16px;
+      background: #FFFFFF;
+    }
+
+    .car-slide-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(22, 22, 26, 0.78);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      pointer-events: auto;
+    }
+
+    .car-zoom-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(22, 22, 26, 0.76);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .car-zoom-btn:active { transform: scale(0.92); }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .config-btn {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .config-btn:active { transform: scale(0.97); }
+
+    /* Lightbox Carousel Nav */
+    .lightbox-stage {
+      position: relative;
+      background: #0F0F12;
+    }
+
+    .lightbox-nav {
+      display: none;
+    }
+
+    .lightbox-nav.visible {
+      display: inline-flex;
+    }
+
+    /* Checklist & Briefing Configurator Modal */
+    .checklist-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 16, 20, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1100;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
+    }
+
+    .checklist-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .checklist-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.32);
+      transform: scale(0.96);
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .checklist-modal.open .checklist-sheet {
+      transform: scale(1);
+    }
+
+    .cl-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    .cl-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .cl-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .cl-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cl-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cl-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .cl-input, .cl-select, .cl-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .cl-textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .cl-input:focus, .cl-select:focus, .cl-textarea:focus {
+      outline: none;
+      border-color: var(--text);
+      box-shadow: 0 0 0 3px rgba(22, 22, 26, 0.07);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 8px;
+    }
+
+    .palette-opt {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 11px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+
+    .palette-opt:active { transform: scale(0.97); }
+
+    .palette-opt.active {
+      border-color: var(--text);
+      background: var(--surface-muted);
+      box-shadow: inset 0 0 0 1px var(--text);
+    }
+
+    .palette-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 4px;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .cl-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .cl-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .cl-check input {
+      accent-color: var(--ink-btn);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .cl-output {
+      background: #16161A;
+      color: #F3EFE7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      max-height: 165px;
+      overflow-y: auto;
+    }
+
+    .cl-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .cl-row { grid-template-columns: 1fr; }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pill-btn:hover { border-color: var(--border-strong); color: var(--text); }
+      .mode-tab:not(.active):hover { color: var(--text); }
+      .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+      .card:hover .thumb-wrap img { transform: scale(1.02); }
+      .fav-btn:hover { transform: scale(1.08); }
+      .copy-btn:hover { background: var(--ink-btn-hover); }
+      .config-btn:hover { background: var(--surface-muted); border-color: var(--text); }
+      .car-nav:hover, .car-zoom-btn:hover { background: rgba(10, 10, 14, 0.92); }
+      .lightbox-close:hover { background: #000000; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 24px 16px 64px; overflow-x: hidden; }
+      .step-sep { display: none; }
+      .steps-bar { width: 100%; }
+      .mode-tabs { width: 100%; }
+      .search-wrap { flex: 1 1 100%; min-width: 0; width: 100%; }
+      .grid { grid-template-columns: 1fr; }
+      .base-ref-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1 class="hero-title">O cardápio <em>de edição</em></h1>
+        <p class="hero-sub">
+          Escolha um estilo visual abaixo, copie o pedido e envie no chat junto com o seu vídeo gravado.
+        </p>
+      </div>
+      <div class="steps-bar" aria-label="Como usar">
+        <div class="step-item"><span class="step-num">1</span> Escolha o estilo</div>
+        <span class="step-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <div class="step-item"><span class="step-num">2</span> Copie o pedido</div>
+        <span class="step-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <div class="step-item"><span class="step-num">3</span> Cole no chat</div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="controls-top">
+        <div class="mode-tabs" id="modeTabs">
+          <button class="mode-tab active" data-mode="all">Todos <span class="count" id="cnt-all">62</span></button>
+          <button class="mode-tab" data-mode="motion">Edição &amp; Motion <span class="count" id="cnt-motion">10</span></button>
+          <button class="mode-tab" data-mode="carousel">Carrosséis <span class="count" id="cnt-carousel">10</span></button>
+          <button class="mode-tab" data-mode="avatar">Avatar <span class="count" id="cnt-avatar">2</span></button>
+          <button class="mode-tab" data-mode="relight">Iluminação <span class="count" id="cnt-relight">40</span></button>
+          <button class="mode-tab" data-mode="favorites">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            Favoritos <span class="count" id="cnt-fav">0</span>
+          </button>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="search" class="search-input" id="searchInput" placeholder="Buscar estilo, uso ou motor..." />
+        </div>
+      </div>
+
+      <div class="filter-pills" id="filterPills" aria-label="Subfiltros de Edição e Motion">
+        <button class="pill-btn active" data-filter="all">Todos de Motion <span class="pill-count">10</span></button>
+        <button class="pill-btn" data-filter="rapido">Ritmo Rápido <span class="pill-count">4</span></button>
+        <button class="pill-btn" data-filter="explainer">Explainer / B-Roll <span class="pill-count">2</span></button>
+        <button class="pill-btn" data-filter="ui">UI / Palco Central <span class="pill-count">4</span></button>
+      </div>
+
+      <div class="filter-pills" id="carouselFilterPills" aria-label="Subfiltros de Carrosséis">
+        <button class="pill-btn active" data-cfilter="all">Todos os Carrosséis <span class="pill-count">10</span></button>
+        <button class="pill-btn" data-cfilter="editorial">Editorial &amp; Cases <span class="pill-count">3</span></button>
+        <button class="pill-btn" data-cfilter="video">Vídeo &amp; Bastidores <span class="pill-count">2</span></button>
+        <button class="pill-btn" data-cfilter="dados-ui">Dados &amp; UI <span class="pill-count">2</span></button>
+        <button class="pill-btn" data-cfilter="autoridade">Autoridade &amp; Thread <span class="pill-count">3</span></button>
+      </div>
+    </section>
+
+    <div id="sectionsRoot"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Fechar" style="z-index:8;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="lightbox-stage">
+        <button class="car-nav prev lightbox-nav" id="lbPrev" aria-label="Slide anterior">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <img id="lightboxImg" src="" alt="" />
+        <button class="car-nav next lightbox-nav" id="lbNext" aria-label="Próximo slide">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <strong id="lightboxTitle" style="display:block;font-size:15px;"></strong>
+          <span id="lightboxSlug" style="font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;"></span>
+        </div>
+        <button class="copy-btn" id="lightboxCopyBtn">Copiar pedido</button>
+      </div>
+      <div class="lightbox-cmd" id="lightboxCmd"></div>
+    </div>
+  </div>
+
+  <div class="checklist-modal" id="checklistModal" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+    <div class="checklist-sheet">
+      <div class="cl-header">
+        <div>
+          <h2 class="cl-title" id="clTitle">Checklist de Produção — Carrossel</h2>
+          <p class="cl-sub" id="clSub">Defina copy, paleta, tipografia, imagens e vídeo antes de gerar os slides 4:5 (1080×1350).</p>
+        </div>
+        <button class="lightbox-close" id="clClose" style="position:static;" aria-label="Fechar configurador">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="cl-body">
+        <div class="cl-group">
+          <span class="cl-label"><span>1. Copy ou Briefing</span><span style="font-weight:500;text-transform:none;">Cole a ideia bruta ou a copy já dividida por slide</span></span>
+          <div class="cl-row">
+            <select class="cl-select" id="clInputMode">
+              <option value="briefing">Briefing / Tema bruto (criar copy e paginação)</option>
+              <option value="copy-pronta">Copy pronta (já tenho o texto por slide)</option>
+            </select>
+            <select class="cl-select" id="clSlideCount">
+              <option value="9" selected>9 slides (padrão outlier)</option>
+              <option value="8">8 slides</option>
+              <option value="7">7 slides</option>
+              <option value="6">6 slides</option>
+              <option value="10">10 slides</option>
+            </select>
+          </div>
+          <textarea class="cl-textarea" id="clCopyText" placeholder="Ex.: Tema: Por que autocustódia em Bitcoin importa em 2026 — ou cole aqui Slide 1, Slide 2, Slide 3..."></textarea>
+        </div>
+
+        <div class="cl-group">
+          <span class="cl-label"><span>2. Paleta de Cores</span></span>
+          <div class="palette-grid" id="clPaletteGrid">
+            <button type="button" class="palette-opt active" data-palette="financial-move">
+              <span class="palette-name">Financial Move</span>
+              <span class="swatches"><i class="swatch" style="background:#0A0C12"></i><i class="swatch" style="background:#F9F9F7"></i><i class="swatch" style="background:#FF9800"></i><i class="swatch" style="background:#FFCF00"></i><i class="swatch" style="background:#03A04A"></i></span>
+            </button>
+            <button type="button" class="palette-opt" data-palette="brands-editorial">
+              <span class="palette-name">Editorial Laranja</span>
+              <span class="swatches"><i class="swatch" style="background:#0E1117"></i><i class="swatch" style="background:#F7F7F5"></i><i class="swatch" style="background:#FF5A1F"></i><i class="swatch" style="background:#111111"></i></span>
+            </button>
+            <button type="button" class="palette-opt" data-palette="dark-fintech">
+              <span class="palette-name">Dark Fintech</span>
+              <span class="swatches"><i class="swatch" style="background:#090D16"></i><i class="swatch" style="background:#F8FAFC"></i><i class="swatch" style="background:#10B981"></i><i class="swatch" style="background:#38BDF8"></i></span>
+            </button>
+            <button type="button" class="palette-opt" data-palette="minimal-paper">
+              <span class="palette-name">Minimal Paper</span>
+              <span class="swatches"><i class="swatch" style="background:#F7F5F0"></i><i class="swatch" style="background:#16161A"></i><i class="swatch" style="background:#C85A32"></i><i class="swatch" style="background:#F5C542"></i></span>
+            </button>
+            <button type="button" class="palette-opt" data-palette="obsidian-gold">
+              <span class="palette-name">Obsidian Gold</span>
+              <span class="swatches"><i class="swatch" style="background:#0B0B0D"></i><i class="swatch" style="background:#F5F2EB"></i><i class="swatch" style="background:#D4AF37"></i><i class="swatch" style="background:#151519"></i></span>
+            </button>
+          </div>
+          <input type="text" class="cl-input" id="clCustomPalette" placeholder="Opcional: ajustar cores ou informar hex personalizado (ex.: fundo #10141E, acento #FF9800)" />
+        </div>
+
+        <div class="cl-row">
+          <div class="cl-group">
+            <span class="cl-label"><span>3. Tipografia</span></span>
+            <select class="cl-select" id="clTypography">
+              <option value="geometric-editorial">Geométrica Editorial (Inter / Plus Jakarta)</option>
+              <option value="editorial-serif-mix">Editorial Mix (Sans Bold + Serif Itálico)</option>
+              <option value="manifesto-condensed">Manifesto Condensada (Oswald / Caixa Alta)</option>
+              <option value="native-thread">Nativa Thread (Inter Clean)</option>
+            </select>
+          </div>
+          <div class="cl-group">
+            <span class="cl-label"><span>4. Inclusão de Vídeo / Motion</span></span>
+            <select class="cl-select" id="clVideoMode">
+              <option value="estatico">Sem vídeo (100% PNG 1080×1350)</option>
+              <option value="hibrido">Híbrido (Clipe na Capa/Slide 2 + CTA Animado)</option>
+              <option value="full-motion">Full Motion (Slides com vídeo/animação)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cl-group">
+          <span class="cl-label"><span>5. Origem das Imagens &amp; Checklist Técnico</span></span>
+          <div class="cl-checks">
+            <label class="cl-check"><input type="checkbox" id="chkImgOwn" checked /> Fotos próprias / Persona (Tasso)</label>
+            <label class="cl-check"><input type="checkbox" id="chkImgWeb" /> Pesquisa curada na internet</label>
+            <label class="cl-check"><input type="checkbox" id="chkImgNano" checked /> Geração no Nano Banana</label>
+            <label class="cl-check"><input type="checkbox" id="chkHeader" checked /> Cabeçalho editorial fixo no topo</label>
+            <label class="cl-check"><input type="checkbox" id="chkAlternate" checked /> Alternar ritmo claro ↔ escuro</label>
+            <label class="cl-check"><input type="checkbox" id="chkCredits" checked /> Créditos discretos + Safe zones 4:5</label>
+          </div>
+        </div>
+
+        <div class="cl-row">
+          <div class="cl-group">
+            <span class="cl-label"><span>6. Assinatura (@handle)</span></span>
+            <input type="text" class="cl-input" id="clHandle" value="@financialmove" />
+          </div>
+          <div class="cl-group">
+            <span class="cl-label"><span>7. Palavra-chave do CTA Final</span></span>
+            <input type="text" class="cl-input" id="clCtaKeyword" value="BITCOIN" />
+          </div>
+        </div>
+
+        <div class="cl-group">
+          <span class="cl-label"><span>Pedido Estruturado Gerado (pronto para colar no chat)</span></span>
+          <pre class="cl-output" id="clOutput"></pre>
+        </div>
+      </div>
+      <div class="cl-footer">
+        <span class="cl-sub">Motor: <code>scripts/carousel_engine.py</code> · Saída 4:5 (1080×1350)</span>
+        <button class="copy-btn" id="clCopyBtn">Copiar Briefing &amp; Comando</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // PRESETS_DATA_START
+    const PRESETS = [
+      {
+        id: "#01",
+        slug: "01-yap-demo-overlay",
+        group: "motion",
+        category: "explainer",
+        title: "Yap + Demo Flutuante & CTA Blur",
+        vibes: ["Explainer", "Demo de Tela"],
+        pace: "4 blocos + legenda",
+        thumb: "presets/thumbs/01-yap-demo-overlay.png",
+        description: "A-roll com card branco editorial no topo, demo flutuante no centro (~85%) sobre fundo desfocado com legenda amarela e CTA final limpo.",
+        when: "Tutoriais, demonstrações de software/SaaS e vídeos de autoridade.",
+        inputs: "A-roll + gravação de tela/print ou animação Remotion + CTA",
+        command: "Usa a skill viral-motion-clone com o preset #01 (01-yap-demo-overlay), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#02",
+        slug: "02-viral-breakdown-pip",
+        group: "motion",
+        category: "ui",
+        title: "Breakdown Viral (Mini-PiP + Setas)",
+        vibes: ["Análise / React", "Prova Social"],
+        pace: "Hook 2s + PiP",
+        thumb: "presets/thumbs/02-viral-breakdown-pip.png",
+        description: "Você falando com Mini-PiP centralizado na base, badge de métricas (ex: 17.4M views), B-roll em tela cheia e setas vermelhas apontando detalhes.",
+        when: "Análises de caso, reacts de vídeos/anúncios e explicação de bastidores.",
+        inputs: "A-roll + vídeo/imagem analisada (ou Remotion) + métrica do selo",
+        command: "Usa a skill viral-motion-clone com o preset #02 (02-viral-breakdown-pip), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#03",
+        slug: "03-news-cards-checklist",
+        group: "motion",
+        category: "explainer",
+        title: "Notícias, Prints & Checklists",
+        vibes: ["Notícia / Opinião", "Comparativo"],
+        pace: "Cards a cada 2–4s",
+        thumb: "presets/thumbs/03-news-cards-checklist.png",
+        description: "Câmera fixa com card de manchete abaixo da legenda, prints de artigos lado a lado dentro da área segura e comparativos visuais limpos.",
+        when: "Notícias do mercado, opiniões rápidas e guias práticos de certo vs errado.",
+        inputs: "A-roll + prints de notícias/telas (ou cards Remotion) + pontos",
+        command: "Usa a skill viral-motion-clone com o preset #03 (03-news-cards-checklist), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#04",
+        slug: "04-central-stage-editorial",
+        group: "motion",
+        category: "ui",
+        title: "Palco Central Editorial (Creme & Laranja)",
+        vibes: ["Tech / SaaS", "Palco 65/35"],
+        pace: "65% palco + 35% rosto",
+        thumb: "presets/thumbs/04-central-stage-editorial.png",
+        description: "Fundo creme liso com seu vídeo arredondado na base (Head Breakout), palco superior animado com conectores laranja, código e gráficos.",
+        when: "Explicar sistemas, métricas, engenharia ou ferramentas de IA com clareza.",
+        inputs: "A-roll + prints opcionais ou 100% animado em Remotion/Lemo",
+        command: "Usa a skill viral-motion-clone com o preset #04 (04-central-stage-editorial), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#05",
+        slug: "05-central-stage-pro",
+        group: "motion",
+        category: "ui",
+        title: "Palco Central Pro (Head Breakout + Quadriculado)",
+        vibes: ["Head Breakout", "Workflows"],
+        pace: "Palco ↔ câmera cheia",
+        thumb: "presets/thumbs/05-central-stage-pro.png",
+        description: "Card arredondado na base com Head & Hand Breakout sobre papel quadriculado claro, caixa única de prompt/sistema e alternância com câmera cheia.",
+        when: "Mostrar fluxos passo a passo, automações e uso de aplicativos de IA.",
+        inputs: "A-roll + prints/telas opcionais ou 100% animado em Remotion",
+        command: "Usa a skill viral-motion-clone com o preset #05 (05-central-stage-pro), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#06",
+        slug: "06-central-stage-dark-blueprint",
+        group: "motion",
+        category: "ui",
+        title: "Palco Central Dark (Blueprint)",
+        vibes: ["Dark Mode", "Framework"],
+        pace: "Blocos 2–4s",
+        thumb: "presets/thumbs/06-central-stage-dark-blueprint.png",
+        description: "Fundo escuro texturizado com tarja vermelha no título e diagrama central que acende etapa por etapa conforme sua fala.",
+        when: "Apresentar métodos proprietários, frameworks e roteiros estruturados.",
+        inputs: "A-roll + etapas do método (100% animado ou com prints)",
+        command: "Usa a skill viral-motion-clone com o preset #06 (06-central-stage-dark-blueprint), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#07",
+        slug: "07-multiscreen-editorial-grid",
+        group: "motion",
+        category: "rapido",
+        title: "Multiscreen & Editorial Grid",
+        vibes: ["Ritmo Rápido", "Estética Suíça"],
+        pace: "Troca a cada 0.8–2s",
+        thumb: "presets/thumbs/07-multiscreen-editorial-grid.png",
+        description: "Abertura em grid 2x2, diagramas brancos sobre o vídeo, mosaicos com contador e simulação de browser com cursor clicando.",
+        when: "Vídeos de founders, lançamentos de produto e conteúdo dinâmico de design.",
+        inputs: "A-roll + até 3 vídeos, imagens (Higgsfield) ou animações Remotion",
+        command: "Usa a skill viral-motion-clone com o preset #07 (07-multiscreen-editorial-grid), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#08",
+        slug: "08-kinetic-scrapbook-paper",
+        group: "motion",
+        category: "rapido",
+        title: "Tipografia Gigante & Recorte de Papel",
+        vibes: ["Scrapbook", "Alto Impacto"],
+        pace: "1.5–3s · Colagem",
+        thumb: "presets/thumbs/08-kinetic-scrapbook-paper.png",
+        description: "Tipografia amarela gigante atrás/à frente do sujeito alternando com cenas em papel texturizado, tabelas e adesivos recortados.",
+        when: "Hooks de alto impacto, convites, desafios e chamadas para lead magnets.",
+        inputs: "A-roll + imagens/adesivos (ou IA/Higgsfield) + frase gigante",
+        command: "Usa a skill viral-motion-clone com o preset #08 (08-kinetic-scrapbook-paper), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#09",
+        slug: "09-cinematic-story-hype",
+        group: "motion",
+        category: "rapido",
+        title: "Storytelling Cinematográfico + Hype UI",
+        vibes: ["Storytelling", "Code / HUD"],
+        pace: "Multi-ângulo + Hype",
+        thumb: "presets/thumbs/09-cinematic-story-hype.png",
+        description: "Esquete inicial dinâmica, tipografia amarela gigante de impacto, overlays transparentes de código/HUD e mockups de app clicáveis.",
+        when: "Lançamentos grandes, storytelling com humor e demos de apps de IA.",
+        inputs: "A-roll + vídeos/mockups extras (ou IA/Remotion) + frase gigante",
+        command: "Usa a skill viral-motion-clone com o preset #09 (09-cinematic-story-hype), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#10",
+        slug: "10-floating-scrapbook-cards",
+        group: "motion",
+        category: "rapido",
+        title: "Cards Flutuantes Scrapbook + Sticker à Esquerda",
+        vibes: ["Scrapbook", "Anúncios / Lista"],
+        pace: "6f spring · Dinâmico",
+        thumb: "presets/thumbs/10-floating-scrapbook-cards.png",
+        description: "Checklists e passos como cards de papel recortado com fita amarela flutuando sobre o A-roll, títulos gigantes no topo, stickers die-cut maiores à esquerda (fora da boca/rosto) e legenda cinética contínua.",
+        when: "Anúncios de resposta direta, listas passo a passo e hooks de alto impacto sem perder o contato visual com o comunicador.",
+        inputs: "A-roll limpo (ffmpeg-skill) + pontos do checklist + títulos gigantes",
+        command: "Usa a skill viral-motion-clone com o preset #10 (10-floating-scrapbook-cards), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#11",
+        slug: "11-blue-cutting-mat-blueprint",
+        group: "motion",
+        category: "rapido",
+        title: "Prancha Azul Milimetrada (Cutting Mat)",
+        vibes: ["Blueprint", "Prancha Técnica"],
+        pace: "6f spring · Dinâmico",
+        thumb: "presets/thumbs/11-blue-cutting-mat-blueprint.png",
+        description: "Prancha de desenho azul (#153E72) com grade branca milimetrada, régua em centímetros e barra de escala flutuando sobre o A-roll desfocado, títulos gigantes em Barlow Condensed ExtraBold, selo JetBrains Mono e stickers técnicos à esquerda.",
+        when: "Anúncios de resposta direta, diagnósticos financeiros/técnicos e frameworks passo a passo com estética arquitetônica e alta leitura.",
+        inputs: "A-roll limpo (normal ou espelhado) + pontos da prancha + títulos gigantes",
+        command: "Usa a skill viral-motion-clone com o preset #11 (11-blue-cutting-mat-blueprint), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#12",
+        slug: "12-cinematic-story-hype-orange",
+        group: "motion",
+        category: "cinema",
+        title: "Storytelling Cinematográfico + Hype UI",
+        vibes: ["Cinematográfico", "Hype Laranja"],
+        pace: "Multi-ângulo + Hype",
+        thumb: "presets/thumbs/12-cinematic-story-hype-orange.png",
+        description: "Esquete inicial dinâmica, tipografia laranja gigante de impacto, overlays transparentes de código/HUD e mockups de app clicáveis.",
+        when: "Lançamentos grandes, storytelling com humor e demos de apps de IA.",
+        inputs: "A-roll + vídeos/mockups extras (ou IA/Remotion) + frase gigante",
+        command: "Usa a skill viral-motion-clone com o preset #12 (12-cinematic-story-hype-orange), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#13",
+        slug: "13-kinetic-matchcut-tactile",
+        group: "motion",
+        category: "rapido",
+        title: "Kinetic Match-Cut & Tactile Motion",
+        vibes: ["Dopaminérgico", "Âmbar / Esmeralda", "SFX"],
+        pace: "1.2–2.2s · Claro ↔ Escuro",
+        thumb: "presets/thumbs/13-kinetic-matchcut-tactile.png",
+        description: "Alternância Obsidian ↔ Papel Off-White com insertos táteis (teclas Ctrl+C/V, odômetro 100 anos, pilha de imprensa e flip-clock HOJE 20:00), transições shutter-punch e trilha SFX sincronizada no frame.",
+        when: "Anúncios de resposta direta de alta retenção que precisam quebrar o plano fixo de câmera.",
+        inputs: "A-roll limpo (normal ou espelhado) + cor de destaque (Âmbar Dourado ou Verde Esmeralda) + pontos de prova",
+        command: "Usa a skill viral-motion-clone com o preset #13 (13-kinetic-matchcut-tactile), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#14",
+        slug: "14-velocity-editorial-25d",
+        group: "motion",
+        category: "rapido",
+        title: "Velocity Editorial 2.5D (Âmbar / Verde + SFX)",
+        vibes: ["Dopaminérgico", "2.5D Parallax", "SFX"],
+        pace: "3–5s · Transições Físicas",
+        thumb: "presets/thumbs/14-velocity-editorial-25d.png",
+        description: "Hook 2.5D behind-subject, freeze P&B com sujeito colorido à frente, gráfico vetorial vivo atrás do apresentador, shutter wipes, escada cinética +1.000% com micro camera shake, morph Passe VIP CTA e SFX.",
+        when: "Anúncios high-ticket, webinários diários e provas de assimetria com retenção máxima nos 3s iniciais.",
+        inputs: "A-roll limpo (normal ou espelhado) + recorte alpha rembg-local + timeline 0ms + SFX",
+        command: "Usa a skill viral-motion-clone com o preset #14 (14-velocity-editorial-25d), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#15",
+        slug: "15-kinetic-high-contrast-25d",
+        group: "motion",
+        category: "cinema",
+        title: "Kinetic High-Contrast 2.5D (Laranja + SFX)",
+        vibes: ["Alto Contraste", "Laranja Elétrico", "SFX"],
+        pace: "3–5s · Energia Máxima",
+        thumb: "presets/thumbs/15-kinetic-high-contrast-25d.png",
+        description: "Versão de impacto máximo para tráfego frio com tipografia Anton + laranja elétrico #FF6B00, freeze P&B, gráfico 2.5D atrás da cabeça, flashes de contraste, escada cinética e SFX sincronizado.",
+        when: "Aquisição em tráfego frio, testes A/B agressivos e ganchos diretos de dor/quebra de padrão.",
+        inputs: "A-roll limpo (normal ou espelhado) + recorte alpha rembg-local + timeline 0ms + SFX",
+        command: "Usa a skill viral-motion-clone com o preset #15 (15-kinetic-high-contrast-25d), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#C01",
+        slug: "C01-editorial-magazine-classic",
+        group: "carousel",
+        category: "editorial",
+        title: "Editorial Magazine Classic",
+        vibes: ["Editorial", "Foto + Off-White"],
+        pace: "9 slides · 4:5",
+        defaultPalette: "financial-move",
+        defaultTypography: "geometric-editorial",
+        defaultVideo: "estatico",
+        thumb: "presets/thumbs/carousels/C01-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C01-slide-1.png",
+          "presets/thumbs/carousels/C01-slide-2.png",
+          "presets/thumbs/carousels/C01-slide-3.png",
+          "presets/thumbs/carousels/C01-slide-4.png"
+        ],
+        slideLabels: ["Capa", "Slide 2", "Conteúdo", "CTA Final"],
+        description: "Capa foto full-bleed com vinheta escura, pílula de categoria e manchete com destaque de cor. Internos alternam dark full-bleed e off-white editorial com linha divisória fina.",
+        when: "Análises de mercado, notícias comentadas, teses de investimento e autoridade diária.",
+        inputs: "Briefing ou copy + fotos (próprias, web ou Nano Banana) + paleta + CTA",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C01 (Editorial Magazine Classic), iniciando pelo checklist de copy, paleta, imagens e vídeo:"
+      },
+      {
+        id: "#C02",
+        slug: "C02-floating-card-cover",
+        group: "carousel",
+        category: "editorial",
+        title: "Floating Card Cover (Case & Mercado)",
+        vibes: ["Estudo de Caso", "Card Flutuante"],
+        pace: "9 slides · 4:5",
+        defaultPalette: "brands-editorial",
+        defaultTypography: "geometric-editorial",
+        defaultVideo: "estatico",
+        thumb: "presets/thumbs/carousels/C02-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C02-slide-1.png",
+          "presets/thumbs/carousels/C02-slide-2.png",
+          "presets/thumbs/carousels/C02-slide-3.png",
+          "presets/thumbs/carousels/C02-slide-4.png"
+        ],
+        slideLabels: ["Capa", "Virada", "Análise", "CTA Final"],
+        description: "Capa com foto ou cor de marca nos 60% superiores e card branco arredondado flutuante na base com manchete, acento e tag de editoria no rodapé.",
+        when: "Estudos de caso, movimentos de grandes empresas/ativos, collabs e quebras de mercado.",
+        inputs: "Briefing ou copy + foto/logo do case + editoria + paleta",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C02 (Floating Card Cover), iniciando pelo checklist de copy, paleta, imagens e vídeo:"
+      },
+      {
+        id: "#C03",
+        slug: "C03-hybrid-video-split",
+        group: "carousel",
+        category: "video",
+        title: "Hybrid Video Split (Documentário)",
+        vibes: ["Foto + Vídeo", "Split Vertical"],
+        pace: "9 slides · Híbrido",
+        defaultPalette: "financial-move",
+        defaultTypography: "geometric-editorial",
+        defaultVideo: "hibrido",
+        thumb: "presets/thumbs/carousels/C03-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C03-slide-1.png",
+          "presets/thumbs/carousels/C03-slide-2.png",
+          "presets/thumbs/carousels/C03-slide-3.png",
+          "presets/thumbs/carousels/C03-slide-4.png"
+        ],
+        slideLabels: ["Capa Vídeo", "Split Vídeo", "Respiro", "CTA Final"],
+        description: "Carrossel híbrido com vídeo embutido: capa em clipe full-bleed + Slide 2 em split vertical (vídeo nos 58% superiores + bloco escuro inferior com manchete e explicação).",
+        when: "Cortes de entrevistas, lives do Tasso, análises com prova em vídeo e bastidores narrados.",
+        inputs: "Briefing ou copy + clipes MP4 (ou imagens) + paleta + CTA",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C03 (Hybrid Video Split), iniciando pelo checklist de copy, paleta, clipes de vídeo e imagens:"
+      },
+      {
+        id: "#C04",
+        slug: "C04-dark-tech-ui-stack",
+        group: "carousel",
+        category: "dados-ui",
+        title: "Dark Tech UI & AI Stack",
+        vibes: ["IA / Sistemas", "UI & Toggles"],
+        pace: "8 slides · Dark UI",
+        defaultPalette: "dark-fintech",
+        defaultTypography: "editorial-serif-mix",
+        defaultVideo: "hibrido",
+        thumb: "presets/thumbs/carousels/C04-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C04-slide-1.png",
+          "presets/thumbs/carousels/C04-slide-2.png",
+          "presets/thumbs/carousels/C04-slide-3.png",
+          "presets/thumbs/carousels/C04-slide-4.png"
+        ],
+        slideLabels: ["Capa UI", "Fluxo Dark", "Prova UI", "CTA Chat"],
+        description: "Capa com mistura de sans-serif bold + serifado itálico e cards numerados com toggles. Internos em navy escuro com fluxos de sistema, pílulas e CTA barra de chat.",
+        when: "Conteúdos sobre IA, Gorila IA, automações, ferramentas, frameworks e checklists técnicos.",
+        inputs: "Briefing ou lista de ferramentas/etapas + paleta + modo de motion",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C04 (Dark Tech UI & AI Stack), iniciando pelo checklist de copy, paleta, UI e vídeo:"
+      },
+      {
+        id: "#C05",
+        slug: "C05-data-waffle-infographic",
+        group: "carousel",
+        category: "dados-ui",
+        title: "Data & Waffle Infographic",
+        vibes: ["Dados / Macro", "Waffle 10×10"],
+        pace: "9 slides · Provas",
+        defaultPalette: "financial-move",
+        defaultTypography: "geometric-editorial",
+        defaultVideo: "estatico",
+        thumb: "presets/thumbs/carousels/C05-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C05-slide-1.png",
+          "presets/thumbs/carousels/C05-slide-2.png",
+          "presets/thumbs/carousels/C05-slide-3.png",
+          "presets/thumbs/carousels/C05-slide-4.png"
+        ],
+        slideLabels: ["Capa Dado", "Waffle 10×10", "Barras", "CTA Final"],
+        description: "Orientado a provas numéricas: dado gigante tabular na capa, matriz de pontos 10×10 (waffle chart), gráficos de barras limpos e legendas curtas com fonte.",
+        when: "Macroeconomia, inflação, Bitcoin vs. moeda fiduciária, estatísticas e relatórios.",
+        inputs: "Briefing + 2 a 5 números/percentuais reais + fonte + paleta",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C05 (Data & Waffle Infographic), iniciando pelo checklist de dados, copy e paleta:"
+      },
+      {
+        id: "#C06",
+        slug: "C06-split-collage-polaroid",
+        group: "carousel",
+        category: "editorial",
+        title: "Split Collage & Polaroid Story",
+        vibes: ["Colagem 50/50", "Comparativo"],
+        pace: "9 slides · Visual",
+        defaultPalette: "minimal-paper",
+        defaultTypography: "geometric-editorial",
+        defaultVideo: "estatico",
+        thumb: "presets/thumbs/carousels/C06-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C06-slide-1.png",
+          "presets/thumbs/carousels/C06-slide-2.png",
+          "presets/thumbs/carousels/C06-slide-3.png",
+          "presets/thumbs/carousels/C06-slide-4.png"
+        ],
+        slideLabels: ["Capa Polaroid", "Colagem 50/50", "Tese", "CTA Final"],
+        description: "Capa escura minimalista com moldura Polaroid centralizada e selo verificado. Slides internos com colagens 50/50 lado a lado para contraste visual imediato.",
+        when: "Comparativos Antes × Depois, Erro × Acerto, dois cenários e storytelling fotográfico.",
+        inputs: "Briefing ou copy + pares de imagens (próprias, web ou Nano Banana)",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C06 (Split Collage & Polaroid Story), iniciando pelo checklist de copy, imagens e paleta:"
+      },
+      {
+        id: "#C07",
+        slug: "C07-manifesto-display-impact",
+        group: "carousel",
+        category: "autoridade",
+        title: "Manifesto Display Impact (Pôster)",
+        vibes: ["Alto Impacto", "Fixar no Perfil"],
+        pace: "8–9 slides · Pôster",
+        defaultPalette: "obsidian-gold",
+        defaultTypography: "manifesto-condensed",
+        defaultVideo: "estatico",
+        thumb: "presets/thumbs/carousels/C07-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C07-slide-1.png",
+          "presets/thumbs/carousels/C07-slide-2.png",
+          "presets/thumbs/carousels/C07-slide-3.png",
+          "presets/thumbs/carousels/C07-slide-4.png"
+        ],
+        slideLabels: ["Capa Pôster", "Tese 01", "Princípio", "CTA Final"],
+        description: "Capa estilo pôster editorial: retrato dramático, headline condensada gigante em caixa alta, tag central com filetes laterais e subtítulo com seta (→ POR QUE...).",
+        when: "Teses fortes, previsões de ciclo, manifestos de marca e guias definitivos para fixar no topo.",
+        inputs: "Tese central + foto dramática (própria ou Nano Banana) + pontos do manifesto",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C07 (Manifesto Display Impact), iniciando pelo checklist de tese, foto e paleta:"
+      },
+      {
+        id: "#C08",
+        slug: "C08-authority-portrait-guide",
+        group: "carousel",
+        category: "autoridade",
+        title: "Authority Portrait Guide (Guia de Nicho)",
+        vibes: ["Autoridade", "Guia Prático"],
+        pace: "8–9 slides · Nicho",
+        defaultPalette: "financial-move",
+        defaultTypography: "geometric-editorial",
+        defaultVideo: "estatico",
+        thumb: "presets/thumbs/carousels/C08-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C08-slide-1.png",
+          "presets/thumbs/carousels/C08-slide-2.png",
+          "presets/thumbs/carousels/C08-slide-3.png",
+          "presets/thumbs/carousels/C08-slide-4.png"
+        ],
+        slideLabels: ["Capa Retrato", "Erro #01", "Passo #02", "CTA Final"],
+        description: "Retrato full-bleed do especialista (ou referência cultural) com vinheta escura, headline à esquerda com virada em cor de acento e passos práticos numerados nos internos.",
+        when: "Guias práticos para nichos específicos (holders, investidores, empresários) com persona Tasso.",
+        inputs: "Briefing ou passos + foto da persona/referência + público-alvo + paleta",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C08 (Authority Portrait Guide), iniciando pelo checklist de copy, persona e paleta:"
+      },
+      {
+        id: "#C09",
+        slug: "C09-visual-thread-breakdown",
+        group: "carousel",
+        category: "autoridade",
+        title: "Visual Thread / Native Breakdown",
+        vibes: ["Thread / X", "Alta Retenção"],
+        pace: "7–9 slides · Rápido",
+        defaultPalette: "minimal-paper",
+        defaultTypography: "native-thread",
+        defaultVideo: "estatico",
+        thumb: "presets/thumbs/carousels/C09-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C09-slide-1.png",
+          "presets/thumbs/carousels/C09-slide-2.png",
+          "presets/thumbs/carousels/C09-slide-3.png",
+          "presets/thumbs/carousels/C09-slide-4.png"
+        ],
+        slideLabels: ["Capa Thread", "Tópico 1", "Tópico + Prova", "CTA Nativo"],
+        description: "Estética nativa de leitura instantânea: cards limpos com avatar + @handle verificado, parágrafos curtos com palavras-chave destacadas, intercalados com prints e provas.",
+        when: "Insights rápidos, listas altamente salváveis, opiniões fortes e produção em escala.",
+        inputs: "Copy pronta ou 6–8 tópicos + avatar/handle + prints opcionais",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C09 (Visual Thread / Native Breakdown), iniciando pelo checklist de copy, handle e paleta:"
+      },
+      {
+        id: "#C10",
+        slug: "C10-raw-photo-dump-bts",
+        group: "carousel",
+        category: "video",
+        title: "Raw Photo Dump & Bastidores",
+        vibes: ["Bastidores", "Prova Social"],
+        pace: "6–9 slides · Orgânico",
+        defaultPalette: "financial-move",
+        defaultTypography: "native-thread",
+        defaultVideo: "hibrido",
+        thumb: "presets/thumbs/carousels/C10-slide-1.png",
+        slides: [
+          "presets/thumbs/carousels/C10-slide-1.png",
+          "presets/thumbs/carousels/C10-slide-2.png",
+          "presets/thumbs/carousels/C10-slide-3.png",
+          "presets/thumbs/carousels/C10-slide-4.png"
+        ],
+        slideLabels: ["Capa Real", "Colagem 2-Up", "Operação", "Fechamento"],
+        description: "Zero moldura pesada de anúncio: sequência narrativa de fotos reais full-bleed, colagens 2-up limpas de bastidores e encerramento orgânico.",
+        when: "Eventos, bastidores de gravação, entregas reais, comunidade e humanização de marca.",
+        inputs: "6 a 9 fotos/vídeos reais de bastidores + legenda narrativa curta",
+        command: "Usa o motor de carrosséis (viral-motion-clone / carousel_engine.py) com o preset #C10 (Raw Photo Dump & Bastidores), iniciando pelo checklist de fotos/vídeos e legenda:"
+      },
+      {
+        id: "#A1",
+        slug: "A1-podcast-felt-puppet",
+        group: "avatar",
+        category: "avatar",
+        title: "Podcast Fantoche de Feltro",
+        vibes: ["Personagem 3D/Feltro", "Estúdio Podcast"],
+        pace: "Performance Transfer",
+        thumb: "presets/thumbs/A1-podcast-felt-puppet.png",
+        description: "Transforma seu A-roll em estúdio podcast fundo preto com fantoche de feltro em plano único travado no especialista (entrevistador apenas como silhueta desfocada, suportando diálogo com 2 vozes sem errar o lip-sync).",
+        when: "Cortes de podcast, opiniões, storytelling criativo e canais faceless com identidade humana preservada.",
+        inputs: "A-roll + persona (ex: Tasso) + cenário escolhido",
+        command: "Usa a skill viral-motion-clone com o preset #A1 (A1-podcast-felt-puppet), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#A2",
+        slug: "A2-puppet-qa-box",
+        group: "avatar",
+        category: "avatar",
+        title: "Puppet Q&A Box",
+        vibes: ["Personagem 3D/Feltro", "Q&A / Caixinha"],
+        pace: "Performance Transfer",
+        thumb: "presets/thumbs/A2-puppet-qa-box.jpg",
+        description: "Fantoche de feltro/pelúcia frontal com caixa de pergunta/hook (Q&A), cenário modular (dark, studio-bokeh ou setup-proprio) e Master Puppet Lock para persistência de persona 1:1.",
+        when: "Respostas a perguntas da audiência, caixinhas do Instagram, hooks diretos para câmera e séries recorrentes com o mesmo personagem.",
+        inputs: "A-roll + persona + texto da pergunta + cenário",
+        command: "Usa a skill viral-motion-clone com o preset #A2 (A2-puppet-qa-box), iniciando pela coleta guiada de insumos:"
+      },
+      {
+        id: "#L1",
+        slug: "L1-relight-blind-sunset",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Blind Sunset (Golden Hour)",
+        vibes: ["Iluminação", "Pôr do Sol"],
+        pace: "LUT + Halation",
+        thumb: "presets/thumbs/L1-relight-blind-sunset.png",
+        description: "Luz dourada quente de fim de tarde com faixas suaves de persiana e halation nas altas luzes, preservando 100% da textura de pele.",
+        when: "Transformar um A-roll gravado em ambiente neutro em estética Golden Hour.",
+        command: "Usa a skill video-relight com o preset #L1 (Blind Sunset) para iluminar este vídeo:"
+      },
+      {
+        id: "#L2",
+        slug: "L2-relight-film-flash",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Film Flash (Analógico 35mm)",
+        vibes: ["Iluminação", "Flash 35mm"],
+        pace: "Flash + Falloff",
+        thumb: "presets/thumbs/L2-relight-film-flash.png",
+        description: "Flash frontal direto estilo filme 35mm destacando você com nitidez e escurecimento gradual do fundo sem estourar a pele.",
+        when: "Talking head editorial com destaque forte no sujeito e fundo mais escuro.",
+        command: "Usa a skill video-relight com o preset #L2 (Film Flash) para iluminar este vídeo:"
+      },
+      {
+        id: "#L3",
+        slug: "L3-relight-split",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Split (Recorte + Frio)",
+        vibes: ["Iluminação", "Split-Toning"],
+        pace: "Contraste Lateral",
+        thumb: "presets/thumbs/L3-relight-split.png",
+        description: "Contraste dramático com luz principal neutra/quente recortando o rosto contra sombras azul-profundo no ambiente.",
+        when: "Vídeos de posicionamento forte, estética noturna e clima cinematográfico.",
+        command: "Usa a skill video-relight com o preset #L3 (Split) para iluminar este vídeo:"
+      },
+      {
+        id: "#L4",
+        slug: "L4-relight-cinematic",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Cinematic (Teal & Orange)",
+        vibes: ["Iluminação", "Cinema LUT"],
+        pace: "Teal & Orange",
+        thumb: "presets/thumbs/L4-relight-cinematic.png",
+        description: "Color grading cinematográfico com curva tonal perceptiva, proteção de tons de pele e halation sutil apenas em altas luzes.",
+        when: "Dar acabamento de filme profissional para qualquer vídeo falando pra câmera.",
+        command: "Usa a skill video-relight com o preset #L4 (Cinematic) para iluminar este vídeo:"
+      },
+      {
+        id: "#L5",
+        slug: "L5-relight-window-negfill",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Motivated Window + Negative Fill",
+        vibes: ["Iluminação", "Janela 45°"],
+        pace: "Natural + Contraste",
+        thumb: "presets/thumbs/L5-relight-window-negfill.png",
+        description: "Luz natural difusa de janela a 45° com recorte escuro (negative fill) do lado oposto, catchlights limpos e poros preservados.",
+        when: "Vídeos de autoridade e entrevistas com estética orgânica de luz de janela.",
+        command: "Usa a skill video-relight com o preset #L5 (Motivated Window + Negative Fill) para iluminar este vídeo:"
+      },
+      {
+        id: "#L6",
+        slug: "L6-relight-kodak-vision3",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Kodak Vision3 2383",
+        vibes: ["Iluminação", "Película 35mm"],
+        pace: "Filme + Pele Quente",
+        thumb: "presets/thumbs/L6-relight-kodak-vision3.png",
+        description: "Emulação de película 35mm com altas luzes cremosas, tons de pele ricos e densidade fílmica nas sombras sem perder nitidez.",
+        when: "Storytelling, documentários curtos e vídeos com visual clássico de cinema.",
+        command: "Usa a skill video-relight com o preset #L6 (Kodak Vision3 2383) para iluminar este vídeo:"
+      },
+      {
+        id: "#L7",
+        slug: "L7-relight-rembrandt",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Rembrandt Editorial",
+        vibes: ["Iluminação", "Editorial 45°"],
+        pace: "Triângulo + Falloff",
+        thumb: "presets/thumbs/L7-relight-rembrandt.png",
+        description: "Luz principal esculpida a 45° formando o clássico triângulo de luz no rosto com fundo escurecido em 2–3 stops.",
+        when: "Vídeos densos, opiniões fortes e retratos com profundidade editorial.",
+        command: "Usa a skill video-relight com o preset #L7 (Rembrandt Editorial) para iluminar este vídeo:"
+      },
+      {
+        id: "#L8",
+        slug: "L8-relight-cinestill-800t",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: CineStill 800T",
+        vibes: ["Iluminação", "Tungstênio + Halation"],
+        pace: "Noturno + Halation",
+        thumb: "presets/thumbs/L8-relight-cinestill-800t.png",
+        description: "Luz prática quente de tungstênio contra ambiente frio crepuscular, com halation avermelhada sutil apenas nas altas luzes.",
+        when: "Gravações internas à noite, setups com luminária e estética urbana.",
+        command: "Usa a skill video-relight com o preset #L8 (CineStill 800T) para iluminar este vídeo:"
+      },
+      {
+        id: "#L9",
+        slug: "L9-relight-octabox-wrap",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Octabox Soft Wrap",
+        vibes: ["Iluminação", "Comercial Limpo"],
+        pace: "Softbox + Pele Real",
+        thumb: "presets/thumbs/L9-relight-octabox-wrap.png",
+        description: "Luz envolvente de octabox grande com transição suave entre luz e sombra e pele comercial nítida com poros visíveis.",
+        when: "Anúncios, reviews de produto e aulas onde clareza e limpeza importam.",
+        command: "Usa a skill video-relight com o preset #L9 (Octabox Soft Wrap) para iluminar este vídeo:"
+      },
+      {
+        id: "#L10",
+        slug: "L10-relight-bleach-bypass",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Bleach Bypass",
+        vibes: ["Iluminação", "Silver Retention"],
+        pace: "Alto Contraste",
+        thumb: "presets/thumbs/L10-relight-bleach-bypass.png",
+        description: "Estética de retenção de prata com dessaturação parcial, micro-contraste elevado, pretos profundos e realces aço-frio.",
+        when: "Hooks dramáticos, manifestos, bastidores intensos e estética de impacto.",
+        command: "Usa a skill video-relight com o preset #L10 (Bleach Bypass) para iluminar este vídeo:"
+      },
+      {
+        id: "#L11",
+        slug: "L11-relight-high-key",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: High-Key (Comercial Limpo)",
+        vibes: ["Iluminação", "Retrato"],
+        pace: "Claro + Arejado",
+        thumb: "presets/thumbs/L11-relight-high-key.png",
+        description: "Luz frontal ampla e preenchimento forte, quase sem sombras, baixo contraste e brancos luminosos com pele limpa.",
+        when: "Vídeos comerciais, tutoriais claros, reviews e estética minimalista.",
+        command: "Usa a skill video-relight com o preset #L11 (High-Key) para iluminar este vídeo:"
+      },
+      {
+        id: "#L12",
+        slug: "L12-relight-low-key",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Low-Key (Fundo Escuro)",
+        vibes: ["Iluminação", "Retrato"],
+        pace: "Pool de Luz",
+        thumb: "presets/thumbs/L12-relight-low-key.png",
+        description: "Ambiente quase totalmente em sombra profunda com uma luz principal suave criando um pool de destaque no rosto e tronco.",
+        when: "Storytelling intimista, reflexões sérias e estética dramática.",
+        command: "Usa a skill video-relight com o preset #L12 (Low-Key) para iluminar este vídeo:"
+      },
+      {
+        id: "#L13",
+        slug: "L13-relight-butterfly",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Butterfly / Paramount",
+        vibes: ["Iluminação", "Retrato"],
+        pace: "Glamour Frontal",
+        thumb: "presets/thumbs/L13-relight-butterfly.png",
+        description: "Luz principal alta e frontal criando uma pequena sombra em borboleta sob o nariz e contorno suave nas maçãs do rosto.",
+        when: "Close-ups de beleza, talking head elegante e retrato clássico de Hollywood.",
+        command: "Usa a skill video-relight com o preset #L13 (Butterfly / Paramount) para iluminar este vídeo:"
+      },
+      {
+        id: "#L14",
+        slug: "L14-relight-loop",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Loop (Natural)",
+        vibes: ["Iluminação", "Retrato"],
+        pace: "Modelagem Suave",
+        thumb: "presets/thumbs/L14-relight-loop.png",
+        description: "Luz suave levemente fora do eixo acima do nível dos olhos formando uma pequena sombra do nariz em direção à bochecha.",
+        when: "Uso versátil no dia a dia, aulas e vídeos de autoridade naturais.",
+        command: "Usa a skill video-relight com o preset #L14 (Loop) para iluminar este vídeo:"
+      },
+      {
+        id: "#L15",
+        slug: "L15-relight-broad",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Broad (Lado Aberto)",
+        vibes: ["Iluminação", "Retrato"],
+        pace: "Aberto + Quente",
+        thumb: "presets/thumbs/L15-relight-broad.png",
+        description: "Ilumina o lado mais largo do rosto voltado para a câmera com sombra suave no lado oposto e tons quentes naturais.",
+        when: "Conversas acolhedoras, entrevistas e vídeos com sensação aberta.",
+        command: "Usa a skill video-relight com o preset #L15 (Broad) para iluminar este vídeo:"
+      },
+      {
+        id: "#L16",
+        slug: "L16-relight-short",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Short (Esculpido)",
+        vibes: ["Iluminação", "Retrato"],
+        pace: "Profundidade",
+        thumb: "presets/thumbs/L16-relight-short.png",
+        description: "Ilumina o lado do rosto afastado da câmera, deixando o lado mais próximo em sombra suave para maior tridimensionalidade.",
+        when: "Retratos esculpidos, posicionamento forte e estética de entrevista.",
+        command: "Usa a skill video-relight com o preset #L16 (Short) para iluminar este vídeo:"
+      },
+      {
+        id: "#L17",
+        slug: "L17-relight-chiaroscuro",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Chiaroscuro (Old Master)",
+        vibes: ["Iluminação", "Retrato"],
+        pace: "Alto Contraste",
+        thumb: "presets/thumbs/L17-relight-chiaroscuro.png",
+        description: "Contraste pictórico extremo esculpindo rosto e mãos da escuridão profunda com realces quentes estilo pintura clássica.",
+        when: "Monólogos intensos, hooks cinematográficos e estética artística.",
+        command: "Usa a skill video-relight com o preset #L17 (Chiaroscuro) para iluminar este vídeo:"
+      },
+      {
+        id: "#L18",
+        slug: "L18-relight-silhouette",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Silhouette (Contraluz Total)",
+        vibes: ["Iluminação", "Dramático"],
+        pace: "Silhueta",
+        thumb: "presets/thumbs/L18-relight-silhouette.png",
+        description: "Fundo iluminado de forma brilhante e uniforme enquanto o sujeito fica sem luz frontal, lendo como silhueta recortada.",
+        when: "Mistério, teasers, transições dramáticas e abertura de histórias.",
+        command: "Usa a skill video-relight com o preset #L18 (Silhouette) para iluminar este vídeo:"
+      },
+      {
+        id: "#L19",
+        slug: "L19-relight-rim-backlight",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Rim / Backlight (Recorte)",
+        vibes: ["Iluminação", "Contraluz"],
+        pace: "Borda Brilhante",
+        thumb: "presets/thumbs/L19-relight-rim-backlight.png",
+        description: "Contraluz forte desenhando uma borda luminosa nítida ao redor do cabelo, ombros e braços para separar do fundo escuro.",
+        when: "Talking head noturno, tech/podcast e estética de estúdio moderno.",
+        command: "Usa a skill video-relight com o preset #L19 (Rim / Backlight) para iluminar este vídeo:"
+      },
+      {
+        id: "#L20",
+        slug: "L20-relight-hard-light",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Hard Light (Luz Dura)",
+        vibes: ["Iluminação", "Editorial"],
+        pace: "Sombras Nítidas",
+        thumb: "presets/thumbs/L20-relight-hard-light.png",
+        description: "Fonte direta sem difusão projetando sombras nítidas e definidas no rosto e nas superfícies com clareza e contraste direto.",
+        when: "Moda, estética editorial ousada e vídeos com atitude.",
+        command: "Usa a skill video-relight com o preset #L20 (Hard Light) para iluminar este vídeo:"
+      },
+      {
+        id: "#L21",
+        slug: "L21-relight-soft-light",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Soft Light (Difusa)",
+        vibes: ["Iluminação", "Suave"],
+        pace: "Roll-off Suave",
+        thumb: "presets/thumbs/L21-relight-soft-light.png",
+        description: "Fonte ampla e difusa envolvendo o sujeito com transição extremamente suave de sombras e realces naturais na pele.",
+        when: "Vídeos calmos, educação, bem-estar e beleza natural.",
+        command: "Usa a skill video-relight com o preset #L21 (Soft Light) para iluminar este vídeo:"
+      },
+      {
+        id: "#L22",
+        slug: "L22-relight-bounce",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Bounce (Luz Rebatida)",
+        vibes: ["Iluminação", "Natural"],
+        pace: "Quente Indireto",
+        thumb: "presets/thumbs/L22-relight-bounce.png",
+        description: "Luz indireta rebatida em parede ou rebatedor quente fora de quadro, criando atmosfera acolhedora de luz do dia.",
+        when: "Vlogs em casa, lifestyle e gravações espontâneas e confortáveis.",
+        command: "Usa a skill video-relight com o preset #L22 (Bounce) para iluminar este vídeo:"
+      },
+      {
+        id: "#L23",
+        slug: "L23-relight-top-light",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Top Light (Zenital)",
+        vibes: ["Iluminação", "Dramático"],
+        pace: "Interrogatório",
+        thumb: "presets/thumbs/L23-relight-top-light.png",
+        description: "Luz única diretamente de cima iluminando topo da cabeça e ombros enquanto olhos e queixo caem em sombra marcada.",
+        when: "Clima de suspense, sala de interrogatório, verdades duras.",
+        command: "Usa a skill video-relight com o preset #L23 (Top Light) para iluminar este vídeo:"
+      },
+      {
+        id: "#L24",
+        slug: "L24-relight-under-lighting",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Under Lighting (De Baixo)",
+        vibes: ["Iluminação", "Dramático"],
+        pace: "Fogueira / Terror",
+        thumb: "presets/thumbs/L24-relight-under-lighting.png",
+        description: "Luz quente vinda de baixo apontando para cima, projetando sombras invertidas sobre os olhos e testa.",
+        when: "Histórias de suspense, terror, mistério ou clima de fogueira.",
+        command: "Usa a skill video-relight com o preset #L24 (Under Lighting) para iluminar este vídeo:"
+      },
+      {
+        id: "#L25",
+        slug: "L25-relight-golden-hour",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Golden Hour (Pôr do Sol)",
+        vibes: ["Iluminação", "Natural"],
+        pace: "Âmbar Quente",
+        thumb: "presets/thumbs/L25-relight-golden-hour.png",
+        description: "Luz solar baixa e dourada entrando pela lateral com sombras longas suaves, pele dourada e brilho âmbar na lente.",
+        when: "Storytelling inspirador, lifestyle e estética de fim de tarde.",
+        command: "Usa a skill video-relight com o preset #L25 (Golden Hour) para iluminar este vídeo:"
+      },
+      {
+        id: "#L26",
+        slug: "L26-relight-blue-hour",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Blue Hour (Crepúsculo)",
+        vibes: ["Iluminação", "Natural"],
+        pace: "Azul Frio",
+        thumb: "presets/thumbs/L26-relight-blue-hour.png",
+        description: "Luz ambiente fria de crepúsculo sem sol direto, azuis profundos no ambiente e clima calmo e melancólico.",
+        when: "Reflexões noturnas, documentários e narrativa introspectiva.",
+        command: "Usa a skill video-relight com o preset #L26 (Blue Hour) para iluminar este vídeo:"
+      },
+      {
+        id: "#L27",
+        slug: "L27-relight-day-for-night",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Day-for-Night (Noite)",
+        vibes: ["Iluminação", "Cinema"],
+        pace: "Noturno Azul",
+        thumb: "presets/thumbs/L27-relight-day-for-night.png",
+        description: "Grade azul profundo com exposição reduzida e pele dessaturada para transformar cena diurna em noite de luar.",
+        when: "Transformar gravação de dia em cena noturna cinematográfica.",
+        command: "Usa a skill video-relight com o preset #L27 (Day-for-Night) para iluminar este vídeo:"
+      },
+      {
+        id: "#L28",
+        slug: "L28-relight-moonlight",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Moonlight (Luz do Luar)",
+        vibes: ["Iluminação", "Noturno"],
+        pace: "Azul Prateado",
+        thumb: "presets/thumbs/L28-relight-moonlight.png",
+        description: "Luz principal suave azul-prateada de baixo nível entrando fora de quadro com sombras gentis e atmosfera noturna silenciosa.",
+        when: "Cenas noturnas sutis, calma, mistério e estética lunar.",
+        command: "Usa a skill video-relight com o preset #L28 (Moonlight) para iluminar este vídeo:"
+      },
+      {
+        id: "#L29",
+        slug: "L29-relight-overcast-flat",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Overcast / Flat (Nublado)",
+        vibes: ["Iluminação", "Natural"],
+        pace: "Neutro Dessaturado",
+        thumb: "presets/thumbs/L29-relight-overcast-flat.png",
+        description: "Luz difusa de céu nublado quase sem direção ou sombras, cores contidas e grade fria neutra realista.",
+        when: "Documentário cru, jornalismo visual e estética realista discreta.",
+        command: "Usa a skill video-relight com o preset #L29 (Overcast / Flat) para iluminar este vídeo:"
+      },
+      {
+        id: "#L30",
+        slug: "L30-relight-practical",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Practical (Abajur / Lâmpada)",
+        vibes: ["Iluminação", "Ambiente"],
+        pace: "Tungstênio Quente",
+        thumb: "presets/thumbs/L30-relight-practical.png",
+        description: "Poças de luz quente de tungstênio motivadas por luminárias domésticas com espaços mais escuros entre elas.",
+        when: "Gravações em casa à noite com clima aconchegante e cinematográfico.",
+        command: "Usa a skill video-relight com o preset #L30 (Practical) para iluminar este vídeo:"
+      },
+      {
+        id: "#L31",
+        slug: "L31-relight-firelight",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Firelight / Candlelight",
+        vibes: ["Iluminação", "Dinâmico"],
+        pace: "Fogo + Flicker",
+        thumb: "presets/thumbs/L31-relight-firelight.png",
+        description: "Luz laranja baixa e quente com cintilação orgânica suave simulando fogo ou vela no vídeo inteiro (modulação temporal).",
+        when: "Histórias íntimas, lareira, clima acolhedor ou dramático noturno.",
+        command: "Usa a skill video-relight com o preset #L31 (Firelight / Candlelight) para iluminar este vídeo:"
+      },
+      {
+        id: "#L32",
+        slug: "L32-relight-venetian-blinds",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Venetian Blinds (Film Noir)",
+        vibes: ["Iluminação", "Noir / Gobo"],
+        pace: "Listras Noir",
+        thumb: "presets/thumbs/L32-relight-venetian-blinds.png",
+        description: "Faixas paralelas duras de luz e sombra projetadas por persianas fora de quadro com alto contraste film-noir.",
+        when: "Suspense, investigação, storytelling noir e hooks marcantes.",
+        command: "Usa a skill video-relight com o preset #L32 (Venetian Blinds) para iluminar este vídeo:"
+      },
+      {
+        id: "#L33",
+        slug: "L33-relight-dappled-gobo",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Dappled / Gobo (Folhagem)",
+        vibes: ["Iluminação", "Orgânico"],
+        pace: "Luz Quebrada",
+        thumb: "presets/thumbs/L33-relight-dappled-gobo.png",
+        description: "Luz solar quebrada em manchas suaves como se atravessasse folhas de árvores fora de quadro.",
+        when: "Lifestyle orgânico, natureza dentro de casa e estética poética.",
+        command: "Usa a skill video-relight com o preset #L33 (Dappled / Gobo) para iluminar este vídeo:"
+      },
+      {
+        id: "#L34",
+        slug: "L34-relight-god-rays",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Volumetric (God Rays)",
+        vibes: ["Iluminação", "Atmosférico"],
+        pace: "Feixes + Neblina",
+        thumb: "presets/thumbs/L34-relight-god-rays.png",
+        description: "Névoa atmosférica leve com feixes diagonais visíveis cortando a sala e iluminando ombros e cabelo.",
+        when: "Clima épico, espiritual, revelações e estética de sonho.",
+        command: "Usa a skill video-relight com o preset #L34 (Volumetric / God Rays) para iluminar este vídeo:"
+      },
+      {
+        id: "#L35",
+        slug: "L35-relight-neon",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Neon (Bicolor Club)",
+        vibes: ["Iluminação", "Estilizado"],
+        pace: "Laranja + Azul",
+        thumb: "presets/thumbs/L35-relight-neon.png",
+        description: "Inundação de neon saturado com laranja-avermelhado quente de um lado e azul elétrico do outro sobre sombras escuras.",
+        when: "Tech, música, games, estética cyberpunk e Reels de alto impacto.",
+        command: "Usa a skill video-relight com o preset #L35 (Neon) para iluminar este vídeo:"
+      },
+      {
+        id: "#L36",
+        slug: "L36-relight-monochrome-red",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Monochrome Red (Darkroom)",
+        vibes: ["Iluminação", "Estilizado"],
+        pace: "Vermelho Puro",
+        thumb: "presets/thumbs/L36-relight-monochrome-red.png",
+        description: "Cena inteira banhada em luz vermelha profunda de câmara escura, com realces vermelhos na pele e sombras carmesim.",
+        when: "Alertas, hooks urgentes, música, suspense e estética experimental.",
+        command: "Usa a skill video-relight com o preset #L36 (Monochrome Red) para iluminar este vídeo:"
+      },
+      {
+        id: "#L37",
+        slug: "L37-relight-screen-glow",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Screen Glow (Brilho de Tela)",
+        vibes: ["Iluminação", "Dinâmico"],
+        pace: "Azul-Branco + Flicker",
+        thumb: "presets/thumbs/L37-relight-screen-glow.png",
+        description: "Brilho frio azul-branco no rosto vindo de uma tela fora de quadro com cintilação sutil contínua no vídeo.",
+        when: "Programação, madrugadas no computador, IA e reviews de software.",
+        command: "Usa a skill video-relight com o preset #L37 (Screen Glow) para iluminar este vídeo:"
+      },
+      {
+        id: "#L38",
+        slug: "L38-relight-passing-light",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Passing Light (Faróis)",
+        vibes: ["Iluminação", "Dinâmico"],
+        pace: "Feixe em Movimento",
+        thumb: "presets/thumbs/L38-relight-passing-light.png",
+        description: "Ambiente escuro varrido ritmicamente por feixes brilhantes como faróis de carro ou trem passando fora de quadro.",
+        when: "Transições dinâmicas, narrativa urbana noturna e tensão.",
+        command: "Usa a skill video-relight com o preset #L38 (Passing Light) para iluminar este vídeo:"
+      },
+      {
+        id: "#L39",
+        slug: "L39-relight-strobe-flicker",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Strobe / Flicker (Estrobo)",
+        vibes: ["Iluminação", "Dinâmico"],
+        pace: "Pulsos Irregulares",
+        thumb: "presets/thumbs/L39-relight-strobe-flicker.png",
+        description: "Pulsos irregulares de luz fria alternando com escuridão como estrobo de balada ou lâmpada fluorescente falhando.",
+        when: "Hooks frenéticos, terror, música eletrônica e energia alta.",
+        command: "Usa a skill video-relight com o preset #L39 (Strobe / Flicker) para iluminar este vídeo:"
+      },
+      {
+        id: "#L40",
+        slug: "L40-relight-theatrical-spotlight",
+        group: "relight",
+        category: "iluminacao",
+        title: "Relight: Theatrical Spotlight (Palco)",
+        vibes: ["Iluminação", "Dramático"],
+        pace: "Foco Circular",
+        thumb: "presets/thumbs/L40-relight-theatrical-spotlight.png",
+        description: "Canhão de luz duro isolando o sujeito em um círculo brilhante enquanto todo o resto da sala cai em escuridão de palco.",
+        when: "Manifestos, stand-up, apresentações e destaque absoluto no orador.",
+        command: "Usa a skill video-relight com o preset #L40 (Theatrical Spotlight) para iluminar este vídeo:"
+      }
+    ];
+    // PRESETS_DATA_END
+
+    const STORAGE_KEY = "viral_motion_favorites_v1";
+    let favorites = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeMode = "all";
+    let activeFilter = "all";
+    let activeCarouselFilter = "all";
+    let searchQuery = "";
+    const carouselState = {};
+    let lbPreset = null;
+    let lbSlideIndex = 0;
+    let clActivePreset = null;
+    let clSelectedPalette = "financial-move";
+
+    const sectionsRoot = document.getElementById("sectionsRoot");
+    const cntFav = document.getElementById("cnt-fav");
+    const filterPills = document.getElementById("filterPills");
+    const carouselFilterPills = document.getElementById("carouselFilterPills");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxSlug = document.getElementById("lightboxSlug");
+    const lightboxCmd = document.getElementById("lightboxCmd");
+    const lightboxCopyBtn = document.getElementById("lightboxCopyBtn");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+
+    const checklistModal = document.getElementById("checklistModal");
+    const clTitle = document.getElementById("clTitle");
+    const clSub = document.getElementById("clSub");
+    const clOutput = document.getElementById("clOutput");
+    const clCopyBtn = document.getElementById("clCopyBtn");
+
+    const HEART_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+    const HEART_FILLED_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+    const CHEV_LEFT = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>`;
+    const CHEV_RIGHT = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
+    const ZOOM_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
+
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...favorites]));
+      cntFav.textContent = favorites.size;
+    }
+
+    function filterItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return PRESETS.filter(p => {
+        if (activeMode === "favorites") {
+          if (!favorites.has(p.id)) return false;
+        } else if (activeMode !== "all" && p.group !== activeMode) {
+          return false;
+        }
+        if (activeMode === "motion" && activeFilter !== "all" && p.category !== activeFilter) {
+          return false;
+        }
+        if (activeMode === "carousel" && activeCarouselFilter !== "all" && p.category !== activeCarouselFilter) {
+          return false;
+        }
+        if (q) {
+          const hay = `${p.id} ${p.slug} ${p.title} ${p.description} ${p.when} ${p.vibes.join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateCarouselDOM(id) {
+      const p = PRESETS.find(item => item.id === id);
+      if (!p || !p.slides) return;
+      const idx = carouselState[id] || 0;
+      const card = document.querySelector(`.card[data-preset-id="${id}"]`);
+      if (!card) return;
+      const track = card.querySelector(".carousel-track");
+      if (track) track.style.transform = `translateX(-${idx * 100}%)`;
+      const tag = card.querySelector(".car-slide-tag");
+      if (tag) {
+        const label = (p.slideLabels && p.slideLabels[idx]) ? ` · ${p.slideLabels[idx]}` : "";
+        tag.textContent = `${idx + 1}/${p.slides.length}${label}`;
+      }
+      card.querySelectorAll(".car-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === idx);
+      });
+    }
+
+    function stepCarousel(id, delta) {
+      const p = PRESETS.find(item => item.id === id);
+      if (!p || !p.slides) return;
+      const cur = carouselState[id] || 0;
+      carouselState[id] = (cur + delta + p.slides.length) % p.slides.length;
+      updateCarouselDOM(id);
+    }
+
+    function setCarouselSlide(id, idx) {
+      carouselState[id] = idx;
+      updateCarouselDOM(id);
+    }
+
+    function renderCarouselCard(p) {
+      const isFav = favorites.has(p.id);
+      const safeCmd = p.command.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const idx = carouselState[p.id] || 0;
+      const total = p.slides.length;
+      const label = (p.slideLabels && p.slideLabels[idx]) ? ` · ${p.slideLabels[idx]}` : "";
+      const slidesHtml = p.slides.map((src, i) => `
+        <div class="carousel-slide">
+          <img src="${src}" alt="${p.title} — Slide ${i + 1}" loading="lazy" />
+        </div>
+      `).join("");
+      const dotsHtml = p.slides.map((_, i) => `
+        <button class="car-dot ${i === idx ? "active" : ""}" onclick="event.stopPropagation(); setCarouselSlide('${p.id}', ${i})" aria-label="Slide ${i + 1}"></button>
+      `).join("");
+
+      return `
+        <article class="card" data-preset-id="${p.id}">
+          <div class="thumb-wrap carousel-stage" onclick="stepCarousel('${p.id}', 1)" title="Clique para girar os slides do carrossel">
+            <div class="carousel-track" style="transform: translateX(-${idx * 100}%);">
+              ${slidesHtml}
+            </div>
+            <span class="badge-id">${p.id}</span>
+            <button class="fav-btn ${isFav ? "is-fav" : ""}" onclick="event.stopPropagation(); toggleFav('${p.id}')" title="Favoritar" aria-label="Favoritar ${p.title}">
+              ${isFav ? HEART_FILLED_SVG : HEART_SVG}
+            </button>
+            <button class="car-nav prev" onclick="event.stopPropagation(); stepCarousel('${p.id}', -1)" aria-label="Slide anterior">${CHEV_LEFT}</button>
+            <button class="car-nav next" onclick="event.stopPropagation(); stepCarousel('${p.id}', 1)" aria-label="Próximo slide">${CHEV_RIGHT}</button>
+            <div class="car-bottom-bar">
+              <span class="car-slide-tag">${idx + 1}/${total}${label}</span>
+              <div class="car-dots">${dotsHtml}</div>
+              <button class="car-zoom-btn" onclick="event.stopPropagation(); openLightbox('${p.id}')" title="Ampliar carrossel" aria-label="Ampliar ${p.title}">${ZOOM_SVG}</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="vibe-pills">
+              <span class="vibe-pill">${p.vibes[0]}</span>
+              ${p.vibes[1] ? `<span class="vibe-pill neutral">${p.vibes[1]}</span>` : ""}
+              <span class="vibe-pill neutral">${p.pace}</span>
+            </div>
+            <h3 class="card-title">${p.title}</h3>
+            <p class="card-desc">${p.description}</p>
+            <p class="when-box"><strong>Quando usar:</strong> ${p.when}</p>
+            ${p.inputs ? `<p class="when-box"><strong>Aceita:</strong> ${p.inputs}</p>` : ""}
+            <div class="card-footer">
+              <button class="config-btn" onclick="openChecklist('${p.id}')">Checklist</button>
+              <button class="copy-btn" onclick="copyCmd('${safeCmd}', this)">Copiar pedido</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCard(p) {
+      if (p.group === "carousel" && p.slides) return renderCarouselCard(p);
+      const isFav = favorites.has(p.id);
+      const safeCmd = p.command.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return `
+        <article class="card">
+          <div class="thumb-wrap" onclick="openLightbox('${p.id}')">
+            <img src="${p.thumb}" alt="Exemplo visual do estilo ${p.title}" loading="lazy" />
+            <span class="badge-id">${p.id}</span>
+            <button class="fav-btn ${isFav ? "is-fav" : ""}" onclick="event.stopPropagation(); toggleFav('${p.id}')" title="Favoritar" aria-label="Favoritar ${p.title}">
+              ${isFav ? HEART_FILLED_SVG : HEART_SVG}
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="vibe-pills">
+              <span class="vibe-pill">${p.vibes[0]}</span>
+              ${p.vibes[1] ? `<span class="vibe-pill neutral">${p.vibes[1]}</span>` : ""}
+            </div>
+            <h3 class="card-title">${p.title}</h3>
+            <p class="card-desc">${p.description}</p>
+            <p class="when-box"><strong>Quando usar:</strong> ${p.when}</p>
+            ${p.inputs ? `<p class="when-box"><strong>Aceita:</strong> ${p.inputs}</p>` : ""}
+            <div class="card-footer">
+              <span class="card-slug" title="/${p.slug}">${p.slug}</span>
+              <button class="copy-btn" onclick="copyCmd('${safeCmd}', this)">Copiar pedido</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      cntFav.textContent = favorites.size;
+      filterPills.classList.toggle("visible", activeMode === "motion");
+      carouselFilterPills.classList.toggle("visible", activeMode === "carousel");
+      const items = filterItems();
+
+      if (!items.length) {
+        sectionsRoot.innerHTML = `
+          <div class="empty">
+            <strong>Nenhum estilo encontrado</strong>
+            Tente limpar a busca ou trocar a aba selecionada.
+          </div>`;
+        return;
+      }
+
+      const motionItems = items.filter(p => p.group === "motion");
+      const carouselItems = items.filter(p => p.group === "carousel");
+      const avatarItems = items.filter(p => p.group === "avatar");
+      const relightItems = items.filter(p => p.group === "relight");
+
+      let html = "";
+
+      if (carouselItems.length && activeMode === "carousel") {
+        html += renderCarouselSection(carouselItems);
+      }
+
+      if (motionItems.length) {
+        html += `
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Edição &amp; Motion <em>para Reels</em></h2>
+              <p class="section-sub">Você gravou falando pra câmera. Estes estilos levam o vídeo bruto ao Reels pronto.</p>
+            </div>
+            <div class="grid">${motionItems.map(renderCard).join("")}</div>
+          </section>
+        `;
+      }
+
+      if (carouselItems.length && activeMode !== "carousel") {
+        html += renderCarouselSection(carouselItems);
+      }
+
+      if (avatarItems.length) {
+        html += `
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Avatar &amp; <em>Personagem</em></h2>
+              <p class="section-sub">Performance transfer com Keyframe Âncora: transforma o comunicador em personagem preservando gestos, expressões e lip-sync.</p>
+            </div>
+            <div class="grid">${avatarItems.map(renderCard).join("")}</div>
+          </section>
+        `;
+      }
+
+      if (relightItems.length) {
+        html += `
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Iluminação <em>Cinematográfica (Relight)</em></h2>
+              <p class="section-sub">40 presets aplicados sobre a mesma foto base padrão na sala (sofá + quadros), preservando 100% dos tons naturais de pele.</p>
+            </div>
+            <div class="base-ref-card">
+              <img class="base-ref-thumb" src="presets/thumbs/relight-base.png" alt="Foto Base Padrão (Sem Relight)" onclick="openBaseLightbox()" />
+              <div>
+                <div class="vibe-pills" style="margin-bottom:6px;"><span class="vibe-pill neutral">Referência Padrão</span><span class="vibe-pill neutral">Antes do Relight</span></div>
+                <strong style="display:block;font-size:15px;margin-bottom:4px;">Foto Base — Sala Neutra (Sofá + Quadros)</strong>
+                <p class="card-desc">Cenário padrão com iluminação ambiente equilibrada usado como ponto de partida em todos os 40 efeitos abaixo para você comparar o resultado prático antes de copiar o comando.</p>
+              </div>
+            </div>
+            <div class="grid">${relightItems.map(renderCard).join("")}</div>
+          </section>
+        `;
+      }
+
+      sectionsRoot.innerHTML = html;
+    }
+
+    function renderCarouselSection(carouselItems) {
+      return `
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Carrosséis <em>4:5 (Engenharia Reversa dos Outliers)</em></h2>
+            <p class="section-sub">Clique em qualquer preview para girar os slides na hora. Use <strong>Checklist</strong> para escolher paleta (Financial Move ou outra), fonte, imagens (próprias, web ou Nano Banana) e vídeo.</p>
+          </div>
+          <div class="grid">${carouselItems.map(renderCard).join("")}</div>
+        </section>
+      `;
+    }
+
+    function toggleFav(id) {
+      if (favorites.has(id)) favorites.delete(id);
+      else favorites.add(id);
+      saveFavorites();
+      render();
+    }
+
+    function copyCmd(cmd, btn) {
+      navigator.clipboard.writeText(cmd);
+      const old = btn.textContent;
+      btn.textContent = "Copiado";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = old;
+        btn.classList.remove("copied");
+      }, 1700);
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lbPreset = null;
+    }
+
+    function updateLightboxSlide() {
+      if (!lbPreset || !lbPreset.slides) return;
+      lightboxImg.src = lbPreset.slides[lbSlideIndex];
+      const lbl = (lbPreset.slideLabels && lbPreset.slideLabels[lbSlideIndex]) ? ` — ${lbPreset.slideLabels[lbSlideIndex]}` : "";
+      lightboxTitle.textContent = `${lbPreset.id} · ${lbPreset.title} (${lbSlideIndex + 1}/${lbPreset.slides.length}${lbl})`;
+    }
+
+    function stepLightbox(delta) {
+      if (!lbPreset || !lbPreset.slides) return;
+      lbSlideIndex = (lbSlideIndex + delta + lbPreset.slides.length) % lbPreset.slides.length;
+      updateLightboxSlide();
+    }
+
+    function openBaseLightbox() {
+      lbPreset = null;
+      lbPrev.classList.remove("visible");
+      lbNext.classList.remove("visible");
+      lightboxImg.src = "presets/thumbs/relight-base.png";
+      lightboxImg.alt = "Foto Base Padrão (Sem Relight)";
+      lightboxTitle.textContent = "Foto Base Padrão (Sem Relight)";
+      lightboxSlug.textContent = "/relight-base";
+      lightboxCmd.textContent = "";
+      lightboxCopyBtn.style.display = "none";
+      lightbox.classList.add("open");
+    }
+
+    function openLightbox(id) {
+      const p = PRESETS.find(item => item.id === id);
+      if (!p) return;
+      if (p.slides && p.slides.length > 1) {
+        lbPreset = p;
+        lbSlideIndex = carouselState[p.id] || 0;
+        lbPrev.classList.add("visible");
+        lbNext.classList.add("visible");
+        updateLightboxSlide();
+      } else {
+        lbPreset = null;
+        lbPrev.classList.remove("visible");
+        lbNext.classList.remove("visible");
+        lightboxImg.src = p.thumb;
+        lightboxTitle.textContent = `${p.id} · ${p.title}`;
+      }
+      lightboxImg.alt = p.title;
+      lightboxSlug.textContent = `/${p.slug}`;
+      lightboxCmd.textContent = p.command;
+      lightboxCopyBtn.style.display = "";
+      lightboxCopyBtn.onclick = () => copyCmd(p.command, lightboxCopyBtn);
+      lightbox.classList.add("open");
+    }
+
+    /* Checklist & Briefing Configurator */
+    function buildChecklistPrompt() {
+      if (!clActivePreset) return "";
+      const mode = document.getElementById("clInputMode").value;
+      const slides = document.getElementById("clSlideCount").value;
+      const copyText = document.getElementById("clCopyText").value.trim();
+      const customPal = document.getElementById("clCustomPalette").value.trim();
+      const typo = document.getElementById("clTypography").value;
+      const videoMode = document.getElementById("clVideoMode").value;
+      const handle = document.getElementById("clHandle").value.trim() || "@financialmove";
+      const cta = document.getElementById("clCtaKeyword").value.trim() || "BITCOIN";
+
+      const imgSources = [];
+      if (document.getElementById("chkImgOwn").checked) imgSources.push("Fotos próprias / Persona");
+      if (document.getElementById("chkImgWeb").checked) imgSources.push("Pesquisa curada na internet");
+      if (document.getElementById("chkImgNano").checked) imgSources.push("Geração via Nano Banana");
+
+      const checks = [];
+      if (document.getElementById("chkHeader").checked) checks.push("Cabeçalho editorial fixo");
+      if (document.getElementById("chkAlternate").checked) checks.push("Alternar ritmo claro/escuro");
+      if (document.getElementById("chkCredits").checked) checks.push("Créditos discretos + Safe zones 4:5");
+
+      const paletteLine = customPal ? `${clSelectedPalette} (ajuste: ${customPal})` : clSelectedPalette;
+      const contentBlock = copyText || "[Cole aqui o seu briefing ou a copy por slide]";
+
+      return [
+        `Produza um carrossel 4:5 (1080×1350) usando o motor scripts/carousel_engine.py com o preset ${clActivePreset.id} (${clActivePreset.title}):`,
+        `- Modo de entrada: ${mode === "briefing" ? "Briefing bruto (criar copy e paginação)" : "Copy pronta por slide"}`,
+        `- Paginação: ${slides} slides`,
+        `- Paleta: ${paletteLine}`,
+        `- Tipografia: ${typo}`,
+        `- Origem das imagens: ${imgSources.length ? imgSources.join(" + ") : "Definir na produção"}`,
+        `- Vídeo / Motion: ${videoMode}`,
+        `- Assinatura (@handle): ${handle} | CTA Final: "Comente ${cta}"`,
+        `- Checklist técnico: ${checks.join(" · ") || "Padrão do preset"}`,
+        ``,
+        `CONTEÚDO / BRIEFING:`,
+        contentBlock
+      ].join("\n");
+    }
+
+    function refreshChecklistOutput() {
+      clOutput.textContent = buildChecklistPrompt();
+    }
+
+    function openChecklist(id) {
+      const p = PRESETS.find(item => item.id === id);
+      if (!p) return;
+      clActivePreset = p;
+      clTitle.textContent = `${p.id} · ${p.title}`;
+      clSub.textContent = `${p.pace} · Engenharia Reversa dos Outliers · Saída pronta em 1080×1350 (PNG/MP4)`;
+      clSelectedPalette = p.defaultPalette || "financial-move";
+      document.querySelectorAll("#clPaletteGrid .palette-opt").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.palette === clSelectedPalette);
+      });
+      document.getElementById("clTypography").value = p.defaultTypography || "geometric-editorial";
+      document.getElementById("clVideoMode").value = p.defaultVideo || "estatico";
+      refreshChecklistOutput();
+      checklistModal.classList.add("open");
+    }
+
+    function closeChecklist() {
+      checklistModal.classList.remove("open");
+    }
+
+    document.getElementById("clPaletteGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".palette-opt");
+      if (!btn) return;
+      clSelectedPalette = btn.dataset.palette;
+      document.querySelectorAll("#clPaletteGrid .palette-opt").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      refreshChecklistOutput();
+    });
+
+    ["clInputMode", "clSlideCount", "clCopyText", "clCustomPalette", "clTypography", "clVideoMode", "clHandle", "clCtaKeyword", "chkImgOwn", "chkImgWeb", "chkImgNano", "chkHeader", "chkAlternate", "chkCredits"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", refreshChecklistOutput);
+        el.addEventListener("change", refreshChecklistOutput);
+      }
+    });
+
+    document.getElementById("clClose").addEventListener("click", closeChecklist);
+    checklistModal.addEventListener("click", (e) => { if (e.target === checklistModal) closeChecklist(); });
+    clCopyBtn.addEventListener("click", () => copyCmd(clOutput.textContent, clCopyBtn));
+
+    lbPrev.addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(-1); });
+    lbNext.addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(1); });
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (checklistModal.classList.contains("open")) closeChecklist();
+        else if (lightbox.classList.contains("open")) closeLightbox();
+      } else if (lightbox.classList.contains("open") && lbPreset) {
+        if (e.key === "ArrowRight") stepLightbox(1);
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+      }
+    });
+
+    function syncDynamicCounts() {
+      document.getElementById("cnt-all").textContent = PRESETS.length;
+      const motionTotal = PRESETS.filter(p => p.group === "motion").length;
+      const carouselTotal = PRESETS.filter(p => p.group === "carousel").length;
+      document.getElementById("cnt-motion").textContent = motionTotal;
+      document.getElementById("cnt-carousel").textContent = carouselTotal;
+      document.getElementById("cnt-avatar").textContent = PRESETS.filter(p => p.group === "avatar").length;
+      document.getElementById("cnt-relight").textContent = PRESETS.filter(p => p.group === "relight").length;
+
+      const filterMap = {
+        all: motionTotal,
+        rapido: PRESETS.filter(p => p.group === "motion" && p.category === "rapido").length,
+        explainer: PRESETS.filter(p => p.group === "motion" && p.category === "explainer").length,
+        ui: PRESETS.filter(p => p.group === "motion" && p.category === "ui").length,
+      };
+      document.querySelectorAll("#filterPills .pill-btn").forEach(btn => {
+        const key = btn.dataset.filter;
+        if (key in filterMap) {
+          const span = btn.querySelector(".pill-count");
+          if (span) span.textContent = filterMap[key];
+        }
+      });
+
+      const cFilterMap = {
+        all: carouselTotal,
+        editorial: PRESETS.filter(p => p.group === "carousel" && p.category === "editorial").length,
+        video: PRESETS.filter(p => p.group === "carousel" && p.category === "video").length,
+        "dados-ui": PRESETS.filter(p => p.group === "carousel" && p.category === "dados-ui").length,
+        autoridade: PRESETS.filter(p => p.group === "carousel" && p.category === "autoridade").length,
+      };
+      document.querySelectorAll("#carouselFilterPills .pill-btn").forEach(btn => {
+        const key = btn.dataset.cfilter;
+        if (key in cFilterMap) {
+          const span = btn.querySelector(".pill-count");
+          if (span) span.textContent = cFilterMap[key];
+        }
+      });
+    }
+
+    document.getElementById("modeTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mode-tab");
+      if (!btn) return;
+      document.querySelectorAll(".mode-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeMode = btn.dataset.mode;
+      if (activeMode !== "motion") {
+        activeFilter = "all";
+        document.querySelectorAll("#filterPills .pill-btn").forEach(p => {
+          p.classList.toggle("active", p.dataset.filter === "all");
+        });
+      }
+      if (activeMode !== "carousel") {
+        activeCarouselFilter = "all";
+        document.querySelectorAll("#carouselFilterPills .pill-btn").forEach(p => {
+          p.classList.toggle("active", p.dataset.cfilter === "all");
+        });
+      }
+      render();
+    });
+
+    document.getElementById("filterPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      document.querySelectorAll("#filterPills .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      render();
+    });
+
+    document.getElementById("carouselFilterPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      document.querySelectorAll("#carouselFilterPills .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCarouselFilter = btn.dataset.cfilter;
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    syncDynamicCounts();
+    render();
+  </script>
+</body>
+</html>
