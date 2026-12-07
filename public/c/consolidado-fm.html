@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Financial Move &amp; Gorila Explica — Consolidado de Entregas &amp; Custos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f9f9f7;
+      --surface: #ffffff;
+      --tint: #f2f1ec;
+      --ink: #111110;
+      --ink-2: #4a4945;
+      --ink-3: #75736d;
+      --hairline: #e6e4dd;
+      --fm-orange: #ff9800;
+      --ok: #03a04a;
+      --ok-soft: #ecfdf3;
+      --warn: #b45309;
+      --warn-soft: #fff7ed;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    * { box-sizing: border-box; }
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { margin: 0; font-size: 14px; line-height: 1.5; }
+
+    /* Topbar */
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--hairline); position: sticky; top: 0; z-index: 20; }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .fm-logo { height: 24px; width: auto; display: block; }
+    .sep { color: #d4d1c8; }
+    .brand-sub { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+
+    /* Primary Page Tabs */
+    .top-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-tabs {
+      display: inline-flex; background: var(--tint); padding: 3px; border-radius: 7px; border: 1px solid var(--hairline);
+    }
+    .nav-tab {
+      appearance: none; background: transparent; color: var(--ink-2); border: none;
+      border-radius: 5px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab:active { transform: scale(0.97); }
+    .nav-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(17,17,16,0.06); }
+
+    .btn {
+      appearance: none; display: inline-flex; align-items: center; gap: 7px;
+      background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
+      border-radius: 6px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: background-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+    .btn:hover { background: #2b2a28; }
+    .btn:active { transform: scale(0.97); }
+
+    /* Layout */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 72px; }
+    .head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .head h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+    .head p { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); }
+    .meta { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface);
+      overflow: hidden; margin-bottom: 28px;
+    }
+    .kpi-strip.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1080px) { .kpi-strip, .kpi-strip.cols-4 { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .kpi-strip, .kpi-strip.cols-4 { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { padding: 15px 16px; border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+    .kpi:last-child { border-right: none; }
+    .kpi-lbl { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); }
+    .kpi-val {
+      margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 600;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    }
+    .kpi-val.ok { color: var(--ok); }
+    .kpi-sub { margin-top: 4px; font-size: 11.5px; color: var(--ink-3); line-height: 1.35; }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin: 0 0 12px; flex-wrap: wrap;
+    }
+    .sec-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .sec-sub { font-size: 12.5px; color: var(--ink-3); }
+
+    /* Filter Pills */
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .pill {
+      appearance: none; background: var(--surface); color: var(--ink-2);
+      border: 1px solid var(--hairline); border-radius: 6px; padding: 6px 11px;
+      font-size: 12.5px; font-weight: 500; cursor: pointer;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+    .pill:hover { background: var(--tint); color: var(--ink); }
+    .pill:active { transform: scale(0.97); }
+    .pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 600; }
+    .pill .cnt {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; opacity: 0.72; margin-left: 4px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px;
+      overflow-x: auto; margin-bottom: 28px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--ink-3); padding: 11px 14px;
+      border-bottom: 1px solid var(--hairline); background: var(--paper); white-space: nowrap;
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    tr.is-hidden { display: none; }
+    .sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+    .num { text-align: right; font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 500; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+    .code-pill {
+      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600;
+      padding: 2px 6px; border-radius: 4px; background: var(--tint); color: var(--ink); white-space: nowrap;
+    }
+    .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-muted { background: var(--tint); color: var(--ink-3); }
+    .tag-ink { background: var(--tint); color: var(--ink); }
+
+    /* Bars */
+    .bar-cell { width: 170px; white-space: nowrap; vertical-align: middle; }
+    .bar-track { display: inline-block; width: 95px; height: 6px; background: var(--tint); border-radius: 3px; overflow: hidden; vertical-align: middle; margin-right: 8px; }
+    .bar-fill { height: 100%; border-radius: 3px; }
+    .fill-ink { background: var(--ink); }
+    .fill-orange { background: var(--fm-orange); }
+    .pct { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+    /* Split Grids */
+    .split-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; margin-bottom: 28px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; }
+    @media (max-width: 960px) { .split-grid, .grid-2 { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; }
+    .panel-head { padding: 13px 16px; border-bottom: 1px solid var(--hairline); background: var(--paper); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); }
+    .list-row { padding: 12px 16px; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .list-row:last-child { border-bottom: none; }
+    .list-title { font-weight: 600; font-size: 13px; color: var(--ink); }
+
+    .foot-note { font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--hairline); padding-top: 14px; }
+    @media print {
+      .no-print { display: none !important; }
+      .topbar { position: static; }
+      body { background: #fff; }
+      .tab-pane { display: block !important; margin-bottom: 36px; }
+      tr.is-hidden { display: table-row; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="fm-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 571.87 97.77" aria-label="Financial Move">
+          <defs>
+            <style>.j{fill:#111110;}.k{fill:url(#f);}.l{fill:url(#g);}.m{fill:url(#i);}.n{clip-path:url(#d);}.o{fill:url(#h);}.p{fill:url(#e);}.q{fill:none;}</style>
+            <clipPath id="d"><rect class="q" width="571.87" height="97.77"></rect></clipPath>
+            <linearGradient id="e" x1="-4.12" y1="46.79" x2="17.5" y2="130.69" gradientTransform="translate(0 143.63) scale(1 -1)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f90"></stop><stop offset="1" stop-color="#ff0"></stop></linearGradient>
+            <linearGradient id="f" x1="39.74" y1="46.07" x2="23.51" y2="119.36" xlink:href="#e"></linearGradient>
+            <linearGradient id="g" x1="42.72" y1="47.78" x2="70.18" y2="141.43" xlink:href="#e"></linearGradient>
+            <linearGradient id="h" x1="73.24" y1="46.07" x2="89.49" y2="119.36" xlink:href="#e"></linearGradient>
+            <linearGradient id="i" x1="117.11" y1="46.79" x2="95.48" y2="130.69" xlink:href="#e"></linearGradient>
+          </defs>
+          <g class="n"><g>
+            <path class="j" d="M186.07,41h-6.06c-.78,0-1.29,.07-1.53,.21-1.37,.78-2.46,1.95-3.29,3.5-.1,.19-.14,.63-.14,1.32v3.87h8.91v3.8h-8.91v27.61h-3.94v-27.61h-5.19v-3.8h5.19v-4.02c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.17-.88,2.67-1.32,4.53-1.32h6.14v3.8h-.01Zm10.75,40.33h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.7,38.58h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.63-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.12,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81,.01h-3.94l-.65-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.74-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.22-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.22,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.52,1.39,.93,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.74,5.19h.02Zm-10.16-3.66c.83-.44,1.83-1.09,2.99-1.97,1.21-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.22,.68-.22,1.16v1.46c0,.49,.07,.88,.22,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h.01Zm44.83,3.66h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.62-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.11,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81-6.13c-1.21,2.24-2.65,3.94-4.31,5.12-1.21,.93-2.71,1.39-4.45,1.39h-7.45c-1.81,0-3.31-.46-4.53-1.39-1.02-.74-2.11-1.9-3.29-3.5-.68-1.02-1.02-2.32-1.02-3.87v-14.61c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.21-.93,2.73-1.39,4.53-1.39h7.23c1.76,0,3.24,.46,4.45,1.39,1.32,.97,2.76,2.71,4.31,5.19l-3.8,1.25c-.3-.63-.81-1.32-1.53-2.04-.73-.78-1.39-1.34-1.97-1.68-.34-.19-.78-.3-1.32-.3h-7.3c-.54,0-.97,.1-1.32,.3-1.46,.83-2.6,2.02-3.43,3.58-.14,.3-.22,.7-.22,1.25v14.32c0,.53,.07,.95,.22,1.25,.34,.63,.83,1.32,1.46,2.04,.68,.68,1.32,1.19,1.9,1.53,.34,.19,.78,.3,1.32,.3h7.6c.53,0,.97-.1,1.32-.3,.58-.34,1.25-.88,1.97-1.6,.74-.78,1.22-1.44,1.46-1.97l.07-.14,3.8,1.32v-.03Zm13.52,6.14h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.34,38.58h-3.94l-.66-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.73-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.21-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.5-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.21,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.53,1.39,.92,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.73,5.19h.01Zm-10.15-3.66c.83-.44,1.83-1.09,2.99-1.97,1.22-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.21,.68-.21,1.16v1.46c0,.49,.07,.88,.21,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h0Zm24.81,3.66h-3.94c-.05-.3-.17-.93-.37-1.9-.19-.97-.3-1.71-.3-2.2V37.49h3.94v38.86c0,.58,.1,1.46,.3,2.63,.19,1.16,.32,1.95,.37,2.34h0Zm69.6-.01h-7.3v-22.21c0-.14-.02-.3-.07-.44-.44-.83-1.2-1.58-2.27-2.27-.09-.05-.3-.07-.58-.07h-3.36c-1.02,0-2.43,.97-4.24,2.92v22.07h-7.3v-22.21c0-.19-.02-.34-.07-.44-.39-.74-1.19-1.48-2.41-2.27-.1-.05-.3-.07-.58-.07h-3.36c-.3,0-.61,.07-.95,.21-.3,.1-.56,.21-.81,.37-.25,.1-.51,.3-.81,.58-.3,.25-.51,.44-.65,.58-.14,.14-.37,.39-.65,.74-.25,.3-.39,.46-.44,.51v21.99h-7.3v-25.06l-.73-6.5h7.16l.37,1.68c1.9-1.37,3.43-2.04,4.61-2.04h3.65c2.04,0,3.82,.53,5.33,1.6,.58,.44,1.29,1.07,2.12,1.9l1.6-1.25c2-1.51,3.75-2.27,5.26-2.27h3.66c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v22.35l-.03,.02Zm35.64-9.2c0,1.85-.42,3.34-1.25,4.45-.88,1.32-2.04,2.51-3.51,3.58-1.46,1.02-3.24,1.53-5.33,1.53h-6.87c-2.04,0-3.8-.51-5.26-1.53-.53-.39-1.19-.97-1.97-1.76-.78-.78-1.32-1.39-1.6-1.83-.83-1.12-1.25-2.6-1.25-4.45v-13.15c0-1.85,.42-3.34,1.25-4.45,.78-1.16,1.97-2.34,3.58-3.5,1.51-1.07,3.27-1.6,5.26-1.6h6.87c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.68,2.29,3.51,3.5,.83,1.12,1.25,2.6,1.25,4.45v13.15h-.01Zm-19.73-12.93v13.29c0,.53,.81,1.27,2.41,2.2,.09,.05,.24,.07,.44,.07h6.72c.09,0,.25-.05,.44-.14,1.56-.88,2.36-1.58,2.41-2.11v-13.29c0-.14-.02-.3-.07-.44-.58-.97-1.39-1.76-2.41-2.34-.09-.05-.21-.07-.37-.07h-6.72c-.14,0-.27,.02-.37,.07-1.07,.63-1.88,1.41-2.41,2.34l-.07,.44h0Zm54.96-9.43l-11.39,31.56h-7.74l-11.62-31.56h8.18l7.38,21.4,7.45-21.4h7.74Zm31.46,19.29h-19.8v2.99l.07,.37c.34,.53,.81,1.07,1.39,1.6,.63,.49,1.12,.74,1.46,.74h7.09c.74,0,1.63-.63,2.71-1.9l.22-.3,6.79,2.04c-.34,.83-1.05,1.83-2.11,2.99-1.02,1.12-1.88,1.92-2.55,2.41-1.65,1.12-3.41,1.68-5.26,1.68h-6.87c-2.09,0-3.87-.51-5.33-1.53-1.37-1.02-2.53-2.2-3.51-3.5-.92-1.27-1.39-2.78-1.39-4.53v-13.15c0-1.71,.46-3.19,1.39-4.45,.97-1.32,2.14-2.48,3.51-3.5,1.51-1.07,3.29-1.6,5.33-1.6h6.72c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v10.08h-.01Zm-7.3-6.49v-3.43c0-.25-.02-.39-.07-.44-.53-.88-1.34-1.63-2.41-2.27-.1-.05-.25-.07-.44-.07h-6.65c-.34,0-.83,.27-1.46,.81-.58,.49-1.05,1-1.39,1.53l-.07,.44v3.43h12.49Z"></path>
+            <path class="p" d="M0,97.77H13.43V19.87L0,11.81V97.77Z"></path>
+            <path class="k" d="M38.32,23.9V97.77h-13.43V31.96l13.43-8.06Z"></path>
+            <path class="l" d="M63.2,0h-13.43V97.77h13.43V0Z"></path>
+            <path class="o" d="M74.67,23.9V97.77h13.43V31.96l-13.43-8.06Z"></path>
+            <path class="m" d="M112.98,97.77h-13.43V19.87l13.43-8.06V97.77Z"></path>
+          </g></g>
+        </svg>
+        <span class="sep">/</span>
+        <span class="brand-sub">Financial Move &amp; Gorila Explica</span>
+      </div>
+
+      <div class="top-right no-print">
+        <div class="nav-tabs" role="tablist" aria-label="Visões do Consolidado">
+          <button type="button" class="nav-tab active" data-tab="entregas" role="tab" aria-selected="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Entregas &amp; Contadores
+          </button>
+          <button type="button" class="nav-tab" data-tab="custos" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Custos &amp; Livro-Razão
+          </button>
+        </div>
+        <button type="button" class="btn" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Exportar PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <div>
+        <h1>Mapa Geral da Operação — Entregas, Contadores &amp; Custos</h1>
+        <p>Escopo exclusivo Financial Move + Gorila Explica (<code>@gorillaexplica</code>) para monitoramento do Plano Estratégico de 30 Dias.</p>
+      </div>
+      <div class="meta">Ciclo 30/11 → 30/12/2026 · Atualizado 07/12/2026 12:22 BRT</div>
+    </div>
+
+    <!-- =========================================================
+         ABA 1: ENTREGAS & CONTADORES
+         ========================================================= -->
+    <section id="tab-entregas" class="tab-pane active" role="tabpanel">
+      <section class="kpi-strip" aria-label="Contadores de Entregas">
+        <div class="kpi">
+          <div class="kpi-lbl">Base Fixa (Plano Ultra)</div>
+          <div class="kpi-val">R$ 779,90</div>
+          <div class="kpi-sub">100% alocado · Infra XPND R$ 0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">APIs Variáveis (Realizado)</div>
+          <div class="kpi-val ok">R$ 0,36</div>
+          <div class="kpi-sub">0,1% do teto (R$ 275,21) · 15 execuções</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Vídeos, Shorts &amp; Reels</div>
+          <div class="kpi-val">49</div>
+          <div class="kpi-sub">37 FM (WEBN/Cine/Virais/Puppet) + 12 Gorila Explica</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Thumbs &amp; Carrosséis</div>
+          <div class="kpi-val">10</div>
+          <div class="kpi-sub">4 Thumbs (3 EP01 + 1 Live) + 5 Carrosséis + 1 Estático</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Publicações No Ar</div>
+          <div class="kpi-val ok">7</div>
+          <div class="kpi-sub">Gorila Explica: 1 YT Long + 5 YT Shorts + 1 IG Carrossel</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Estratégia &amp; Sistemas</div>
+          <div class="kpi-val">8</div>
+          <div class="kpi-sub">Plano 30d + 3 Pesquisas + Dossiês + Esteira/Radar/Closer</div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">Contador de Produção · Plano 30 Dias</div>
+          <div class="list-row">
+            <div>
+              <div class="list-title">Vídeos Longos &amp; Anúncios Editados</div>
+              <div class="sub">24 WEBN MetaSafe + 1 004-Cine + 1 006-Wrapped + 4 Virais + 1 BTC Macro + 6 Puppet/Felt + 1 Gorila EP01 (12:26) + 1 EP01 IG 30fps</div>
+            </div>
+            <span class="code-pill">39</span>
+          </div>
+          <div class="list-row">
+            <div>
+              <div class="list-title">Shorts &amp; Reels Verticais (9:16)</div>
+              <div class="sub">5 YT Shorts públicos (`@gorillaexplica`) + 5 IG Reels 30fps entregues (prontos para subir)</div>
+            </div>
+            <span class="code-pill">10</span>
+          </div>
+          <div class="list-row">
+            <div>
+              <div class="list-title">Thumbnails &amp; Capas</div>
+              <div class="sub">3 opções EP01 Gorila Explica (C no ar) + 1 Thumb Live 07/12 FM (`thumb-A-tensao-binaria.png`)</div>
+            </div>
+            <span class="code-pill">4</span>
+          </div>
+          <div class="list-row">
+            <div>
+              <div class="list-title">Carrosséis, Estáticos &amp; Fila Ativa</div>
+              <div class="sub">5 Carrosséis + 1 Estático + Fila de Reedição Dez/2026 com 12 brutos (24 novos criativos planejados)</div>
+            </div>
+            <span class="code-pill">6 + 24</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">Próximas Chaves &amp; Travas Executivas</div>
+          <div class="list-row">
+            <div>
+              <div class="list-title">Cartão Corporativo (3 travas de US$ 10)</div>
+              <div class="sub">Autorizar TwitterAPI.io, Gemini Paid Tier 1 e Fal.ai + chave gratuita YouTube Data API v3.</div>
+            </div>
+            <span class="tag tag-warn">Pendente</span>
+          </div>
+          <div class="list-row">
+            <div>
+              <div class="list-title">Reunião de Alinhamento 07/12 (08h00)</div>
+              <div class="sub">Plano Estratégico de 30 Dias (FLG + Blindagem Anticíclica) — Tasso, Fabíola e Gabriel.</div>
+            </div>
+            <span class="tag tag-ok">Em Execução</span>
+          </div>
+          <div class="list-row">
+            <div>
+              <div class="list-title">Lote Reedição Dez/2026 + Captação</div>
+              <div class="sub">`GOR-01` (`IMG_3799`) em edição + captação 001–005 / Piloto 01 + subir 5 Reels `30fps` do Gorila Explica.</div>
+            </div>
+            <span class="tag tag-ink">Em Fila</span>
+          </div>
+          <div class="list-row">
+            <div>
+              <div class="list-title">Gorila Explica — EP02 &amp; TikTok</div>
+              <div class="sub">Definir pauta do EP02 em `BACKLOG_PAUTAS_INICIAIS.md` e ativar conta `@gorillaexplica` no TikTok.</div>
+            </div>
+            <span class="tag tag-muted">Próximo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Inventário Consolidado de Entregas (Financial Move + Gorila Explica)
+        </h2>
+        <span class="sec-sub" id="visible-count">Exibindo 30 blocos entregues</span>
+      </div>
+
+      <div class="filters no-print" role="tablist" aria-label="Filtrar entregas por categoria">
+        <button type="button" class="pill active" data-filter="all">Todas <span class="cnt">30</span></button>
+        <button type="button" class="pill" data-filter="gorila-explica">Gorila Explica <span class="cnt">5</span></button>
+        <button type="button" class="pill" data-filter="criativos">FM · Criativos &amp; Roteiros <span class="cnt">6</span></button>
+        <button type="button" class="pill" data-filter="videos">FM · Edição &amp; WEBN <span class="cnt">6</span></button>
+        <button type="button" class="pill" data-filter="mascote">FM · Mascote &amp; Puppet <span class="cnt">3</span></button>
+        <button type="button" class="pill" data-filter="carrossel">FM · Thumbs, Carrosséis &amp; Materiais <span class="cnt">3</span></button>
+        <button type="button" class="pill" data-filter="estrategia">FM · Pesquisas &amp; Social Growth <span class="cnt">4</span></button>
+        <button type="button" class="pill" data-filter="sistemas">FM · Esteira, Radar &amp; Closer <span class="cnt">3</span></button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="deliverables-table">
+          <thead>
+            <tr>
+              <th>Código / Frente</th>
+              <th>Entrega &amp; Escopo Real</th>
+              <th>Categoria</th>
+              <th>Status</th>
+              <th>Localização Principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="gorila-explica">
+              <td><span class="code-pill">GE-SETUP</span></td>
+              <td><strong>Canal Gorila Explica (@gorillaexplica) — Setup &amp; Motor V2</strong><div class="sub">YouTube (`UCv99zblrE4owhYLq7cpy5DQ`) ativo e verificado + Instagram ativo + 17 sprites, 8 cenários, SFX e Voz 03.</div></td>
+              <td>Gorila Explica</td>
+              <td><span class="tag tag-ok">Ativo</span></td>
+              <td class="mono">Gorila Explica/00-brand-master/</td>
+            </tr>
+            <tr data-cat="gorila-explica">
+              <td><span class="code-pill">GE-EP01</span></td>
+              <td><strong>EP01: A IA Quebrou o Bitcoin? (12:26 · YouTube + IG)</strong><div class="sub">Publicado no YouTube (`Dtt-0UskraQ`) com capítulos e SEO + versão IG 30fps (`137 MB`) entregue.</div></td>
+              <td>Gorila Explica</td>
+              <td><span class="tag tag-ok">Publicado</span></td>
+              <td class="mono">03-episodios/ep01-ia-quebrou-bitcoin/</td>
+            </tr>
+            <tr data-cat="gorila-explica">
+              <td><span class="code-pill">GE-SHORTS</span></td>
+              <td><strong>5 YouTube Shorts + 5 Instagram Reels 30fps (EP01)</strong><div class="sub">5/5 Shorts públicos vinculados ao EP01 (`T7tTcI5Fx3w`, `5LoHqB22xkM`, `3OmeL6VV2BA`, `wJ4cAOCOCZo`, `NI2BNV4-iko`) + 5 Reels 30fps prontos.</div></td>
+              <td>Gorila Explica</td>
+              <td><span class="tag tag-ok">5 YT No Ar · 5 IG Prontos</span></td>
+              <td class="mono">ep01/shorts/ e instagram-30fps/</td>
+            </tr>
+            <tr data-cat="gorila-explica">
+              <td><span class="code-pill">GE-THUMBS</span></td>
+              <td><strong>3 Thumbnails EP01 (A/B/C) + Comparativo</strong><div class="sub">Opções A (Medo Extremo), B (Farsa Quântica) e C (Editorial Claro + Gorila Lupa — aplicada no ar).</div></td>
+              <td>Gorila Explica</td>
+              <td><span class="tag tag-ok">Opção C No Ar</span></td>
+              <td class="mono">ep01/thumbnails/</td>
+            </tr>
+            <tr data-cat="gorila-explica">
+              <td><span class="code-pill">GE-IG-POSTS</span></td>
+              <td><strong>Carrossel #01 (7 slides) + Estático #01 (Fear &amp; Greed 2)</strong><div class="sub">Carrossel `01-ia-quebrou-bitcoin` publicado no `@gorillaexplica` + Estático `01-fear-greed-2` pronto.</div></td>
+              <td>Gorila Explica</td>
+              <td><span class="tag tag-ok">Carrossel No Ar</span></td>
+              <td class="mono">05-carrosseis/ e 06-estaticos/</td>
+            </tr>
+
+            <tr data-cat="criativos">
+              <td><span class="code-pill">001–002-TL</span></td>
+              <td><strong>Autocustódia &amp; Head Breakout</strong><div class="sub">2 pacotes completos de pré-produção A4 (4 lâminas, Hooks 5P, teleprompter e briefing-lock.json).</div></td>
+              <td>FM · Criativos &amp; Roteiros</td>
+              <td><span class="tag tag-ok">Pronto p/ Gravar</span></td>
+              <td class="mono">criativos/001-TL-* e 002-TL-*</td>
+            </tr>
+            <tr data-cat="criativos">
+              <td><span class="code-pill">003–005-TL</span></td>
+              <td><strong>Série GTA Adventure, Cine &amp; GLE Trunk</strong><div class="sub">3 storyboards A4 + assets 9:16. `004-TL-GTA-Adventure-Cine-FINAL.mp4` já finalizado em pós-produção.</div></td>
+              <td>FM · Criativos &amp; Roteiros</td>
+              <td><span class="tag tag-ok">004 Finalizado</span></td>
+              <td class="mono">criativos/003-TL-* a 005-TL-*</td>
+            </tr>
+            <tr data-cat="criativos">
+              <td><span class="code-pill">006-TL-WRAPPED</span></td>
+              <td><strong>Wrapped Operações 2026 (Vídeo + Ads Aula 20h)</strong><div class="sub">Pré-produção PDF + Filme animado 9:16 (.mp4) + Trilha 124 BPM + Manual Executivo de Ads.</div></td>
+              <td>FM · Criativos &amp; Roteiros</td>
+              <td><span class="tag tag-ok">Produzido</span></td>
+              <td class="mono">criativos/006-TL-Wrapped-Operacoes-2026/</td>
+            </tr>
+            <tr data-cat="criativos">
+              <td><span class="code-pill">GORILAI-ADS</span></td>
+              <td><strong>Playbook 4 Criativos GorilAI 2027</strong><div class="sub">4 roteiros completos para Meta Ads + PDF executivo consolidado para o produto GorilAI.</div></td>
+              <td>FM · Criativos &amp; Roteiros</td>
+              <td><span class="tag tag-ok">Entregue</span></td>
+              <td class="mono">criativos/gorilai-meta-ads-2027/</td>
+            </tr>
+            <tr data-cat="criativos">
+              <td><span class="code-pill">ROT-QUANTICO</span></td>
+              <td><strong>Roteiro + Dossiê Pânico Quântico / NSA (05/12)</strong><div class="sub">Roteiro longo (8–11 min) para Tasso Lago + dossiê de fontes verificadas sobre BTC US$ 41K e FUD quântico.</div></td>
+              <td>FM · Criativos &amp; Roteiros</td>
+              <td><span class="tag tag-ok">Entregue</span></td>
+              <td class="mono">dossies/roteiro-tasso-panico-quantico-*</td>
+            </tr>
+            <tr data-cat="criativos">
+              <td><span class="code-pill">PLAYBOOK-5P</span></td>
+              <td><strong>Playbook 5P Hormozi + Campanha 10 Anos 2027</strong><div class="sub">Guia de revisão de roteiros Tasso + páginas conceito `index.html` / `v2-katana.html` e logo SVG oficial.</div></td>
+              <td>FM · Criativos &amp; Roteiros</td>
+              <td><span class="tag tag-ok">Entregue</span></td>
+              <td class="mono">criativos/playbook-5p-* e 10-anos-2027/</td>
+            </tr>
+
+            <tr data-cat="videos">
+              <td><span class="code-pill">LOTE-DEZ-2026</span></td>
+              <td><strong>Esteira de Reedição Dez/2026 (12 Brutos → 24 Criativos)</strong><div class="sub">Fila oficial `GOR-01` a `GOR-08` + `WEBN-01` a `WEBN-04` (2 versões/vídeo). `GOR-01` (`IMG_3799`) em edição.</div></td>
+              <td>FM · Edição &amp; WEBN</td>
+              <td><span class="tag tag-warn">GOR-01 Em Andamento</span></td>
+              <td class="mono">criativos/ESTEIRA-REEDICAO-LOTE-2026-12.md</td>
+            </tr>
+            <tr data-cat="videos">
+              <td><span class="code-pill">WEBN-AD3591</span></td>
+              <td><strong>Tranquilão V2 — Lote Diário MetaSafe</strong><div class="sub">12 vídeos finais aprovados (V1/V2 espelhado, HOJE · 20H) + 12 variações de presets do Cardápio.</div></td>
+              <td>FM · Edição &amp; WEBN</td>
+              <td><span class="tag tag-ok">12 Aprovados</span></td>
+              <td class="mono">criativos/WEBN/AD3591-Tranquilao-V2/</td>
+            </tr>
+            <tr data-cat="videos">
+              <td><span class="code-pill">WEBN-AD4444</span></td>
+              <td><strong>Conta na Corretora V1 — Lote Diário MetaSafe</strong><div class="sub">12 vídeos finais (`TL-VID-001` a `012`) + 7 presets + testes de clonagem de voz local (`HOJE · 20H`).</div></td>
+              <td>FM · Edição &amp; WEBN</td>
+              <td><span class="tag tag-ok">12 Aprovados</span></td>
+              <td class="mono">criativos/WEBN/Conta-na-corretora-v1/</td>
+            </tr>
+            <tr data-cat="videos">
+              <td><span class="code-pill">WEBN-AD3590</span></td>
+              <td><strong>Você Tá Dando Mole V3 — Decupagem &amp; Presets</strong><div class="sub">8 presets renderizados + análise quadro a quadro (`ANALISE-DECUPAGEM-AD3590.md`) + catálogo B-rolls.</div></td>
+              <td>FM · Edição &amp; WEBN</td>
+              <td><span class="tag tag-ink">Em Lote</span></td>
+              <td class="mono">criativos/WEBN/AD3590-Voce-Ta-Dando-Mole-V3/</td>
+            </tr>
+            <tr data-cat="videos">
+              <td><span class="code-pill">VIRAL-EDITS</span></td>
+              <td><strong>Edições Virais (Presets 01, 02, 04 e 08)</strong><div class="sub">4 cortes editados em Python/Motion (`IMG_7555` e `snapinsta`) com `EDIT_SPEC.md` reproduzível.</div></td>
+              <td>FM · Edição &amp; WEBN</td>
+              <td><span class="tag tag-ok">Renderizados</span></td>
+              <td class="mono">criativos/viral-edit-01, 02, 04, 08/</td>
+            </tr>
+            <tr data-cat="videos">
+              <td><span class="code-pill">YT-LIVE-PACK</span></td>
+              <td><strong>Curta Bitcoin Macro + Pacote OBS Overlays</strong><div class="sub">Explainer programático (`bitcoin-macro.mp4`) + 6 overlays HTML para Live (1/3 Tasso + 2/3 Tela, 9:16 e banners).</div></td>
+              <td>FM · Edição &amp; WEBN</td>
+              <td><span class="tag tag-ok">Pronto p/ Live</span></td>
+              <td class="mono">bitcoin-macro/ e obs-overlays/</td>
+            </tr>
+
+            <tr data-cat="mascote">
+              <td><span class="code-pill">PUPPET-001</span></td>
+              <td><strong>FM Puppet Studio — Piloto 01 (Bernie IA BTC)</strong><div class="sub">3 renders 9:16 (`dark`, `light`, `scrapbook-light-v2`) + `MASTER-LOCK.md` + Guia de Gravação Tasso PDF.</div></td>
+              <td>FM · Mascote &amp; Puppet</td>
+              <td><span class="tag tag-ok">Aprovação</span></td>
+              <td class="mono">fm-puppet-studio/pilotos/001-bernie-ia-btc/</td>
+            </tr>
+            <tr data-cat="mascote">
+              <td><span class="code-pill">FELT-PUPPET</span></td>
+              <td><strong>Felt Puppet Tasso — Protótipos v1, v2 e v3</strong><div class="sub">3 vídeos animados sincronizados via `narracao-viva` (timelines 30fps com respiração e pausas naturais).</div></td>
+              <td>FM · Mascote &amp; Puppet</td>
+              <td><span class="tag tag-ok">Validado</span></td>
+              <td class="mono">criativos/felt-puppet/</td>
+            </tr>
+            <tr data-cat="mascote">
+              <td><span class="code-pill">GORILA-IA</span></td>
+              <td><strong>Mascote Gorila IA — Direção &amp; Prompts MAGI-2</strong><div class="sub">Contexto de personagem, referência ator macaco (plano/contraplano) e pack de prompts cinematográficos.</div></td>
+              <td>FM · Mascote &amp; Puppet</td>
+              <td><span class="tag tag-ok">Documentado</span></td>
+              <td class="mono">criativos/gorila-ia-animacao/</td>
+            </tr>
+
+            <tr data-cat="carrossel">
+              <td><span class="code-pill">THUMBS-FM</span></td>
+              <td><strong>Thumbnails Live YouTube (07/12) + Carrosséis Wrapped 2026</strong><div class="sub">`thumb-A-tensao-binaria.png` (Live 07/12) + Carrosséis 006 de 10 e 16 slides (Base &amp; Spotify 2026).</div></td>
+              <td>FM · Thumbs, Carrosséis &amp; Materiais</td>
+              <td><span class="tag tag-ok">Pronto p/ Postar</span></td>
+              <td class="mono">planejamento-30-dias/thumbs-live-07-12/</td>
+            </tr>
+            <tr data-cat="carrossel">
+              <td><span class="code-pill">EBOOK-DEFI</span></td>
+              <td><strong>Guia &amp; Slides Auto-Custódia DeFi V2</strong><div class="sub">E-book oficial em PDF (`Auto-Custodia-DeFi-Financial-Move-V2.pdf`) + deck Widescreen + roteiro de aula.</div></td>
+              <td>FM · Thumbs, Carrosséis &amp; Materiais</td>
+              <td><span class="tag tag-ok">Entregue</span></td>
+              <td class="mono">materiais/autocustodia/</td>
+            </tr>
+            <tr data-cat="carrossel">
+              <td><span class="code-pill">LP-UP1</span></td>
+              <td><strong>Página Upsell 1 — Alavancagem Milionária</strong><div class="sub">Reformulação HTML v2, relatório de diagnóstico em PDF e roteiro do vídeo de upsell.</div></td>
+              <td>FM · Thumbs, Carrosséis &amp; Materiais</td>
+              <td><span class="tag tag-ok">Entregue</span></td>
+              <td class="mono">paginas/up1-alavancagem-milionaria/</td>
+            </tr>
+
+            <tr data-cat="estrategia">
+              <td><span class="code-pill">GROWTH-30D</span></td>
+              <td><strong>Planejamento Estratégico 30 Dias (Social Growth / FLG)</strong><div class="sub">Plano Mestre (`plano-mestre-30-dias-fm.md`) + Apresentação Executiva HTML/PDF + Roteiro Reunião 07/12.</div></td>
+              <td>FM · Pesquisas &amp; Social Growth</td>
+              <td><span class="tag tag-ok">Em Execução</span></td>
+              <td class="mono">planejamento-30-dias/</td>
+            </tr>
+            <tr data-cat="estrategia">
+              <td><span class="code-pill">PESQ-BASE</span></td>
+              <td><strong>Reestruturação das 3 Pesquisas de Base</strong><div class="sub">Dossiê Executivo 3 Pesquisas (HTML/PDF) + previews P1 (Compradores), P2 (Não Convertidos) e P3 (Base Fria).</div></td>
+              <td>FM · Pesquisas &amp; Social Growth</td>
+              <td><span class="tag tag-ok">Entregue</span></td>
+              <td class="mono">pesquisa-base/</td>
+            </tr>
+            <tr data-cat="estrategia">
+              <td><span class="code-pill">DOSSIE-UGC</span></td>
+              <td><strong>Dossiê Estratégico UGC &amp; Gorila IA 2027</strong><div class="sub">Proposta executiva completa de criativos UGC e mascote IA em PDF e HTML oficial.</div></td>
+              <td>FM · Pesquisas &amp; Social Growth</td>
+              <td><span class="tag tag-ok">Entregue</span></td>
+              <td class="mono">dossies/ugc-gorila-ia/</td>
+            </tr>
+            <tr data-cat="estrategia">
+              <td><span class="code-pill">PROP-DEFI</span></td>
+              <td><strong>Proposta Executiva DeFi Financial Move 2027</strong><div class="sub">Documento estratégico de implementação e posicionamento DeFi em HTML, Markdown e PDF.</div></td>
+              <td>FM · Pesquisas &amp; Social Growth</td>
+              <td><span class="tag tag-ok">Entregue</span></td>
+              <td class="mono">defi-fm/</td>
+            </tr>
+
+            <tr data-cat="sistemas">
+              <td><span class="code-pill">ESTEIRA-FM</span></td>
+              <td><strong>Esteira Isolada + Planilha 7 Abas + Catálogo Visual</strong><div class="sub">Pasta Drive isolada + Apps Script + `esteira_sync.py` + Banco de Mídia (20 inserts + 345 provas sociais) + Painel.</div></td>
+              <td>FM · Esteira, Radar &amp; Closer</td>
+              <td><span class="tag tag-ok">Operacional</span></td>
+              <td class="mono">esteira-criativos/ + Drive Isolado</td>
+            </tr>
+            <tr data-cat="sistemas">
+              <td><span class="code-pill">RADAR-FM</span></td>
+              <td><strong>Radar Multi-Canal + Fence Jump + Controle de Custos</strong><div class="sub">Motor Python (`run_daily.py`, 12 RSS + YT + CoinGecko + OpenRouter) + Painel 4 Páginas + Ledger 30d.</div></td>
+              <td>FM · Esteira, Radar &amp; Closer</td>
+              <td><span class="tag tag-ok">Operacional</span></td>
+              <td class="mono">radar-conteudo/</td>
+            </tr>
+            <tr data-cat="sistemas">
+              <td><span class="code-pill">CLOSER-IG</span></td>
+              <td><strong>Operação Social Seller &amp; Console Closer</strong><div class="sub">7 manuais operacionais (ManyChat, NEPQ, 10 objeções, CRM), 3 CSVs e console HTML interativo (Fase 3).</div></td>
+              <td>FM · Esteira, Radar &amp; Closer</td>
+              <td><span class="tag tag-muted">Plug Fase 3</span></td>
+              <td class="mono">social-seller/</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 2: CUSTOS & LIVRO-RAZÃO
+         ========================================================= -->
+    <section id="tab-custos" class="tab-pane" role="tabpanel">
+      <section class="kpi-strip cols-4" aria-label="Resumo Financeiro">
+        <div class="kpi">
+          <div class="kpi-lbl">Base Fixa (Plano Ultra)</div>
+          <div class="kpi-val">R$ 779,90</div>
+          <div class="kpi-sub">Custo mensal fixo alocado (100%)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">APIs Variáveis (Est. 30d)</div>
+          <div class="kpi-val">R$ 275,21</div>
+          <div class="kpi-sub">US$ 47,45 · Radar, Ads, Voz e Vídeo</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Total Estimado (30 dias)</div>
+          <div class="kpi-val">R$ 1.055,11</div>
+          <div class="kpi-sub">Teto operacional projetado</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Realizado Variável (Ciclo)</div>
+          <div class="kpi-val ok">R$ 0,36</div>
+          <div class="kpi-sub">0,1% do orçamento variável · 15 execuções</div>
+        </div>
+      </section>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Composição do Orçamento Mensal (Fixo + Variável)</h2>
+        <span class="sec-sub">Câmbio base US$ 1,00 = R$ 5,80 · Escopo exclusivo Financial Move &amp; Gorila Explica</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item / Canal</th>
+              <th>Status</th>
+              <th class="num">Estimativa (30d)</th>
+              <th>Peso no Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Plano Antigravity / Google AI Ultra (Base Operacional)</strong><div class="sub">Google · Fixo (100%) · Fatura real R$ 779,90/mês</div></td>
+              <td><span class="tag tag-ink">Fixo</span></td>
+              <td class="num">R$ 779,90</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill fill-ink" style="width:73.9%"></div></div><span class="pct">73,9%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Hospedagem Painel Equipe (xpnd.company/c/)</strong><div class="sub">Infra XPND · Custo marginal zero (HTML estático no site já existente)</div></td>
+              <td><span class="tag tag-ink">Fixo</span></td>
+              <td class="num">R$ 0,00</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill fill-ink" style="width:0%"></div></div><span class="pct">0,0%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Higgsfield AI (Vídeo Cinematográfico &amp; Motion)</strong><div class="sub">Higgsfield Cloud API · Pay-per-use / créditos sob demanda</div></td>
+              <td><span class="tag tag-warn">Aguardando recarga</span></td>
+              <td class="num">R$ 87,00</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill fill-orange" style="width:8.2%"></div></div><span class="pct">8,2%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Twitter / X API (23 contas · 2x/dia)</strong><div class="sub">TwitterAPI.io · US$ 0,15 / 1k tweets (teto US$ 10 c/ trava)</div></td>
+              <td><span class="tag tag-warn">Pendente autorização Tasso</span></td>
+              <td class="num">R$ 58,00</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill fill-orange" style="width:5.5%"></div></div><span class="pct">5,5%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Gemini API — Paid Tier 1 (Voice Clone / TTS)</strong><div class="sub">Google Cloud Billing · US$ 0,81/h áudio (teto US$ 10 c/ trava)</div></td>
+              <td><span class="tag tag-warn">Pendente autorização Tasso</span></td>
+              <td class="num">R$ 58,00</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill fill-orange" style="width:5.5%"></div></div><span class="pct">5,5%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Fal.ai API (Avatares #A1/#A2 · Wan 2.2 / LivePortrait)</strong><div class="sub">Fal.ai · Pay-per-use sem mensalidade (teto US$ 10 c/ trava)</div></td>
+              <td><span class="tag tag-warn">Pendente autorização Tasso</span></td>
+              <td class="num">R$ 58,00</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill fill-orange" style="width:5.5%"></div></div><span class="pct">5,5%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Meta Ad Library (Radar de Anúncios)</strong><div class="sub">Apify / Playwright Fence Jump · US$ 5,80 / 1k ads</div></td>
+              <td><span class="tag tag-ok">Etapa 1B</span></td>
+              <td class="num">R$ 11,60</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill fill-orange" style="width:1.1%"></div></div><span class="pct">1,1%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Fence Jump — Espionagem Profunda (~15 players/mês)</strong><div class="sub">Motor Isolado Híbrido (OSINT + APIs) · ~US$ 0,03 / concorrente</div></td>
+              <td><span class="tag tag-ok">Pronto (Página 4)</span></td>
+              <td class="num">R$ 2,61</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill fill-orange" style="width:0.2%"></div></div><span class="pct">0,2%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Stack Gratuito &amp; Local (0 Custo Marginal)</strong><div class="sub">12 RSS + CoinGecko + YouTube RSS + Apify Free ($5) + OpenRouter Free + HyperFrames + Edge TTS + Voice Clone Local + FFmpeg</div></td>
+              <td><span class="tag tag-ok">Ativo · R$ 0</span></td>
+              <td class="num">R$ 0,00</td>
+              <td class="bar-cell"><div class="bar-track"><div class="bar-fill fill-ink" style="width:0%"></div></div><span class="pct">0,0%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Livro-Razão: Execuções Registradas no Ciclo (15)</h2>
+        <span class="sec-sub">Fonte: <code>radar-conteudo/data/custos-operacao-fm.json</code></span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data / Hora</th>
+              <th>Categoria</th>
+              <th>Descrição</th>
+              <th class="num">Itens</th>
+              <th class="num">Custo Real</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">2026-12-07 12:05 BRT</td>
+              <td><strong>Edição &amp; Thumbs (FM)</strong><div class="sub">FFmpeg + Canvas/Design (Local)</div></td>
+              <td>004-TL-GTA-Adventure-Cine FINAL + Thumb Live 07/12 + Fila Reedição 12 brutos (GOR-01 em andamento)</td>
+              <td class="num">3</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-07 12:01 BRT</td>
+              <td><strong>Radar Multi-Canal</strong><div class="sub">twitterapi_io+yt+apify</div></td>
+              <td>Coleta live: 1.003 itens (410 novos), tradução PT-BR + Painel HTML</td>
+              <td class="num">1.003</td>
+              <td class="num">R$ 0,3306</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-07 11:26 BRT</td>
+              <td><strong>Radar Multi-Canal</strong><div class="sub">twitterapi_io+yt+apify</div></td>
+              <td>Coleta live: 666 itens (512 novos), tradução PT-BR + Painel HTML</td>
+              <td class="num">666</td>
+              <td class="num">R$ 0,0261</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-07 11:12 BRT</td>
+              <td><strong>Radar Multi-Canal</strong><div class="sub">none+yt+apify</div></td>
+              <td>Coleta live: 154 itens (117 novos), tradução PT-BR + Painel HTML</td>
+              <td class="num">154</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-06 18:00 BRT</td>
+              <td><strong>Gorila Explica (EP01 + Canal)</strong><div class="sub">HyperFrames + Edge TTS + FFmpeg (Local)</div></td>
+              <td>Setup Canal (@gorillaexplica YT+IG) + EP01 (12:26) + 5 Shorts + 5 Reels 30fps + 3 Thumbs + Carrossel #01 + Estático #01</td>
+              <td class="num">17</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-05 10:05 BRT</td>
+              <td><strong>Roteiro &amp; Mercado (FM)</strong><div class="sub">Antigravity Ultra (Local)</div></td>
+              <td>Roteiro + Dossiê Pânico Quântico/NSA (Tasso Lago · BTC US$ 41K)</td>
+              <td class="num">2</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-03 15:25 BRT</td>
+              <td><strong>Planejamento Social Growth</strong><div class="sub">Antigravity Ultra (Local)</div></td>
+              <td>Plano Mestre 30 Dias (FLG + Blindagem Anticíclica) + Deck PDF + Roteiro Reunião 07/12</td>
+              <td class="num">3</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-03 13:30 BRT</td>
+              <td><strong>Criativos &amp; Carrosséis (006)</strong><div class="sub">Remotion/Canvas + Python Audio 124BPM</div></td>
+              <td>006-TL-Wrapped-2026: Filme MP4 + Carrosséis 10/16 slides (Base &amp; Spotify) + Pacote Ads 20h</td>
+              <td class="num">6</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-03 10:00 BRT</td>
+              <td><strong>Mascote &amp; Felt Puppet</strong><div class="sub">Narração Viva Local + Canvas/FFmpeg</div></td>
+              <td>FM Puppet Studio Piloto 01 (3 renders 9:16 Dark/Light/Scrapbook + Guia Tasso)</td>
+              <td class="num">4</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-02 16:20 BRT</td>
+              <td><strong>Esteira &amp; Edição WEBN</strong><div class="sub">Python + Voice Clone Local + FFmpeg</div></td>
+              <td>Esteira Isolada Drive + Planilha 7 abas + 24 vídeos WEBN MetaSafe + Painel/Apresentação</td>
+              <td class="num">27</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-01 15:20 BRT</td>
+              <td><strong>Pesquisa &amp; Estratégia</strong><div class="sub">Antigravity Ultra (Local)</div></td>
+              <td>Reestruturação 3 Pesquisas de Base (P1, P2, P3) + Dossiê Executivo PDF</td>
+              <td class="num">4</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-01 10:43 BRT</td>
+              <td><strong>Radar Multi-Canal</strong><div class="sub">none+yt+apify</div></td>
+              <td>Coleta live: 164 itens (39 novos), tradução PT-BR + Painel HTML</td>
+              <td class="num">164</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-01 09:10 BRT</td>
+              <td><strong>Radar Multi-Canal</strong><div class="sub">none+yt+apify</div></td>
+              <td>Coleta live: 164 itens (1 novos), tradução PT-BR + Painel HTML</td>
+              <td class="num">164</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-12-01 09:09 BRT</td>
+              <td><strong>Radar Multi-Canal</strong><div class="sub">none+yt+apify</div></td>
+              <td>Coleta live: 176 itens (75 novos), tradução PT-BR + Painel HTML</td>
+              <td class="num">176</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+            <tr>
+              <td class="mono">2026-11-30 21:35 BRT</td>
+              <td><strong>Setup &amp; Arquitetura (Dia 1)</strong><div class="sub">Antigravity Ultra + RSS + YT + OpenRouter Free</div></td>
+              <td>Auditoria completa, Radar Multi-Canal (152 itens), Tradutor PT-BR, Painel 4 Páginas + Fence Jump + Brand Book DESIGN.md</td>
+              <td class="num">152</td>
+              <td class="num">R$ 0,0000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="foot-note">
+      Escopo estrito: Financial Move + Gorila Explica (<code>@gorillaexplica</code>). Fontes: <code>radar-conteudo/data/custos-operacao-fm.json</code>, <code>Gorila Explica/HANDOFF.md</code> e auditoria direta dos diretórios em 07/12/2026. Documento interno (<code>noindex</code>).
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      // Top-level tabs (Entregas & Contadores vs Custos & Livro-Razão)
+      const navTabs = document.querySelectorAll(".nav-tab");
+      const panes = {
+        entregas: document.getElementById("tab-entregas"),
+        custos: document.getElementById("tab-custos"),
+      };
+
+      function activateTab(tabName) {
+        if (!panes[tabName]) return;
+        navTabs.forEach((btn) => {
+          const isMatch = btn.getAttribute("data-tab") === tabName;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        Object.keys(panes).forEach((key) => {
+          panes[key].classList.toggle("active", key === tabName);
+        });
+      }
+
+      navTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          activateTab(target);
+          if (history.replaceState) {
+            history.replaceState(null, "", "#" + target);
+          }
+        });
+      });
+
+      if (window.location.hash === "#custos") {
+        activateTab("custos");
+      }
+
+      // Deliverables category filters
+      const pills = document.querySelectorAll(".filters .pill");
+      const rows = document.querySelectorAll("#deliverables-table tbody tr");
+      const counter = document.getElementById("visible-count");
+
+      pills.forEach((pill) => {
+        const filter = pill.getAttribute("data-filter");
+        const count = filter === "all"
+          ? rows.length
+          : Array.from(rows).filter((r) => r.getAttribute("data-cat") === filter).length;
+        const cntEl = pill.querySelector(".cnt");
+        if (cntEl) cntEl.textContent = count;
+      });
+      counter.textContent = "Exibindo " + rows.length + " blocos entregues";
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          pills.forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          const filter = pill.getAttribute("data-filter");
+          let visible = 0;
+          rows.forEach((row) => {
+            const match = filter === "all" || row.getAttribute("data-cat") === filter;
+            row.classList.toggle("is-hidden", !match);
+            if (match) visible += 1;
+          });
+          counter.textContent = "Exibindo " + visible + (visible === 1 ? " bloco entregue" : " blocos entregues");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
