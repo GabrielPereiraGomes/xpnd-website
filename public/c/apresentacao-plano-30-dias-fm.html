@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Plano Estratégico 30 Dias · Financial Move</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F9F9F7;
+      --surface: #FFFFFF;
+      --surface-tint: #F2F1EC;
+      --hairline: #E6E4DD;
+      --ink: #111110;
+      --ink-2: #4A4945;
+      --ink-3: #75736D;
+      --fm-orange: #FF9800;
+      --fm-gold: #FFCF00;
+      --fm-orange-text: #B45309;
+      --fm-orange-bg: #FFF7ED;
+      --fm-green: #03A04A;
+      --fm-green-bg: #ECFDF3;
+      --fm-red: #B91C1C;
+      --fm-red-bg: #FEF2F2;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #E8E6DF;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* Presentation Stage */
+    .deck-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px 64px 20px;
+    }
+
+    .slide {
+      display: none;
+      width: 1280px;
+      height: 720px;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      box-shadow: 0 24px 64px rgba(17, 17, 16, 0.08);
+      padding: 44px 56px 38px 56px;
+      position: relative;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideIn 220ms var(--ease-out);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header & Footer */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+      height: 22px;
+      width: 129px;
+      display: block;
+    }
+
+    .slide-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 0 12px 0;
+      min-height: 0;
+    }
+
+    .slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 11px;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      max-width: 78ch;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: var(--surface-tint);
+      color: var(--ink-2);
+    }
+
+    .tag-orange { background: var(--fm-orange-bg); color: var(--fm-orange-text); }
+    .tag-green { background: var(--fm-green-bg); color: var(--fm-green); }
+    .tag-red { background: var(--fm-red-bg); color: var(--fm-red); }
+    .tag-ink { background: var(--ink); color: #FFFFFF; }
+
+    /* Layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 20px 22px;
+    }
+
+    .panel-tint {
+      background: var(--surface-tint);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .panel-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 22px 24px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-dark .panel-title { color: #FFFFFF; }
+
+    .kpi-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+
+    /* Editorial Hairline Lists & Tables */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink-2);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 1.5px;
+      background: var(--fm-orange);
+    }
+
+    .clean-list strong { color: var(--ink); font-weight: 600; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      padding: 9px 10px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink-2);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    td strong { color: var(--ink); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+
+    .accent-bar {
+      width: 48px;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--fm-orange), var(--fm-gold));
+      margin-bottom: 20px;
+    }
+
+    /* Cover specifics */
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      gap: 40px;
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .meta-k {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+    }
+
+    .meta-v {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Phase Steps */
+    .phase-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .phase-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fm-orange-text);
+      margin-bottom: 6px;
+    }
+
+    /* Visual Weekly Map (7 Columns) */
+    .week-legend {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .day-col {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .day-col.day-highlight {
+      border-color: var(--ink);
+    }
+
+    .day-head {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-tint);
+    }
+
+    .day-col.day-highlight .day-head {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .day-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .day-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--ink-3);
+    }
+
+    .day-col.day-highlight .day-count {
+      color: var(--fm-gold);
+    }
+
+    .day-items {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .ch-chip {
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 6px 7px;
+      background: var(--paper);
+      font-size: 10.5px;
+      line-height: 1.3;
+      color: var(--ink-2);
+    }
+
+    .ch-chip strong {
+      display: block;
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+
+    .ch-head {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .ch-ig { color: var(--fm-orange-text); }
+    .ch-yt { color: var(--fm-red); }
+    .ch-ads { color: var(--fm-green); }
+    .ch-dump { background: var(--fm-green-bg); border-color: #BBF7D0; }
+
+    .day-tasso {
+      padding: 7px 8px;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface-tint);
+      font-size: 10px;
+      line-height: 1.25;
+      color: var(--ink-3);
+    }
+
+    .day-tasso.active-rec {
+      background: var(--fm-orange-bg);
+      color: var(--fm-orange-text);
+      font-weight: 600;
+    }
+
+    .day-tasso-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    /* Controls Bar (Screen Only) */
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(17, 17, 16, 0.22);
+      z-index: 100;
+      font-size: 12px;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 150ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .controls button:hover { background: rgba(255, 255, 255, 0.14); }
+    .controls button:active { transform: scale(0.97); }
+    .controls .counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 0 6px;
+    }
+
+    /* Print / PDF 16:9 Mode */
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: var(--paper);
+        overflow: visible;
+        height: auto;
+      }
+      .controls { display: none !important; }
+      .deck-viewport {
+        display: block;
+        padding: 0;
+        height: auto;
+        width: auto;
+      }
+      .slide {
+        display: flex !important;
+        width: 16in;
+        height: 9in;
+        max-width: none;
+        max-height: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        padding: 0.6in 0.75in 0.5in 0.75in;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable Logo Template -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
+    <symbol id="fm-logo" viewBox="0 0 571.87 97.77">
+      <defs>
+        <linearGradient id="g-e" x1="-4.12" y1="46.79" x2="17.5" y2="130.69" gradientTransform="translate(0 143.63) scale(1 -1)" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FF9900"/><stop offset="1" stop-color="#FFFF00"/>
+        </linearGradient>
+        <linearGradient id="g-f" x1="39.74" y1="46.07" x2="23.51" y2="119.36" gradientTransform="translate(0 143.63) scale(1 -1)" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FF9900"/><stop offset="1" stop-color="#FFFF00"/>
+        </linearGradient>
+        <linearGradient id="g-g" x1="42.72" y1="47.78" x2="70.18" y2="141.43" gradientTransform="translate(0 143.63) scale(1 -1)" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FF9900"/><stop offset="1" stop-color="#FFFF00"/>
+        </linearGradient>
+        <linearGradient id="g-h" x1="73.24" y1="46.07" x2="89.49" y2="119.36" gradientTransform="translate(0 143.63) scale(1 -1)" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FF9900"/><stop offset="1" stop-color="#FFFF00"/>
+        </linearGradient>
+        <linearGradient id="g-i" x1="117.11" y1="46.79" x2="95.48" y2="130.69" gradientTransform="translate(0 143.63) scale(1 -1)" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#FF9900"/><stop offset="1" stop-color="#FFFF00"/>
+        </linearGradient>
+      </defs>
+      <path fill="#111110" d="M186.07,41h-6.06c-.78,0-1.29,.07-1.53,.21-1.37,.78-2.46,1.95-3.29,3.5-.1,.19-.14,.63-.14,1.32v3.87h8.91v3.8h-8.91v27.61h-3.94v-27.61h-5.19v-3.8h5.19v-4.02c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.17-.88,2.67-1.32,4.53-1.32h6.14v3.8h-.01Zm10.75,40.33h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.7,38.58h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.63-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.12,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81,.01h-3.94l-.65-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.74-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.22-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.22,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.52,1.39,.93,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.74,5.19h.02Zm-10.16-3.66c.83-.44,1.83-1.09,2.99-1.97,1.21-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.22,.68-.22,1.16v1.46c0,.49,.07,.88,.22,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h.01Zm44.83,3.66h-3.94v-22.86c0-.63-.05-1.05-.14-1.25-.83-1.51-2-2.71-3.51-3.58-.34-.19-.78-.3-1.32-.3h-5.19c-.39,0-.73,.07-1.02,.21-2.73,1.46-4.55,2.92-5.48,4.38v23.38h-3.94v-26.23l-.51-5.19h3.94l.44,3.66c.97-1.07,1.88-1.9,2.71-2.48,1.41-1.02,2.62-1.53,3.66-1.53h5.48c1.8,0,3.31,.46,4.52,1.39,1.02,.74,2.11,1.9,3.29,3.5,.68,1.02,1.02,2.32,1.02,3.87v23.01h0Zm34.81-6.13c-1.21,2.24-2.65,3.94-4.31,5.12-1.21,.93-2.71,1.39-4.45,1.39h-7.45c-1.81,0-3.31-.46-4.53-1.39-1.02-.74-2.11-1.9-3.29-3.5-.68-1.02-1.02-2.32-1.02-3.87v-14.61c0-1.56,.34-2.85,1.02-3.87,1.17-1.6,2.27-2.78,3.29-3.5,1.21-.93,2.73-1.39,4.53-1.39h7.23c1.76,0,3.24,.46,4.45,1.39,1.32,.97,2.76,2.71,4.31,5.19l-3.8,1.25c-.3-.63-.81-1.32-1.53-2.04-.73-.78-1.39-1.34-1.97-1.68-.34-.19-.78-.3-1.32-.3h-7.3c-.54,0-.97,.1-1.32,.3-1.46,.83-2.6,2.02-3.43,3.58-.14,.3-.22,.7-.22,1.25v14.32c0,.53,.07,.95,.22,1.25,.34,.63,.83,1.32,1.46,2.04,.68,.68,1.32,1.19,1.9,1.53,.34,.19,.78,.3,1.32,.3h7.6c.53,0,.97-.1,1.32-.3,.58-.34,1.25-.88,1.97-1.6,.74-.78,1.22-1.44,1.46-1.97l.07-.14,3.8,1.32v-.03Zm13.52,6.14h-3.94v-31.42h3.94v31.42Zm.81-38.58h-5.55v-5.63h5.55v5.63Zm34.34,38.58h-3.94l-.66-3.66c-.88,.93-1.8,1.76-2.78,2.48-1.41,1.02-2.6,1.53-3.58,1.53h-6.43c-1.76,0-3.24-.46-4.45-1.39-1.27-1.07-2.34-2.22-3.22-3.43-.73-1.07-1.09-2.36-1.09-3.87v-1.46c0-1.46,.37-2.75,1.09-3.87,.88-1.22,1.95-2.36,3.22-3.43,1.21-.93,2.71-1.39,4.45-1.39h12.71v-4.45c0-.49-.05-.88-.14-1.16-.83-1.51-2-2.71-3.5-3.58-.34-.19-.78-.3-1.32-.3h-6.87c-.49,0-.9,.1-1.25,.3-1.21,.68-2.39,1.9-3.5,3.66l-3.8-1.25c.49-.78,.85-1.34,1.09-1.68,.93-1.37,2.02-2.53,3.29-3.5,1.17-.88,2.63-1.32,4.38-1.32h6.72c1.8,0,3.31,.46,4.53,1.39,.92,.58,2.02,1.73,3.29,3.43,.68,.93,1.02,2.24,1.02,3.94v17.83l.73,5.19h.01Zm-10.15-3.66c.83-.44,1.83-1.09,2.99-1.97,1.22-.88,2.04-1.71,2.48-2.48v-6.65h-12.64c-.53,0-.97,.1-1.32,.3-1.41,.78-2.53,1.95-3.36,3.5-.14,.3-.21,.68-.21,1.16v1.46c0,.49,.07,.88,.21,1.16,.78,1.46,1.9,2.6,3.36,3.43,.34,.19,.78,.3,1.32,.3h6.14c.39,0,.73-.07,1.02-.21h0Zm24.81,3.66h-3.94c-.05-.3-.17-.93-.37-1.9-.19-.97-.3-1.71-.3-2.2V37.49h3.94v38.86c0,.58,.1,1.46,.3,2.63,.19,1.16,.32,1.95,.37,2.34h0Zm69.6-.01h-7.3v-22.21c0-.14-.02-.3-.07-.44-.44-.83-1.2-1.58-2.27-2.27-.09-.05-.3-.07-.58-.07h-3.36c-1.02,0-2.43,.97-4.24,2.92v22.07h-7.3v-22.21c0-.19-.02-.34-.07-.44-.39-.74-1.19-1.48-2.41-2.27-.1-.05-.3-.07-.58-.07h-3.36c-.3,0-.61,.07-.95,.21-.3,.1-.56,.21-.81,.37-.25,.1-.51,.3-.81,.58-.3,.25-.51,.44-.65,.58-.14,.14-.37,.39-.65,.74-.25,.3-.39,.46-.44,.51v21.99h-7.3v-25.06l-.73-6.5h7.16l.37,1.68c1.9-1.37,3.43-2.04,4.61-2.04h3.65c2.04,0,3.82,.53,5.33,1.6,.58,.44,1.29,1.07,2.12,1.9l1.6-1.25c2-1.51,3.75-2.27,5.26-2.27h3.66c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v22.35l-.03,.02Zm35.64-9.2c0,1.85-.42,3.34-1.25,4.45-.88,1.32-2.04,2.51-3.51,3.58-1.46,1.02-3.24,1.53-5.33,1.53h-6.87c-2.04,0-3.8-.51-5.26-1.53-.53-.39-1.19-.97-1.97-1.76-.78-.78-1.32-1.39-1.6-1.83-.83-1.12-1.25-2.6-1.25-4.45v-13.15c0-1.85,.42-3.34,1.25-4.45,.78-1.16,1.97-2.34,3.58-3.5,1.51-1.07,3.27-1.6,5.26-1.6h6.87c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.68,2.29,3.51,3.5,.83,1.12,1.25,2.6,1.25,4.45v13.15h-.01Zm-19.73-12.93v13.29c0,.53,.81,1.27,2.41,2.2,.09,.05,.24,.07,.44,.07h6.72c.09,0,.25-.05,.44-.14,1.56-.88,2.36-1.58,2.41-2.11v-13.29c0-.14-.02-.3-.07-.44-.58-.97-1.39-1.76-2.41-2.34-.09-.05-.21-.07-.37-.07h-6.72c-.14,0-.27,.02-.37,.07-1.07,.63-1.88,1.41-2.41,2.34l-.07,.44h0Zm54.96-9.43l-11.39,31.56h-7.74l-11.62-31.56h8.18l7.38,21.4,7.45-21.4h7.74Zm31.46,19.29h-19.8v2.99l.07,.37c.34,.53,.81,1.07,1.39,1.6,.63,.49,1.12,.74,1.46,.74h7.09c.74,0,1.63-.63,2.71-1.9l.22-.3,6.79,2.04c-.34,.83-1.05,1.83-2.11,2.99-1.02,1.12-1.88,1.92-2.55,2.41-1.65,1.12-3.41,1.68-5.26,1.68h-6.87c-2.09,0-3.87-.51-5.33-1.53-1.37-1.02-2.53-2.2-3.51-3.5-.92-1.27-1.39-2.78-1.39-4.53v-13.15c0-1.71,.46-3.19,1.39-4.45,.97-1.32,2.14-2.48,3.51-3.5,1.51-1.07,3.29-1.6,5.33-1.6h6.72c2.04,0,3.82,.53,5.33,1.6,1.51,1.12,2.67,2.29,3.51,3.5,.88,1.16,1.32,2.65,1.32,4.45v10.08h-.01Zm-7.3-6.49v-3.43c0-.25-.02-.39-.07-.44-.53-.88-1.34-1.63-2.41-2.27-.1-.05-.25-.07-.44-.07h-6.65c-.34,0-.83,.27-1.46,.81-.58,.49-1.05,1-1.39,1.53l-.07,.44v3.43h12.49Z"/>
+      <path fill="url(#g-e)" d="M0,97.77H13.43V19.87L0,11.81V97.77Z"/>
+      <path fill="url(#g-f)" d="M38.32,23.9V97.77h-13.43V31.96l13.43-8.06Z"/>
+      <path fill="url(#g-g)" d="M63.2,0h-13.43V97.77h13.43V0Z"/>
+      <path fill="url(#g-h)" d="M74.67,23.9V97.77h13.43V31.96l-13.43-8.06Z"/>
+      <path fill="url(#g-i)" d="M112.98,97.77h-13.43V19.87l13.43-8.06V97.77Z"/>
+    </symbol>
+  </svg>
+
+  <main class="deck-viewport">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide active">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">REUNIÃO EXECUTIVA · 07 DEZ 2026 · 08H00</div>
+      </div>
+      <div class="slide-body">
+        <div class="accent-bar"></div>
+        <div style="margin-bottom: 14px;"><span class="tag tag-orange">PLANEJAMENTO 30 DIAS · 08/12 A 06/01</span></div>
+        <h1>Reestruturação Editorial,<br/>Fábrica de Criativos &amp;<br/>Founder-Led Growth</h1>
+        <p class="lead" style="margin-top: 16px; margin-bottom: 0;">
+          Como tirar a Financial Move da bolha cripto, recuperar o alcance orgânico do Instagram e do YouTube, escalar o Webinário Diário com criativos de alta retenção e preparar a base para a colheita comercial.
+        </p>
+        <div class="cover-meta">
+          <div>
+            <div class="meta-k">Participantes</div>
+            <div class="meta-v">Tasso Lago · Fabíola · Gabriel</div>
+          </div>
+          <div>
+            <div class="meta-k">Escopo Central</div>
+            <div class="meta-v">Orgânico (IG + YT) · Ads (WEBN) · Esteira</div>
+          </div>
+          <div>
+            <div class="meta-k">Horizonte</div>
+            <div class="meta-v">30 Dias (4 Semanas de Execução)</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Financial Move · Documento Interno Estratégico</span>
+        <span class="mono">01 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: TESE CENTRAL & ROI -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">01 · A TESE &amp; ONDE ESTÁ O MAIOR ROI</div>
+      </div>
+      <div class="slide-body">
+        <h2>Primeiro construímos a máquina de atenção. Depois plugamos o Social Selling.</h2>
+        <p class="lead">
+          O maior retorno nos próximos 30 dias está em organizar a engrenagem de criação, cronograma e distribuição dos materiais do Tasso e da Financial Move — criando base nova para que o Social Selling entre depois com máxima conversão.
+        </p>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Cenário Atual (Onde Estamos Travados)</span>
+              <span class="tag tag-red">Gargalo</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Bolha cripto fechada:</strong> comunicação excessivamente técnica e visual datado afastam o investidor comum que quer proteger patrimônio em dólar.</li>
+              <li><strong>Base cansada de ofertas:</strong> excesso de CTAs comerciais no Instagram sobre os mesmos seguidores reduz o alcance e encarece o CAC.</li>
+              <li><strong>YouTube subaproveitado:</strong> 608k inscritos sem tração nos vídeos gravados por excesso de lives repetitivas e títulos em "traderês".</li>
+            </ul>
+          </div>
+          <div class="panel-dark">
+            <div class="panel-title">
+              <span>Direção de Maior ROI (Ordem de Execução)</span>
+              <span class="tag tag-orange">Foco 30 Dias</span>
+            </div>
+            <ul class="clean-list" style="margin-top: 8px;">
+              <li style="color: #D6D5CE;"><strong style="color:#FFF;">Frente de Criação &amp; Reestruturação (Gabriel):</strong> condução do cronograma editorial, Fábrica de Criativos (WEBN Diário), edição de YouTube, Reels, carrosséis e thumbs.</li>
+              <li style="color: #D6D5CE;"><strong style="color:#FFF;">Furar a bolha com consistência:</strong> transformar o @tassolago em mídia de referência em dólar, macro e patrimônio com estética limpa.</li>
+              <li style="color: #D6D5CE;"><strong style="color:#FFF;">Social Selling como plug fundamental:</strong> entra na sequência (Fase 3), já estruturado sobre audiência nova e aquecida para multiplicar a conversão.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Tese Executiva · Financial Move</span>
+        <span class="mono">02 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: BLINDAGEM ANTICÍCLICA (MERCADO EM QUEDA / YIN-YANG) -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">02 · BLINDAGEM ANTICÍCLICA · SENTIMENTO DE MERCADO</div>
+      </div>
+      <div class="slide-body">
+        <h2>Desacoplando a Financial Move da montanha-russa do Bitcoin.</h2>
+        <p class="lead">
+          O derretimento recente do mercado expõe o maior risco de quem só faz CTA direto de cripto: quando o sentimento vira pânico, o interesse e as vendas travam juntos.
+        </p>
+        <div class="grid-3">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Mercado em Queda (Pânico)</span>
+              <span class="tag tag-red">Yin · Hoje</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Oferta direta trava:</strong> público assustado ignora CTAs agressivos e fecha a carteira para "oportunidades cripto".</li>
+              <li><strong>Oportunidade oculta:</strong> é exatamente quando o investidor mais busca <strong>clareza, calma e referência confiável</strong>.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <span>Mercado em Alta (Euforia)</span>
+              <span class="tag tag-orange">Yang · Ciclo</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Demanda explode:</strong> conversão fica mais fácil, mas o tráfego pago encarece e novos concorrentes invadem o feed.</li>
+              <li><strong>Quem leva o prêmio:</strong> quem já construiu <strong>hábito diário e autoridade</strong> durante a baixa colhe com CAC muito menor.</li>
+            </ul>
+          </div>
+          <div class="panel-dark">
+            <div class="panel-title">
+              <span>A Blindagem (Ponto de Referência)</span>
+              <span class="tag tag-green">Todo Cenário</span>
+            </div>
+            <ul class="clean-list" style="margin-top: 6px;">
+              <li style="color:#D6D5CE;"><strong style="color:#FFF;">Nutrição sem forçar CTA:</strong> notícias diárias + leitura macro + proteção patrimonial amarram a audiência na alta e na baixa.</li>
+              <li style="color:#D6D5CE;"><strong style="color:#FFF;">Conversão natural:</strong> quem guia o investidor na tempestade vira referência absoluta para converter essa nova base em toda a esteira FM.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Estratégia Anticíclica · Autoridade em Qualquer Cenário</span>
+        <span class="mono">03 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: DIAGNÓSTICO YOUTUBE (DADOS REAIS) -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">03 · DIAGNÓSTICO FACTUAL · YOUTUBE (@TASSOLAGO)</div>
+      </div>
+      <div class="slide-body">
+        <h2>608.000 inscritos gerando menos de 200 views nos vídeos gravados.</h2>
+        <p class="lead">
+          Amostra real dos últimos 10 dias no canal oficial (23/11 a 03/12/2026) comparada ao padrão de embalagem do Primo Rico na mesma semana.
+        </p>
+        <div class="grid-3" style="margin-bottom: 16px;">
+          <div class="panel">
+            <div class="kpi-num" style="color: var(--fm-red);">16 – 338</div>
+            <div class="kpi-label">Views nos vídeos gravados recentes (0,003% a 0,05% da base)</div>
+          </div>
+          <div class="panel">
+            <div class="kpi-num">940 – 2,1k</div>
+            <div class="kpi-label">Views nas lives diárias de "Sala de Trades Ao Vivo" (0,25% da base)</div>
+          </div>
+          <div class="panel">
+            <div class="kpi-num" style="color: var(--fm-green);">11k – 52k</div>
+            <div class="kpi-label">Views no @PrimoRico na mesma semana com pauta universal de dólar/dinheiro</div>
+          </div>
+        </div>
+        <div class="panel" style="padding: 14px 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 14%;">Canal</th>
+                <th style="width: 48%;">Títulos Reais Publicados (27/11 a 03/12/2026)</th>
+                <th style="width: 14%;">Views</th>
+                <th style="width: 24%;">Diagnóstico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>@Tassolago</strong></td>
+                <td><em>"Como eu leio o Bitcoin hoje — fundo duplo, divergência e quando entrar"</em></td>
+                <td class="mono">97</td>
+                <td>Jargão técnico exclui não-traders</td>
+              </tr>
+              <tr>
+                <td><strong>@Tassolago</strong></td>
+                <td><em>"Como eu opero o IBOV em dólar pelo mercado americano — EWZ..."</em></td>
+                <td class="mono">136</td>
+                <td>Título travado na bolha técnica</td>
+              </tr>
+              <tr>
+                <td><strong>@Tassolago</strong></td>
+                <td><em>"Sala de Trades Ao Vivo | 01/12 - 20h"</em> (live aberta)</td>
+                <td class="mono">1.206</td>
+                <td>Título genérico, thumb fraca e tela 90% gráfico</td>
+              </tr>
+              <tr>
+                <td><strong>@PrimoRico</strong></td>
+                <td><em>"VOCÊ VIVE DE DÓLAR, SIM!"</em> · <em>"PROBLEMA DE RICO VS PROBLEMA DE POBRE"</em></td>
+                <td class="mono" style="color: var(--fm-green); font-weight: 600;">11,4k · 32,7k</td>
+                <td>Mesma pauta, embalagem universal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Dados factuais extraídos do feed oficial YouTube em 03/12/2026</span>
+        <span class="mono">04 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: OS 3 GARGALOS LETAIS DO YOUTUBE + ANTES VS DEPOIS -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">04 · DIAGNÓSTICO YOUTUBE · OS 3 GARGALOS + TRADUÇÃO PRÁTICA</div>
+      </div>
+      <div class="slide-body" style="justify-content: flex-start; padding-top: 12px;">
+        <h2 style="margin-bottom: 4px;">Por que um canal de 608 mil inscritos não entrega para a própria base?</h2>
+        <p style="font-size: 13px; color: var(--ink-2); margin-bottom: 12px;">
+          Três gargalos estruturais punem o algoritmo hoje — e todos têm correção prática imediata sem precisar abrir mão das lives abertas do Tasso.
+        </p>
+        <div class="grid-3" style="gap: 14px; margin-bottom: 12px;">
+          <div class="panel" style="padding: 14px 16px;">
+            <div class="phase-num" style="color: var(--fm-red); margin-bottom: 4px;">GARGALO 01</div>
+            <div class="panel-title" style="font-size: 13px; margin-bottom: 6px;"><span>Embalagem &amp; Layout da Live Aberta</span></div>
+            <ul class="clean-list" style="gap: 6px;">
+              <li style="font-size: 12px;"><strong>Telinha minúscula + gráfico gigante:</strong> mudar para <strong>1/3 câmera Tasso (formato Reels) + 2/3 tela</strong> — melhora retenção e gera <strong>cortes verticais com IA</strong>.</li>
+              <li style="font-size: 12px;"><strong>SEO, Descrição e Thumb:</strong> abandonar título genérico <em>"Sala de Trades | DD/MM"</em> e capa de AI-slop.</li>
+            </ul>
+          </div>
+          <div class="panel" style="padding: 14px 16px;">
+            <div class="phase-num" style="color: var(--fm-red); margin-bottom: 4px;">GARGALO 02</div>
+            <div class="panel-title" style="font-size: 13px; margin-bottom: 6px;"><span>Títulos em "Traderês"</span></div>
+            <ul class="clean-list" style="gap: 6px;">
+              <li style="font-size: 12px;">Termos como <em>"fundo duplo, divergência"</em> e <em>"EWZ"</em> falam apenas com quem já é trader experiente.</li>
+              <li style="font-size: 12px;">Quem está fora da bolha não entende o título — resultado: <strong>zero descoberta de público novo</strong>.</li>
+            </ul>
+          </div>
+          <div class="panel" style="padding: 14px 16px;">
+            <div class="phase-num" style="color: var(--fm-red); margin-bottom: 4px;">GARGALO 03</div>
+            <div class="panel-title" style="font-size: 13px; margin-bottom: 6px;"><span>Falta de Embalagem Editorial</span></div>
+            <ul class="clean-list" style="gap: 6px;">
+              <li style="font-size: 12px;">Mesmo pautas excelentes (<em>NVIDIA -50%</em>, <em>3 regras em 10 anos</em>) saem com cara de sala técnica fechada.</li>
+              <li style="font-size: 12px;">Falta conflito humano, curiosidade universal e gancho de topo de funil.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel-tint" style="padding: 12px 16px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <span style="font-size: 11px; font-family: 'JetBrains Mono', monospace; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink);">Na Prática · Tradução de 3 Títulos Reais desta Semana (Antes → Novo Padrão)</span>
+            <span class="tag tag-green">Fura-Bolha</span>
+          </div>
+          <table style="font-size: 11.5px;">
+            <tbody>
+              <tr>
+                <td style="padding: 5px 8px; width: 47%; color: var(--ink-3);"><em>"Como eu leio o Bitcoin hoje — fundo duplo, divergência..."</em> <span class="mono">(97 views)</span></td>
+                <td style="padding: 5px 8px; width: 53%;"><strong>"O Bitcoin derreteu: o que eu estou fazendo com o meu dinheiro agora"</strong></td>
+              </tr>
+              <tr>
+                <td style="padding: 5px 8px; color: var(--ink-3);"><em>"Como eu opero o IBOV em dólar pelo mercado americano — EWZ"</em> <span class="mono">(136 views)</span></td>
+                <td style="padding: 5px 8px;"><strong>"Por que parei de depender do Real (e como protejo patrimônio em Dólar)"</strong></td>
+              </tr>
+              <tr>
+                <td style="padding: 5px 8px; color: var(--ink-3);"><em>"NVIDIA caiu 50% mas os números não pioraram — análise ao vivo"</em> <span class="mono">(194 views)</span></td>
+                <td style="padding: 5px 8px;"><strong>"A gigante de IA caiu 50%: armadilha ou a maior oportunidade do ano?"</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Diagnóstico Estrutural · Canal @Tassolago</span>
+        <span class="mono">05 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: DIAGNÓSTICO INSTAGRAM & ESTÉTICA CRIPTO-TRAVADA -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">05 · DIAGNÓSTICO · INSTAGRAM &amp; ESTÉTICA "CRIPTO-TRAVADA"</div>
+      </div>
+      <div class="slide-body">
+        <h2>Fadiga de oferta na mesma base + estética "cripto-travada" com AI-Slop.</h2>
+        <p class="lead">
+          No Instagram (~455k seguidores), o desgaste vem da combinação de pressão comercial constante sem aquisição fria e de um visual que afasta o investidor tradicional.
+        </p>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Fadiga de Oferta no Instagram (@tassolago)</span>
+              <span class="tag tag-red">Base Cansada</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Excesso de CTA comercial direto:</strong> alto volume de posts e stories com <em>"comente X"</em>, <em>"clique no link"</em> e ofertas de sala/VIP sem uma máquina diária de <strong>aquisição orgânica fria</strong>.</li>
+              <li><strong>Mais do mesmo na mesma audiência:</strong> em vez de ampliar a base, o perfil repete oferta para quem já acompanha o Tasso há anos — derrubando alcance e engajamento.</li>
+              <li><strong>Desgaste da imagem do fundador:</strong> aparecer só "dando aula técnica ou vendendo" impede conexão humana e hábito diário de consumo.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <span>Estética "Cripto-Travada" &amp; AI-Slop</span>
+              <span class="tag tag-orange">Cegueira de Banner</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Visual que afasta o investidor comum:</strong> layouts escuros genéricos, excesso de gráficos/moedas neon e comunicação que só fala com quem já opera cripto — afastando a <strong>classe média/alta que quer proteger patrimônio em dólar e vencer a inflação</strong>.</li>
+              <li><strong>Thumbnails com AI-Slop absurdo:</strong> rostos plastificados, iluminação artificial exagerada e elementos de IA sem autenticidade.</li>
+              <li><strong>Texto redundante nas capas:</strong> repete o título inteiro em vez de gerar curiosidade em menos de 0,5 segundo no celular.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Diagnóstico Visual &amp; Editorial · Financial Move</span>
+        <span class="mono">06 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: ENGENHARIA REVERSA DE THUMBNAILS -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">06 · ENGENHARIA REVERSA DE THUMBNAILS (ALTO CTR)</div>
+      </div>
+      <div class="slide-body">
+        <h2>Saindo do AI-Slop para capas reais de alto clique.</h2>
+        <p class="lead">
+          Extraímos os princípios de engenharia de CTR de 3 gigantes — adaptando rigorosamente à persona executiva do Tasso Lago (sem perder seriedade).
+        </p>
+        <div class="grid-3">
+          <div class="panel">
+            <div class="panel-title">
+              <span>The Diary of a CEO</span>
+              <span class="tag">Estética Real</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Fotografia autêntica:</strong> luz cinematográfica real e textura humana (zero pele plastificada de IA).</li>
+              <li><strong>Micro-tensão emocional:</strong> expressão facial séria/analítica que gera curiosidade imediata.</li>
+              <li><strong>2 a 3 palavras complementares:</strong> a capa cria o conflito (<em>"A ARMADILHA"</em>), nunca repete o título.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <span>MrBeast (Engenharia)</span>
+              <span class="tag tag-orange">CTR &lt; 0,5s</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Regra dos 3 Elementos:</strong> sujeito + 1 objeto/conflito + fundo limpo. Zero poluição visual.</li>
+              <li><strong>Contraste binário claro:</strong> risco vs. proteção (ex.: Real derretendo vs. Dólar protegido).</li>
+              <li><strong>Teste A/B obrigatório:</strong> subir sempre 2–3 variações no <em>Test &amp; Compare</em> do YouTube Studio nas primeiras 48h.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <span>Renato Cariani</span>
+              <span class="tag tag-green">Nicho → Massa</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Ponte técnico → popular:</strong> tirou musculação/bioquímica da bolha traduzindo ciência para dores cotidianas.</li>
+              <li><strong>Rosto real + dor direta:</strong> foco no resultado ou erro real da pessoa comum, não no jargão.</li>
+              <li><strong>Aplicação FM:</strong> fazer com Finanças/Macro/Cripto o mesmo salto para o público amplo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Padrão de Thumbnails · Novo Manual Visual FM</span>
+        <span class="mono">07 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: BENCHMARKS FOUNDER-LED GROWTH -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">07 · BENCHMARKS · FOUNDER-LED GROWTH (FLG)</div>
+      </div>
+      <div class="slide-body">
+        <h2>O que os grandes players fazem para furar a bolha e vender sem desgaste.</h2>
+        <p class="lead">
+          Cinco mecanismos validados no mercado brasileiro que vamos replicar dentro da estrutura do Tasso Lago e da Financial Move.
+        </p>
+        <div class="panel" style="padding: 12px 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 19%;">Referência</th>
+                <th style="width: 39%;">Mecanismo Outlier</th>
+                <th style="width: 42%;">Aplicação Direta na Financial Move</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Grupo Primo</strong><br/><span style="font-size:11px; color:var(--ink-3);">Thiago Nigro</span></td>
+                <td>Notícias diárias nutritivas no IG → direcionam para vídeos semanais no YouTube → CTAs comerciais lá dentro.</td>
+                <td><strong>Radar FM</strong> gera 2 notícias quentes/sem no IG (Macro/Dólar/IA) que puxam para o Vídeo Âncora no YT + CTA WEBN.</td>
+              </tr>
+              <tr>
+                <td><strong>Alfredo Soares</strong><br/><span style="font-size:11px; color:var(--ink-3);">G4 Educação</span></td>
+                <td>Founder-Led Growth + clipagem inteligente: vídeos longos densos recortados em pílulas de alto impacto para Reels/Shorts.</td>
+                <td>Cada vídeo longo do YT do Tasso gera <strong>3 a 5 cortes virais</strong> de alto ritmo — multiplicando alcance sem gravar do zero.</td>
+              </tr>
+              <tr>
+                <td><strong>João Adibe</strong><br/><span style="font-size:11px; color:var(--ink-3);">Cimed</span></td>
+                <td>"CEO na trincheira": humaniza um setor técnico/desconfiado dando a cara a tapa, com bastidores reais e zero corporativês.</td>
+                <td>Tasso fora do gráfico: bastidores da FM, decisões de gestão e opinião firme sobre economia/dólar quebrando preconceito cripto.</td>
+              </tr>
+              <tr>
+                <td><strong>Felipe Titto</strong><br/><span style="font-size:11px; color:var(--ink-3);">Tittanium INC</span></td>
+                <td><strong>Dump de Domingo:</strong> carrossel semanal de fotos reais (pessoal + profissional) que nutre a audiência sem cansar a imagem.</td>
+                <td><strong>Dump de Domingo do Tasso:</strong> 6–10 fotos reais da semana com legenda curta e humana. <strong>Zero CTA comercial.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Da Vinci Academy</strong><br/><span style="font-size:11px; color:var(--ink-3);">Vinci Society</span></td>
+                <td>Social-Led Growth + estética editorial limpa (<em>anti-brain rot</em>) que constrói desejo e autoridade antes da oferta.</td>
+                <td>Novo padrão visual limpo (<code>DESIGN.md</code> + Catálogo de Presets) em carrosséis, Reels e thumbs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Benchmarking Estratégico · Founder-Led Growth</span>
+        <span class="mono">08 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: ARQUITETURA EM 3 FASES (SOCIAL SELLING = COLHEITA) -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">08 · ARQUITETURA DE FUNIL · A ORDEM CERTA DO MARKETING</div>
+      </div>
+      <div class="slide-body">
+        <h2>Primeiro oxigenamos e ampliamos a base. Depois ligamos a colheita.</h2>
+        <p class="lead">
+          Três engrenagens sequenciadas: o orgânico constrói atenção nova, a Fábrica de Criativos garante venda diária no WEBN e o Social Selling entra como colheita validada.
+        </p>
+        <div class="phase-row">
+          <div class="panel">
+            <div class="phase-num">FASE 01 · DIAS 1 A 30</div>
+            <div class="panel-title"><span>Atração &amp; Nutrição (Fura-Bolha)</span></div>
+            <ul class="clean-list">
+              <li><strong>Regra 80/20 no IG:</strong> 80% notícias, macro, frameworks e Dump de Domingo; máx. 20% ponte/CTA.</li>
+              <li><strong>Upgrade da Live Aberta (YT):</strong> layout <strong>1/3 Tasso (Reels) + 2/3 tela</strong> (gerando cortes com IA) + revisão de Thumb, SEO e descrição.</li>
+              <li><strong>Novo padrão visual:</strong> fim do AI-slop nas thumbs e carrosséis limpos.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="phase-num">FASE 02 · CONTÍNUO (SEM. 1+)</div>
+            <div class="panel-title"><span>Escala Paga (Fábrica de Criativos)</span></div>
+            <ul class="clean-list">
+              <li><strong>Webinário Diário (20h):</strong> abastecido toda semana com lotes de Hooks 5P e presets virais.</li>
+              <li><strong>Esteira Criativa FM:</strong> produção padronizada com SLA 24h e revisão semanal de CPL/CTR com Tráfego.</li>
+              <li><strong>Caixa imediato:</strong> garante receita enquanto o orgânico ganha tração composta.</li>
+            </ul>
+          </div>
+          <div class="panel-tint">
+            <div class="phase-num" style="color: var(--fm-green);">FASE 03 · PÓS-VALIDAÇÃO (DIA 30+)</div>
+            <div class="panel-title"><span>Colheita (Social Selling)</span></div>
+            <ul class="clean-list">
+              <li><strong>Ativação condicional:</strong> só entra em escala após validação de alcance em <strong>não-seguidores</strong>.</li>
+              <li><strong>Gatilhos objetivos:</strong> recuperação de views/CTR no YT + fluxo orgânico recorrente de DMs/comentários novos.</li>
+              <li><strong>Resultado:</strong> ManyChat + Closer convertendo leads novos e nutridos (não base saturada).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Funil Integrado · Orgânico + Pago + Social Selling</span>
+        <span class="mono">09 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: SWEET SPOT DE VOLUME & AGENDA DO TASSO -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">09 · SWEET SPOT DE VOLUME &amp; AGENDA DO TASSO</div>
+      </div>
+      <div class="slide-body">
+        <h2>~15 a 18 entregas/semana exigindo apenas 2h20 de câmera do Tasso.</h2>
+        <p class="lead">
+          Escalamos a nutrição no Instagram aumentando o volume de Carrosséis de Notícias e Frameworks (100% na linha de produção interna, sem esforço extra do Tasso).
+        </p>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Sweet Spot Semanal (Multiplicação 1 → 6)</span>
+              <span class="tag tag-green">Alto Volume · 0 Atrito</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Instagram (8–10 peças/sem):</strong> 2x Reels Notícia + 2x Reels Cortes/Opinião + <strong>3–4x Carrosséis de Notícias/Frameworks</strong> (<em>Imagem+Texto</em>, <em>Vídeo+Texto</em> e <em>Misto</em> com presets campeões — <strong>0 min do Tasso</strong>) + 1x Dump de Domingo.</li>
+              <li><strong>YouTube (1 → 2 vídeos/sem + 2 Shorts):</strong> 1 Vídeo Âncora (Sem. 1–2), escalando para 2/sem (Sem. 3–4). Shorts reaproveitados dos cortes do IG.</li>
+              <li><strong>Criativos Pagos (3–5/sem):</strong> Hooks 5P (A/B/C) + estáticos para o Webinário Diário (20h).</li>
+            </ul>
+          </div>
+          <div class="panel-tint">
+            <div class="panel-title">
+              <span>Agenda de Captação do Tasso (~2h20/sem)</span>
+              <span class="tag tag-ink">Bloco Fixo</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>1 Bloco Fixo Semanal (1h30–2h00 · ex.: Terça):</strong> 45–60 min Vídeo Âncora YT + 30 min lote de Hooks 5P/Opinião + 15 min 3 fotos reais de Thumbnail.</li>
+              <li><strong>2 Pílulas de Notícia (2x 10 min · Seg e Qui manhã):</strong> roteiro pronto do Radar FM às 08h30 → 1 take natural.</li>
+              <li><strong>Dump de Domingo (0 min de agenda):</strong> 1–2 fotos reais/dia jogadas na pasta compartilhada durante a semana.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Capacidade &amp; Ritmo · Multiplicação de Conteúdo</span>
+        <span class="mono">10 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: MAPA VISUAL DA SEMANA -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">10 · MAPA VISUAL DA SEMANA · CANAIS &amp; DEMANDA DO TASSO</div>
+      </div>
+      <div class="slide-body" style="justify-content: flex-start; padding-top: 14px;">
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 10px;">
+          <div>
+            <h2 style="margin-bottom: 4px;">Mapa visual da semana: o que vai ao ar vs. o que exige do Tasso.</h2>
+            <p style="font-size: 13px; color: var(--ink-2);">Fluxo replicável para o Tasso e para a Esteira Criativa: <strong>~15–18 entregas/sem</strong> com apenas <strong>3 janelas curtas de gravação</strong>.</p>
+          </div>
+          <div class="week-legend" style="margin-bottom: 2px; flex-shrink: 0;">
+            <span class="legend-item ch-ig">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+              Instagram
+            </span>
+            <span class="legend-item ch-yt">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+              YouTube
+            </span>
+            <span class="legend-item ch-ads">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Ads (WEBN)
+            </span>
+          </div>
+        </div>
+
+        <div class="week-grid">
+          <!-- SEG -->
+          <div class="day-col">
+            <div class="day-head"><span class="day-name">SEG</span><span class="day-count">3 ações</span></div>
+            <div class="day-items">
+              <div class="ch-chip">
+                <div class="ch-head ch-ig"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Reels</div>
+                <strong>Notícia Quente</strong>
+                Macro/Dólar em 60s
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-ig"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Carrossel</div>
+                <strong>Notícia (Img+Txt)</strong>
+                0 min câmera
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-ads"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Ads · WEBN</div>
+                <strong>Lote Hooks 5P</strong>
+                Variações da semana
+              </div>
+            </div>
+            <div class="day-tasso active-rec">
+              <span class="day-tasso-label">Tasso · 10 min</span>
+              Gravar Pílula Notícia
+            </div>
+          </div>
+
+          <!-- TER -->
+          <div class="day-col day-highlight">
+            <div class="day-head"><span class="day-name">TER</span><span class="day-count">Dia Chave</span></div>
+            <div class="day-items">
+              <div class="ch-chip">
+                <div class="ch-head ch-yt"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"/></svg> YT · Âncora #1</div>
+                <strong>Vídeo 12–18 min</strong>
+                Título universal + A/B Thumb
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-ig"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Carrossel</div>
+                <strong>Framework Misto</strong>
+                Img+Vídeo+Txt (G4/Da Vinci)
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-ads"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Ads + Stories</div>
+                <strong>Subida A/B</strong>
+                Stories ponte pro YT
+              </div>
+            </div>
+            <div class="day-tasso active-rec">
+              <span class="day-tasso-label">Tasso · 1h30–2h</span>
+              Bloco Fixo (YT+Ads+3 Fotos)
+            </div>
+          </div>
+
+          <!-- QUA -->
+          <div class="day-col">
+            <div class="day-head"><span class="day-name">QUA</span><span class="day-count">3 ações</span></div>
+            <div class="day-items">
+              <div class="ch-chip">
+                <div class="ch-head ch-ig"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Reels</div>
+                <strong>Corte YT #1</strong>
+                Clipagem (Alfredo Soares)
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-ig"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Carrossel</div>
+                <strong>Notícia (Víd+Txt)</strong>
+                0 min câmera
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-yt"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"/></svg> YT · Shorts #1</div>
+                <strong>Recorte 45s</strong>
+                Reaproveitado do IG
+              </div>
+            </div>
+            <div class="day-tasso">
+              <span class="day-tasso-label">Tasso · 0 min</span>
+              Esteira opera 100%
+            </div>
+          </div>
+
+          <!-- QUI -->
+          <div class="day-col">
+            <div class="day-head"><span class="day-name">QUI</span><span class="day-count">3 ações</span></div>
+            <div class="day-items">
+              <div class="ch-chip">
+                <div class="ch-head ch-ig"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Reels</div>
+                <strong>Notícia Quente</strong>
+                Macro / IA / Mercado
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-yt"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"/></svg> YT · Âncora #2</div>
+                <strong>Vídeo 12–18 min</strong>
+                <em>A partir da Sem. 3</em>
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-ads"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Ads + Stories</div>
+                <strong>Estáticos WEBN</strong>
+                Bastidor CEO (Adibe)
+              </div>
+            </div>
+            <div class="day-tasso active-rec">
+              <span class="day-tasso-label">Tasso · 10 min</span>
+              Gravar Pílula Notícia
+            </div>
+          </div>
+
+          <!-- SEX -->
+          <div class="day-col">
+            <div class="day-head"><span class="day-name">SEX</span><span class="day-count">4 ações</span></div>
+            <div class="day-items">
+              <div class="ch-chip">
+                <div class="ch-head ch-ig"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Reels</div>
+                <strong>Opinião Forte</strong>
+                Quebra de crença
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-ig"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Carrossel</div>
+                <strong>Resumo Semanal</strong>
+                Notícia (Img+Txt)
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head ch-yt"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"/></svg> YT + Ads</div>
+                <strong>Shorts #2 + Review</strong>
+                CTR/CPL com Danilo
+              </div>
+            </div>
+            <div class="day-tasso">
+              <span class="day-tasso-label">Tasso · 0 min</span>
+              Stories CTA WEBN 20h
+            </div>
+          </div>
+
+          <!-- SÁB -->
+          <div class="day-col">
+            <div class="day-head"><span class="day-name">SÁB</span><span class="day-count">Leve</span></div>
+            <div class="day-items">
+              <div class="ch-chip">
+                <div class="ch-head ch-ig"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Opcional</div>
+                <strong>Corte / Bastidor</strong>
+                Respiro ou lição de 10 anos
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head" style="color:var(--ink-3);">Esteira · Curadoria</div>
+                <strong>Montagem Dump</strong>
+                Seleção de 6–10 fotos reais da semana
+              </div>
+            </div>
+            <div class="day-tasso">
+              <span class="day-tasso-label">Tasso · Passivo</span>
+              Subir fotos na pasta
+            </div>
+          </div>
+
+          <!-- DOM -->
+          <div class="day-col">
+            <div class="day-head"><span class="day-name">DOM</span><span class="day-count">Conexão</span></div>
+            <div class="day-items">
+              <div class="ch-chip ch-dump">
+                <div class="ch-head" style="color:var(--fm-green);"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg> IG · Dump</div>
+                <strong>Dump de Domingo</strong>
+                Estilo Felipe Titto · Vida pessoal + profissional
+              </div>
+              <div class="ch-chip">
+                <div class="ch-head" style="color:var(--fm-green);">Regra de Ouro</div>
+                <strong>Zero CTA de Venda</strong>
+                Oxigena a imagem e fideliza a base
+              </div>
+            </div>
+            <div class="day-tasso">
+              <span class="day-tasso-label">Tasso · 0 min</span>
+              Reflexão leve Stories
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Mapa Visual Semanal · Espelho Operacional para Tasso &amp; Esteira Criativa FM</span>
+        <span class="mono">11 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: DIVISÃO DE RESPONSABILIDADES -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">11 · GOVERNANÇA &amp; DIVISÃO DE RESPONSABILIDADES</div>
+      </div>
+      <div class="slide-body">
+        <h2>Fluxo sem gargalo: quem faz o quê dentro da engrenagem.</h2>
+        <p class="lead">
+          Papéis 100% claros entre captação (Tasso), esteira de edição e direção criativa (Gabriel) e suporte operacional/tráfego (time FM).
+        </p>
+        <div class="grid-3">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Captação &amp; Audiovisual</span>
+              <span class="tag tag-ink">Tasso Lago</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Execução sob gestão do Tasso:</strong> gravações feitas por ele sozinho ou com equipe contratada/freela quando necessário.</li>
+              <li><strong>Entregas semanais:</strong> bloco fixo (Vídeo YT + Hooks 5P), 2 pílulas de notícia, 3 fotos reais de thumb e fotos de bastidor do Dump.</li>
+              <li><strong>Zero perda de tempo:</strong> recebe sempre roteiro, tópicos e shot list prontos.</li>
+            </ul>
+          </div>
+          <div class="panel-dark">
+            <div class="panel-title">
+              <span>Esteira de Edição &amp; Fábrica</span>
+              <span class="tag tag-orange">Gabriel</span>
+            </div>
+            <ul class="clean-list" style="margin-top: 6px;">
+              <li style="color:#D6D5CE;"><strong style="color:#FFF;">Edição do YouTube (12–18 min):</strong> ritmo de retenção, narrativa visual e cortes internos feitos na esteira do Gabriel.</li>
+              <li style="color:#D6D5CE;"><strong style="color:#FFF;">Fábrica de Criativos &amp; Orgânico:</strong> Ads (WEBN Diário), cortes virais (Reels/Shorts), notícias, carrosséis e <strong>thumbs reais (A/B)</strong>.</li>
+              <li style="color:#D6D5CE;"><strong style="color:#FFF;">Inteligência:</strong> Radar Diário, pautas fura-bolha e direção criativa.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <span>Apoio Time Financial Move</span>
+              <span class="tag">Squad FM</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Guilherme (Copy):</strong> apoio em roteiros, legendas e variações de Hooks 5P.</li>
+              <li><strong>Heitor (Líder Operacional):</strong> revisão/QA, acompanhamento de prazos (SLA), controle da Planilha Mestre e garantia de execução (sem carga de postagem).</li>
+              <li><strong>Danilo (Tráfego &amp; Publicação):</strong> subida dos lotes de Ads (WEBN), publicação/agendamento no IG e YT (ou via automação da Esteira Criativa) e report semanal de CTR/CPL.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Governança Operacional · Esteira Criativa FM</span>
+        <span class="mono">12 / 13</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: CRONOGRAMA 30 DIAS, INFRA PRONTA & KPIS 30-60D -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="brand-logo"><svg><use href="#fm-logo"/></svg></div>
+        <div class="slide-kicker">12 · ROADMAP 30 DIAS · INFRAESTRUTURA PRONTA &amp; KPIS (30–60D)</div>
+      </div>
+      <div class="slide-body" style="justify-content: flex-start; padding-top: 12px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px;">
+          <h2 style="margin-bottom: 0;">Plano de execução (08/12 a 06/01) e painel de acompanhamento.</h2>
+          <span class="tag tag-green" style="flex-shrink: 0;">Infraestrutura Pronta · Radar + Esteira + Planilha + Overlays 1/3</span>
+        </div>
+
+        <div class="grid-4" style="gap: 12px; margin-bottom: 12px;">
+          <div class="panel" style="padding: 12px 14px;">
+            <div class="phase-num" style="font-size: 11px; margin-bottom: 4px;">SEMANA 1 · 08–14/12</div>
+            <div class="panel-title" style="font-size: 12.5px; margin-bottom: 4px;">Fundação &amp; Upgrade Live</div>
+            <p style="font-size: 11.5px; color: var(--ink-2); line-height: 1.4;">Layout <strong>1/3 + 2/3</strong> nas lives abertas + novo SEO/Thumb · Templates limpos · 1º bloco captação + 1º Dump (13/12).</p>
+          </div>
+          <div class="panel" style="padding: 12px 14px;">
+            <div class="phase-num" style="font-size: 11px; margin-bottom: 4px;">SEMANA 2 · 15–21/12</div>
+            <div class="panel-title" style="font-size: 12.5px; margin-bottom: 4px;">Máquina Ligada</div>
+            <p style="font-size: 11.5px; color: var(--ink-2); line-height: 1.4;">Grade completa (IG 8–10x com Carrosséis de Notícias + YT Vídeo Âncora #1 com A/B Thumb + cortes IA) + Ads WEBN.</p>
+          </div>
+          <div class="panel" style="padding: 12px 14px;">
+            <div class="phase-num" style="font-size: 11px; margin-bottom: 4px;">SEMANA 3 · 22–28/12</div>
+            <div class="panel-title" style="font-size: 12.5px; margin-bottom: 4px;">Leitura &amp; Dobra</div>
+            <p style="font-size: 11.5px; color: var(--ink-2); line-height: 1.4;">Auditoria de 15 dias (alcance frio, retenção 3s, CTR thumbs YT, CPL WEBN) · Dobrar nos 2 formatos vencedores.</p>
+          </div>
+          <div class="panel" style="padding: 12px 14px;">
+            <div class="phase-num" style="font-size: 11px; color: var(--fm-green); margin-bottom: 4px;">SEMANA 4 · 29/12–06/01</div>
+            <div class="panel-title" style="font-size: 12.5px; margin-bottom: 4px;">Fechamento &amp; Fase 3</div>
+            <p style="font-size: 11.5px; color: var(--ink-2); line-height: 1.4;">Relatório Executivo 30d (Antes vs. Depois) · Leitura dos KPIs para plugar o Social Selling em janeiro.</p>
+          </div>
+        </div>
+
+        <div class="panel" style="padding: 11px 16px; margin-bottom: 12px;">
+          <div style="font-size: 10.5px; font-family: 'JetBrains Mono', monospace; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); margin-bottom: 8px;">
+            4 KPIs de Acompanhamento Contínuo (Evolução 30 a 60 Dias · Sem Metas Arbitrárias)
+          </div>
+          <div class="grid-4" style="gap: 12px;">
+            <div style="font-size: 11.5px; color: var(--ink-2); line-height: 1.35;"><strong style="color: var(--ink); display:block;">1. Alcance Não-Seguidores</strong>Termômetro real de furar a bolha no Instagram.</div>
+            <div style="font-size: 11.5px; color: var(--ink-2); line-height: 1.35;"><strong style="color: var(--ink); display:block;">2. CTR &amp; Views (YT)</strong>Evolução das novas thumbs reais + SEO nas lives e âncoras.</div>
+            <div style="font-size: 11.5px; color: var(--ink-2); line-height: 1.35;"><strong style="color: var(--ink); display:block;">3. Retenção &amp; Salvamentos</strong>Retenção 3s/15s em Reels e salvamentos em Carrosséis.</div>
+            <div style="font-size: 11.5px; color: var(--ink-2); line-height: 1.35;"><strong style="color: var(--ink); display:block;">4. CPL &amp; Ritmo WEBN</strong>Volume de criativos testados e eficiência no Tráfego Pago.</div>
+          </div>
+        </div>
+
+        <div class="panel-tint" style="padding: 12px 18px;">
+          <div class="panel-title" style="font-size: 13px; margin-bottom: 8px;">
+            <span>4 Alinhamentos para destravar hoje na reunião (07/12 às 08h)</span>
+            <span class="tag tag-orange">Go / No-Go</span>
+          </div>
+          <div class="grid-2" style="gap: 8px 24px;">
+            <ul class="clean-list" style="gap: 6px;">
+              <li style="font-size: 12px;"><strong>1. Frente de Criação &amp; Cronograma:</strong> alinhar Gabriel na condução da Fábrica de Criativos, edição YT e reestruturação editorial (Social Selling plugado na Fase 3).</li>
+              <li style="font-size: 12px;"><strong>2. Upgrade das Lives Abertas (YT):</strong> aprovar layout <strong>1/3 Tasso + 2/3 tela</strong> (pronto para cortes IA) + revisão imediata de Thumbs, SEO e descrição.</li>
+            </ul>
+            <ul class="clean-list" style="gap: 6px;">
+              <li style="font-size: 12px;"><strong>3. Agenda do Tasso:</strong> travar 1 bloco fixo semanal (1h30–2h) + 2 pílulas de notícia (Seg/Qui) + pasta de fotos pro Dump de Domingo.</li>
+              <li style="font-size: 12px;"><strong>4. Novo Padrão Visual:</strong> aprovar fim do AI-slop nas thumbs e virada para o padrão limpo da Financial Move.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Financial Move · Infraestrutura Pronta para Início Imediato em 08/12/2026</span>
+        <span class="mono">13 / 13</span>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="controls" aria-label="Navegação de slides">
+    <button id="prevBtn" type="button">← Anterior</button>
+    <span class="counter" id="slideCounter">01 / 13</span>
+    <button id="nextBtn" type="button">Próximo →</button>
+    <button id="printBtn" type="button" style="background: rgba(255,152,0,0.22); color: #FFCF00;">PDF / Imprimir</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('slideCounter');
+    let current = 0;
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        showSlide(current - 1);
+      } else if (e.key === 'Home') {
+        showSlide(0);
+      } else if (e.key === 'End') {
+        showSlide(slides.length - 1);
+      }
+    });
+
+    const hashSlide = parseInt(window.location.hash.replace('#', ''), 10);
+    if (!isNaN(hashSlide) && hashSlide >= 1 && hashSlide <= slides.length) {
+      showSlide(hashSlide - 1);
+    }
+  </script>
+</body>
+</html>
