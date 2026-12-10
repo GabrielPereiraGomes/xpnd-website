@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>XPND Motion Library — 50 Templates &amp; Style Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:wght@500;700;800&family=Chakra+Petch:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Oswald:wght@600;700&family=Outfit:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ui-bg: #F6F5F2;
+      --ui-surface: #FFFFFF;
+      --ui-border: rgba(20, 20, 18, 0.10);
+      --ui-ink: #141413;
+      --ui-muted: #5C5B57;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+      --mg-bg: #F4F1EA;
+      --mg-surface: #FFFFFF;
+      --mg-surface-alt: #EAE4D8;
+      --mg-ink: #161614;
+      --mg-muted: #5C5850;
+      --mg-accent: #C84B2A;
+      --mg-accent-soft: rgba(200, 75, 42, 0.12);
+      --mg-positive: #1F7A4D;
+      --mg-negative: #B91C1C;
+      --mg-border: rgba(22, 22, 20, 0.12);
+      --mg-display: 'Instrument Serif', Georgia, serif;
+      --mg-body: 'Inter', -apple-system, sans-serif;
+      --mg-mono: 'JetBrains Mono', monospace;
+      --mg-radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--ui-bg);
+      color: var(--ui-ink);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Render-only mode for headless capture */
+    body.render-mode { background: var(--mg-bg); overflow: hidden; }
+    body.render-mode .app-shell { display: block; padding: 0; height: 100vh; width: 100vw; }
+    body.render-mode .sidebar, body.render-mode .topbar, body.render-mode .catalog-dock, body.render-mode .modal-backdrop { display: none !important; }
+    body.render-mode .stage-wrap { padding: 0; height: 100vh; width: 100vw; background: var(--mg-bg); }
+    body.render-mode .stage-frame { width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; border: none !important; }
+
+    .app-shell { display: grid; grid-template-columns: 312px 1fr; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--ui-surface);
+      border-right: 1px solid var(--ui-border);
+      padding: 20px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      overflow-y: auto;
+      max-height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+    .brand-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--ui-border); }
+    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: var(--ui-muted); margin-top: 2px; }
+    .version-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 6px; background: var(--ui-bg); border: 1px solid var(--ui-border); color: var(--ui-muted); }
+
+    .ctrl-group { display: flex; flex-direction: column; gap: 7px; }
+    .ctrl-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ui-muted); display: flex; justify-content: space-between; align-items: center; }
+
+    .seg-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .seg-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    button { font-family: inherit; cursor: pointer; transition: transform 140ms var(--ease-out), background 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+    button:active { transform: scale(0.97); }
+
+    .seg-btn { font-size: 11.5px; font-weight: 500; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-ink); text-align: center; }
+    .seg-btn:hover { background: var(--ui-bg); }
+    .seg-btn.active { background: var(--ui-ink); color: #FFFFFF; border-color: var(--ui-ink); }
+
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .theme-btn { display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-ink); font-size: 11.5px; font-weight: 500; text-align: left; }
+    .theme-btn.active { border-color: var(--ui-ink); box-shadow: 0 0 0 1px var(--ui-ink); }
+    .swatch { width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.15); position: relative; overflow: hidden; }
+    .swatch::after { content: ""; position: absolute; right: 0; top: 0; width: 50%; height: 100%; background: var(--sw-accent); }
+
+    select.ctrl-select, input.ctrl-input, textarea.ctrl-textarea {
+      width: 100%; font-family: inherit; font-size: 12px; padding: 8px 10px;
+      border-radius: 8px; border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-ink); outline: none;
+    }
+    select.ctrl-select:focus, input.ctrl-input:focus, textarea.ctrl-textarea:focus { border-color: var(--ui-ink); }
+
+    .action-stack { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--ui-border); display: flex; flex-direction: column; gap: 7px; }
+    .btn-primary { background: var(--ui-ink); color: #FFFFFF; border: 1px solid var(--ui-ink); padding: 9px 12px; border-radius: 9px; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .btn-secondary { background: var(--ui-bg); color: var(--ui-ink); border: 1px solid var(--ui-border); padding: 8px 12px; border-radius: 9px; font-size: 11.5px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .btn-secondary:hover { background: #EAE8E3; }
+
+    /* Main workspace */
+    .workspace { display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+    .topbar { height: 54px; padding: 0 22px; border-bottom: 1px solid var(--ui-border); background: var(--ui-surface); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .topbar-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; min-width: 0; }
+    .topbar-meta strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta-pill { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--ui-muted); background: var(--ui-bg); padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn { font-size: 12px; font-weight: 500; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-ink); display: inline-flex; align-items: center; gap: 6px; }
+    .icon-btn:hover { background: var(--ui-bg); }
+    .icon-btn.is-solid { background: var(--ui-ink); color: #fff; border-color: var(--ui-ink); }
+
+    /* Stage */
+    .stage-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 24px; background: #EBE9E4; position: relative; overflow: hidden; min-height: 0; }
+    .stage-frame { position: relative; background: var(--mg-bg); color: var(--mg-ink); font-family: var(--mg-body); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.14), 0 1px 2px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.08); transition: background 200ms var(--ease-out); }
+    .stage-frame.aspect-16x9 { width: min(880px, 100%); max-height: 100%; aspect-ratio: 16 / 9; }
+    .stage-frame.aspect-9x16 { height: min(620px, 100%); max-width: 100%; aspect-ratio: 9 / 16; }
+
+    .stage-canvas { position: absolute; top: 0; left: 0; transform-origin: top left; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 48px 56px; }
+    .stage-frame.aspect-16x9 .stage-canvas { width: 960px; height: 540px; }
+    .stage-frame.aspect-9x16 .stage-canvas { width: 405px; height: 720px; padding: 84px 24px 106px; }
+
+    /* Textures (clearly visible in both dark and light themes) */
+    .stage-frame.tex-grain::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .stage-frame.tex-grid::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, var(--mg-border) 1px, transparent 1px), linear-gradient(to bottom, var(--mg-border) 1px, transparent 1px); background-size: 32px 32px; opacity: 1; }
+    .stage-frame.tex-wash::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 0%, var(--mg-accent-soft) 0%, transparent 58%), radial-gradient(ellipse at 50% 105%, var(--mg-accent-soft) 0%, transparent 62%); opacity: 1.8; }
+
+    /* Facecam */
+    .facecam-slot { display: none; position: relative; z-index: 2; border-radius: 12px; border: 1px dashed var(--mg-border); background: rgba(128,128,128,0.12); color: var(--mg-muted); font-family: var(--mg-mono); font-size: 11px; align-items: center; justify-content: center; gap: 6px; letter-spacing: 0.04em; }
+    .stage-frame.fc-split .stage-canvas { justify-content: space-between; gap: 18px; }
+    .stage-frame.fc-split .facecam-slot { display: flex; width: 100%; height: 28%; flex-shrink: 0; }
+    .stage-frame.fc-pip .facecam-slot { display: flex; position: absolute; bottom: 18px; right: 18px; width: 140px; height: 88px; backdrop-filter: blur(8px); z-index: 6; }
+
+    /* Compare wipe */
+    .compare-layer { position: absolute; inset: 0; z-index: 10; pointer-events: none; display: none; }
+    .compare-layer.active { display: block; }
+    .compare-layer img { width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--wipe, 50%)) 0 0); }
+    .compare-divider { position: absolute; top: 0; bottom: 0; left: var(--wipe, 50%); width: 2px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.4); }
+
+    .mg-stage-inner { position: relative; z-index: 2; width: 100%; max-width: 700px; display: flex; align-items: center; justify-content: center; }
+
+    /* Card styles (4 clearly distinct architectural treatments) */
+    .mg-card { width: 100%; background: var(--mg-surface); border-radius: var(--mg-radius); padding: 28px 30px; color: var(--mg-ink); transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out); }
+    .stage-frame.aspect-9x16 .mg-card { padding: 20px 18px; }
+    .stage-frame.card-lifted .mg-card { border: 1px solid var(--mg-border); box-shadow: 0 24px 54px rgba(0,0,0,0.28), 0 4px 12px rgba(0,0,0,0.12); }
+    .stage-frame.card-hairline .mg-card { background: transparent; border: 1.5px solid var(--mg-muted); box-shadow: none; }
+    .stage-frame.card-lit-edge .mg-card { border: 1px solid var(--mg-border); border-top: 2.5px solid var(--mg-accent); box-shadow: inset 0 18px 42px -18px var(--mg-accent-soft), 0 20px 44px rgba(0,0,0,0.34); }
+    .stage-frame.card-flat .mg-card { background: transparent; border: 1px solid transparent; box-shadow: none; padding: 8px 4px; }
+
+    /* Motion animations */
+    @keyframes mgEnter { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes barGrow { from { width: 0%; } to { width: var(--w); } }
+    .mg-enter { animation: mgEnter 280ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+    body.render-mode .mg-enter, body.render-mode .mg-bar-fill { animation: none !important; opacity: 1 !important; transform: none !important; }
+    body.render-mode .mg-bar-fill { width: var(--w) !important; }
+
+    /* Shared template typography & layout */
+    .mg-eyebrow { font-family: var(--mg-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; color: var(--mg-accent); margin-bottom: 8px; }
+    .mg-h2 { font-family: var(--mg-display); font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -0.015em; color: var(--mg-ink); margin-bottom: 8px; }
+    .stage-frame.aspect-9x16 .mg-h2 { font-size: 21px; }
+    .mg-sub { font-size: 13.5px; line-height: 1.48; color: var(--mg-muted); }
+    .mg-center { text-align: center; }
+    .mg-row-between { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .mg-mono-muted { margin-left: auto; font-family: var(--mg-mono); font-size: 10px; color: var(--mg-muted); }
+    .mg-mark { background: var(--mg-accent-soft); color: var(--mg-accent); padding: 1px 6px; border-radius: 4px; }
+
+    /* Data & Charts */
+    .mg-bars { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+    .mg-bar-row { display: grid; grid-template-columns: 88px 1fr 46px; align-items: center; gap: 12px; font-size: 12.5px; }
+    .mg-bar-label { color: var(--mg-muted); font-weight: 500; }
+    .mg-bar-track { height: 12px; border-radius: 99px; background: var(--mg-surface-alt); overflow: hidden; }
+    .mg-bar-fill { height: 100%; border-radius: 99px; background: var(--mg-ink); opacity: 0.72; animation: barGrow 520ms var(--ease-out) both; animation-delay: var(--bd, 120ms); }
+    .mg-bar-fill.is-accent { background: var(--mg-accent); opacity: 1; }
+    .mg-bar-val { font-family: var(--mg-mono); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .mg-funnel { display: flex; flex-direction: column; align-items: center; gap: 9px; margin-top: 16px; }
+    .mg-funnel-step { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 9px; background: var(--mg-surface-alt); font-size: 12.5px; border: 1px solid var(--mg-border); }
+    .mg-funnel-step.is-accent { background: var(--mg-accent); color: #fff; border-color: transparent; }
+    .mg-funnel-step strong { font-family: var(--mg-mono); font-variant-numeric: tabular-nums; }
+
+    .mg-svg-chart { width: 100%; height: auto; margin-top: 12px; color: var(--mg-ink); }
+    .mg-axis-row { display: flex; justify-content: space-between; font-family: var(--mg-mono); font-size: 10.5px; color: var(--mg-muted); margin-top: 6px; }
+
+    .mg-stacked-bar { display: flex; height: 34px; border-radius: 9px; overflow: hidden; margin-top: 18px; font-family: var(--mg-mono); font-size: 11.5px; font-weight: 600; color: #fff; }
+    .mg-stacked-bar > div { display: flex; align-items: center; justify-content: center; }
+    .mg-legend-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 12px; color: var(--mg-muted); }
+    .mg-legend-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .mg-legend-row i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+    .mg-donut-wrap { display: flex; align-items: center; gap: 22px; margin-top: 8px; }
+    .stage-frame.aspect-9x16 .mg-donut-wrap { flex-direction: column; text-align: center; gap: 12px; }
+
+    .mg-hero-num { font-family: var(--mg-display); font-size: 76px; line-height: 0.98; font-weight: 700; letter-spacing: -0.03em; color: var(--mg-ink); margin: 6px 0 14px; font-variant-numeric: tabular-nums; }
+    .stage-frame.aspect-9x16 .mg-hero-num { font-size: 54px; }
+    .mg-pill-positive { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mg-mono); font-size: 11.5px; font-weight: 600; color: var(--mg-positive); background: var(--mg-surface-alt); padding: 6px 11px; border-radius: 99px; white-space: nowrap; }
+
+    .mg-kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .mg-kpi-cell { padding: 14px 12px; border-radius: 10px; background: var(--mg-surface-alt); border: 1px solid var(--mg-border); display: flex; flex-direction: column; gap: 6px; }
+    .mg-kpi-cell span { font-family: var(--mg-mono); font-size: 10px; color: var(--mg-muted); }
+    .mg-kpi-cell strong { font-family: var(--mg-display); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .mg-wf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; height: 150px; margin-top: 16px; }
+    .mg-wf-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+    .mg-wf-bar { width: 100%; border-radius: 7px; background: var(--mg-surface-alt); border: 1px solid var(--mg-border); }
+    .mg-wf-bar.is-pos { background: var(--mg-positive); border-color: transparent; }
+    .mg-wf-bar.is-neg { background: var(--mg-negative); border-color: transparent; }
+    .mg-wf-bar.is-accent { background: var(--mg-accent); border-color: transparent; }
+    .mg-wf-col strong { font-family: var(--mg-mono); font-size: 12px; }
+    .mg-wf-col span { font-size: 11px; color: var(--mg-muted); }
+
+    .mg-rank-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .mg-rank-row { display: flex; align-items: center; gap: 12px; padding: 10px 13px; border-radius: 9px; background: var(--mg-surface-alt); font-size: 13px; }
+    .mg-rank-row.is-top { background: var(--mg-accent); color: #fff; }
+    .mg-rank-pos { font-family: var(--mg-mono); font-size: 11px; opacity: 0.75; }
+    .mg-rank-name { font-weight: 600; flex: 1; }
+    .mg-rank-val { font-family: var(--mg-mono); font-size: 12px; }
+
+    /* Hooks & Editorial */
+    .mg-hook-frame { width: 100%; background: var(--mg-surface); border: 1px solid var(--mg-border); border-radius: var(--mg-radius); padding: 18px; }
+    .mg-hook-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .mg-live-tag { font-family: var(--mg-mono); font-size: 10.5px; font-weight: 600; color: var(--mg-accent); background: var(--mg-accent-soft); padding: 4px 8px; border-radius: 6px; }
+    .mg-hook-canvas { position: relative; height: 190px; border-radius: 10px; background: var(--mg-surface-alt); border: 1px solid var(--mg-border); padding: 18px; overflow: hidden; }
+    .mg-mock-line { height: 8px; border-radius: 4px; background: var(--mg-border); margin-bottom: 16px; width: 40%; }
+    .mg-mock-chart { display: flex; align-items: flex-end; gap: 12px; height: 120px; }
+    .mg-mock-chart > div { flex: 1; border-radius: 6px 6px 2px 2px; background: var(--mg-border); }
+    .mg-mock-chart > div.is-peak { background: var(--mg-accent); }
+    .mg-callout-box { position: absolute; top: 16px; right: 16px; border: 2px solid var(--mg-accent); background: var(--mg-surface); padding: 6px 10px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.14); }
+    .mg-callout-tag { font-family: var(--mg-mono); font-size: 11px; font-weight: 700; color: var(--mg-accent); }
+    .mg-callout-arrow { position: absolute; width: 96px; height: 48px; right: 92px; top: 44px; color: var(--mg-accent); }
+
+    .mg-chapter-card { padding: 38px 34px; }
+    .mg-chapter-num { font-family: var(--mg-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--mg-accent); margin-bottom: 10px; }
+    .mg-chapter-title { font-size: 38px; line-height: 1.06; }
+    .stage-frame.aspect-9x16 .mg-chapter-title { font-size: 26px; }
+    .mg-chapter-rule { width: 64px; height: 3px; background: var(--mg-accent); border-radius: 99px; margin-top: 18px; }
+
+    .mg-stamp-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--mg-surface-alt); font-size: 13.5px; margin-bottom: 10px; }
+    .mg-stamp { font-family: var(--mg-mono); font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 6px; flex-shrink: 0; }
+    .mg-stamp.is-myth { background: rgba(185,28,28,0.14); color: var(--mg-negative); }
+    .mg-stamp.is-real { background: rgba(31,122,77,0.16); color: var(--mg-positive); }
+    .mg-strike { text-decoration: line-through; color: var(--mg-muted); }
+
+    .mg-qa-box { width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--mg-border); box-shadow: 0 18px 40px rgba(0,0,0,0.14); }
+    .mg-qa-head { background: var(--mg-accent); color: #fff; font-family: var(--mg-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 11px 18px; text-align: center; }
+    .mg-qa-body { background: var(--mg-surface); color: var(--mg-ink); font-family: var(--mg-display); font-size: 26px; line-height: 1.22; padding: 24px 22px; text-align: center; }
+
+    .mg-redacted-text { font-family: var(--mg-display); font-size: 26px; line-height: 1.38; margin-top: 6px; }
+    .mg-redact { background: var(--mg-ink); color: var(--mg-ink); padding: 0 8px; border-radius: 3px; user-select: none; }
+
+    .mg-live-pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mg-mono); font-size: 11px; font-weight: 700; color: var(--mg-accent); background: var(--mg-accent-soft); padding: 6px 12px; border-radius: 99px; margin-bottom: 10px; }
+    .mg-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mg-accent); }
+
+    .mg-pi-grid { display: flex; align-items: center; gap: 22px; }
+    .stage-frame.aspect-9x16 .mg-pi-grid { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .mg-pi-big { font-family: var(--mg-display); font-size: 82px; line-height: 0.9; font-weight: 700; color: var(--mg-accent); flex-shrink: 0; }
+
+    .mg-news-meta { display: flex; align-items: center; gap: 8px; font-family: var(--mg-mono); font-size: 10.5px; color: var(--mg-muted); margin-bottom: 12px; }
+    .mg-source-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mg-accent); }
+    .mg-blockquote { font-family: var(--mg-display); font-size: 29px; line-height: 1.2; margin: 10px 0 14px; }
+    .stage-frame.aspect-9x16 .mg-blockquote { font-size: 21px; }
+    .mg-quote-author { font-family: var(--mg-mono); font-size: 10.5px; color: var(--mg-accent); letter-spacing: 0.08em; }
+
+    .mg-social-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .mg-avatar-circle { width: 38px; height: 38px; border-radius: 50%; background: var(--mg-accent); color: #fff; font-family: var(--mg-mono); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .mg-social-body { font-size: 16px; line-height: 1.48; margin-bottom: 14px; }
+    .mg-social-foot { display: flex; gap: 16px; font-family: var(--mg-mono); font-size: 11px; color: var(--mg-muted); padding-top: 10px; border-top: 1px solid var(--mg-border); }
+
+    .mg-ticker-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .mg-ticker-item { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 8px; background: var(--mg-surface-alt); font-size: 12.5px; }
+    .mg-ticker-item.is-focus { border: 1.5px solid var(--mg-accent); background: var(--mg-accent-soft); }
+    .mg-ticker-item span { font-family: var(--mg-mono); font-size: 11px; color: var(--mg-accent); font-weight: 600; }
+
+    .mg-dossier-tab { display: inline-block; font-family: var(--mg-mono); font-size: 10.5px; font-weight: 700; background: var(--mg-accent); color: #fff; padding: 4px 10px; border-radius: 5px; margin-bottom: 12px; }
+    .mg-dossier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .mg-dossier-grid > div { padding: 10px 12px; border-radius: 8px; background: var(--mg-surface-alt); display: flex; flex-direction: column; gap: 4px; }
+    .mg-dossier-grid span { font-family: var(--mg-mono); font-size: 9.5px; color: var(--mg-muted); }
+    .mg-dossier-grid strong { font-family: var(--mg-mono); font-size: 13px; }
+
+    .mg-def-word { font-family: var(--mg-display); font-size: 32px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: baseline; gap: 10px; }
+    .mg-cite-badge { display: inline-block; font-family: var(--mg-mono); font-size: 10px; font-weight: 700; color: var(--mg-positive); background: var(--mg-surface-alt); padding: 4px 9px; border-radius: 6px; margin-bottom: 10px; }
+    .mg-cite-title { font-family: var(--mg-display); font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .mg-memo-p { font-size: 16.5px; line-height: 1.58; }
+    .mg-dim { opacity: 0.45; }
+
+    /* Comparison & Process */
+    .mg-split-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    .stage-frame.aspect-9x16 .mg-split-2 { grid-template-columns: 1fr; }
+    .mg-col-box { padding: 14px 16px; border-radius: 10px; background: var(--mg-surface-alt); border: 1px solid var(--mg-border); }
+    .mg-col-head { font-family: var(--mg-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .mg-col-box.is-neg .mg-col-head { color: var(--mg-negative); }
+    .mg-col-box.is-pos .mg-col-head { color: var(--mg-positive); }
+    .mg-col-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.38; }
+
+    .mg-quad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    .mg-quad { padding: 14px; border-radius: 10px; background: var(--mg-surface-alt); border: 1px solid var(--mg-border); display: flex; flex-direction: column; gap: 5px; }
+    .mg-quad.is-focus { border-color: var(--mg-accent); background: var(--mg-accent-soft); }
+    .mg-quad span { font-family: var(--mg-mono); font-size: 10px; color: var(--mg-muted); }
+    .mg-quad strong { font-size: 14px; }
+
+    .mg-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+    .mg-table th, .mg-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--mg-border); }
+    .mg-table th { font-family: var(--mg-mono); font-size: 10.5px; color: var(--mg-muted); }
+    .mg-table .is-accent-col { color: var(--mg-accent); font-weight: 700; }
+
+    .mg-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stage-frame.aspect-9x16 .mg-ladder { grid-template-columns: 1fr; }
+    .mg-step-box { padding: 14px; border-radius: 10px; background: var(--mg-surface-alt); border: 1px solid var(--mg-border); display: flex; flex-direction: column; gap: 5px; }
+    .mg-step-box.is-top { background: var(--mg-accent); color: #fff; border-color: transparent; }
+    .mg-step-box span { font-family: var(--mg-mono); font-size: 10px; opacity: 0.75; }
+    .mg-step-box em { font-style: normal; font-size: 11.5px; opacity: 0.8; }
+
+    .mg-spectrum { margin-top: 22px; }
+    .mg-spec-track { height: 10px; border-radius: 99px; background: var(--mg-surface-alt); position: relative; }
+    .mg-spec-thumb { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--mg-accent); border: 3px solid var(--mg-surface); box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
+    .mg-spec-labels { display: flex; justify-content: space-between; font-family: var(--mg-mono); font-size: 10.5px; color: var(--mg-muted); margin-top: 12px; }
+
+    .mg-timeline { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .mg-tl-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 9px; background: var(--mg-surface-alt); }
+    .mg-tl-num { font-family: var(--mg-mono); font-size: 11px; font-weight: 700; color: var(--mg-accent); padding-top: 2px; }
+    .mg-tl-title { font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
+    .mg-tl-desc { font-size: 12px; color: var(--mg-muted); line-height: 1.35; }
+
+    .mg-tree { margin-top: 14px; display: flex; flex-direction: column; align-items: center; }
+    .mg-node { padding: 10px 12px; border-radius: 9px; background: var(--mg-surface-alt); border: 1px solid var(--mg-border); font-size: 12px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+    .mg-node.is-root { background: var(--mg-accent); color: #fff; font-weight: 600; border-color: transparent; }
+    .mg-node span { font-size: 10px; color: var(--mg-muted); font-family: var(--mg-mono); }
+    .mg-tree-lines { width: 100%; height: 26px; color: var(--mg-ink); }
+    .mg-tree-children { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .mg-checklist { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .mg-check-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .mg-check-icon { width: 22px; height: 22px; border-radius: 6px; background: var(--mg-accent-soft); color: var(--mg-accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .mg-pipe-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 16px; }
+    .mg-pipe-node { flex: 1; padding: 12px 8px; border-radius: 9px; background: var(--mg-surface-alt); border: 1px solid var(--mg-border); text-align: center; display: flex; flex-direction: column; gap: 3px; }
+    .mg-pipe-node.is-accent { background: var(--mg-accent); color: #fff; border-color: transparent; }
+    .mg-pipe-node span { font-family: var(--mg-mono); font-size: 10px; opacity: 0.75; }
+    .mg-pipe-node strong { font-size: 12.5px; }
+    .mg-pipe-arrow { color: var(--mg-muted); font-weight: 700; }
+
+    .mg-cycle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; text-align: left; }
+    .mg-cycle-item { padding: 14px; border-radius: 10px; background: var(--mg-surface-alt); border: 1px solid var(--mg-border); display: flex; flex-direction: column; gap: 4px; }
+    .mg-cycle-item.is-accent { background: var(--mg-accent); color: #fff; border-color: transparent; }
+    .mg-cycle-item span { font-size: 11.5px; opacity: 0.8; }
+
+    .mg-code-box { border-radius: 10px; overflow: hidden; border: 1px solid var(--mg-border); background: #0E1117; color: #E2E8F0; }
+    .mg-code-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .mg-code-bar span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+    .mg-code-bar em { margin-left: auto; font-style: normal; font-family: var(--mg-mono); font-size: 10.5px; color: #94A3B8; }
+    .mg-code-box pre { font-family: var(--mg-mono); font-size: 12px; line-height: 1.55; padding: 14px 16px; white-space: pre-wrap; }
+
+    .mg-layers { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .mg-layer { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 8px; background: var(--mg-surface-alt); font-size: 12.5px; gap: 10px; }
+    .mg-layer.is-accent { background: var(--mg-accent); color: #fff; }
+    .mg-layer span { font-size: 11.5px; opacity: 0.85; text-align: right; }
+
+    /* Proof, Ads & Documentary */
+    .mg-stars { color: var(--mg-accent); font-size: 14px; letter-spacing: 0.08em; display: flex; align-items: center; gap: 10px; }
+    .mg-stars span { font-family: var(--mg-mono); font-size: 10px; color: var(--mg-muted); letter-spacing: 0.06em; }
+
+    .mg-roi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .mg-roi-row > div { padding: 14px 12px; border-radius: 10px; background: var(--mg-surface-alt); display: flex; flex-direction: column; gap: 5px; }
+    .mg-roi-row > div.is-accent-cell { background: var(--mg-accent); color: #fff; }
+    .mg-roi-row span { font-family: var(--mg-mono); font-size: 10px; opacity: 0.78; }
+    .mg-roi-row strong { font-family: var(--mg-display); font-size: 24px; }
+
+    .mg-notif-stack { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .mg-notif { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--mg-surface); border: 1px solid var(--mg-border); box-shadow: 0 10px 24px rgba(0,0,0,0.10); }
+    .mg-notif-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mg-accent); flex-shrink: 0; }
+    .mg-notif strong { display: block; font-size: 13.5px; }
+    .mg-notif span { font-family: var(--mg-mono); font-size: 11px; color: var(--mg-muted); }
+
+    .mg-obj-q { font-family: var(--mg-display); font-size: 24px; color: var(--mg-muted); margin-bottom: 12px; }
+    .mg-obj-a { font-size: 14.5px; line-height: 1.5; padding: 14px 16px; border-radius: 10px; background: var(--mg-surface-alt); }
+
+    .mg-offer-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .mg-offer-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 9px; background: var(--mg-surface-alt); font-size: 13px; }
+    .mg-offer-row.is-accent { background: var(--mg-accent); color: #fff; font-weight: 600; }
+
+    .mg-cta-btn { display: inline-block; margin-top: 14px; background: var(--mg-accent); color: #fff; font-family: var(--mg-mono); font-size: 13px; font-weight: 700; padding: 13px 22px; border-radius: 10px; letter-spacing: 0.04em; }
+
+    .mg-yr-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .mg-yr-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 9px; background: var(--mg-surface-alt); font-size: 13px; }
+    .mg-yr-row.is-accent { border: 1.5px solid var(--mg-accent); background: var(--mg-accent-soft); }
+    .mg-yr-row strong { font-family: var(--mg-mono); font-size: 14px; color: var(--mg-accent); }
+
+    .mg-flow-3 { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
+    .mg-flow-box { flex: 1; padding: 14px; border-radius: 10px; background: var(--mg-surface-alt); text-align: center; display: flex; flex-direction: column; gap: 4px; }
+    .mg-flow-box.is-accent { background: var(--mg-accent); color: #fff; }
+    .mg-flow-box span { font-family: var(--mg-mono); font-size: 10px; opacity: 0.75; }
+    .mg-flow-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--mg-mono); font-size: 11px; color: var(--mg-accent); font-weight: 700; }
+
+    .mg-actor-row { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+    .mg-actor-monogram { width: 58px; height: 58px; border-radius: 12px; background: var(--mg-accent); color: #fff; font-family: var(--mg-display); font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mg-alert-head { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mg-mono); font-size: 11px; font-weight: 700; color: var(--mg-accent); margin-bottom: 10px; }
+
+    /* Bottom Catalog Dock (Search + Category Filter + 50 Templates) */
+    .catalog-dock { background: var(--ui-surface); border-top: 1px solid var(--ui-border); padding: 10px 18px 12px; display: flex; flex-direction: column; gap: 9px; flex-shrink: 0; }
+    .catalog-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cat-pills { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; }
+    .cat-pill { font-size: 11px; font-weight: 500; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-muted); }
+    .cat-pill.active { background: var(--ui-ink); color: #fff; border-color: var(--ui-ink); }
+    .search-box { width: 190px; font-size: 11.5px; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--ui-border); background: var(--ui-bg); color: var(--ui-ink); outline: none; }
+    .template-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
+    .tpl-chip { flex-shrink: 0; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-ink); font-size: 11.5px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+    .tpl-chip:hover { background: var(--ui-bg); }
+    .tpl-chip.active { background: var(--ui-ink); color: #fff; border-color: var(--ui-ink); }
+    .tpl-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.55; }
+
+    /* Modal: Incluir Referencia */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 15, 14, 0.55); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: min(560px, 100%); max-height: 90vh; overflow-y: auto; background: var(--ui-surface); border-radius: 16px; border: 1px solid var(--ui-border); box-shadow: 0 28px 70px rgba(0,0,0,0.25); padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h3 { font-size: 16px; font-weight: 700; }
+    .drop-zone { border: 1.5px dashed rgba(20,20,18,0.22); border-radius: 10px; padding: 16px; text-align: center; background: var(--ui-bg); font-size: 12px; color: var(--ui-muted); cursor: pointer; }
+    .drop-zone img { max-height: 140px; border-radius: 8px; margin-top: 10px; border: 1px solid var(--ui-border); }
+    .ref-queue { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+    .ref-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--ui-bg); font-size: 11.5px; }
+
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #141413; color: #fff; padding: 10px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 500; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); z-index: 100; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-head">
+        <div>
+          <div class="brand-title">XPND Motion Library</div>
+          <div class="brand-sub">Style Playground · Global Stack</div>
+        </div>
+        <span class="version-tag" id="tplCountBadge">50</span>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">Formato</div>
+        <div class="seg-row" id="aspectGroup">
+          <button class="seg-btn active" data-aspect="16x9">16:9 YouTube</button>
+          <button class="seg-btn" data-aspect="9x16">9:16 Reels/Ads</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">Tema / Skin de Marca</div>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">Font Pairing (12)</div>
+        <select class="ctrl-select" id="fontSelect"></select>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">Textura de Fundo</div>
+        <div class="seg-row cols-4" id="textureGroup">
+          <button class="seg-btn" data-tex="clean">Clean</button>
+          <button class="seg-btn active" data-tex="grain">Grain</button>
+          <button class="seg-btn" data-tex="grid">Grid</button>
+          <button class="seg-btn" data-tex="wash">Wash</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">Estilo de Card</div>
+        <div class="seg-row cols-4" id="cardGroup">
+          <button class="seg-btn active" data-card="lifted">Lifted</button>
+          <button class="seg-btn" data-card="hairline">Line</button>
+          <button class="seg-btn" data-card="lit-edge">Lit</button>
+          <button class="seg-btn" data-card="flat">Flat</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">Slot de Facecam (A-Roll)</div>
+        <div class="seg-row cols-3" id="facecamGroup">
+          <button class="seg-btn active" data-fc="off">Off</button>
+          <button class="seg-btn" data-fc="split">Split</button>
+          <button class="seg-btn" data-fc="pip">PiP</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Compare Wipe (Ref.)</span><span id="wipePct">50%</span></div>
+        <input type="file" id="refUpload" accept="image/*" style="font-size:11px; color:var(--ui-muted);" />
+        <input type="range" id="wipeRange" min="0" max="100" value="50" disabled />
+      </div>
+
+      <div class="action-stack">
+        <button class="btn-primary" id="btnOpenRefModal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Incluir Referencia (Link / Print)
+        </button>
+        <button class="btn-secondary" id="btnExportJson">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar Theme JSON
+        </button>
+        <button class="btn-secondary" id="btnCopyFanout">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar Prompt Fan-Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-meta">
+          <strong id="activeTplName">Bar Chart Comparison</strong>
+          <span class="meta-pill" id="activeTplCat">Data</span>
+          <span class="meta-pill" id="activeTplDur">3.2s</span>
+          <span class="meta-pill" id="activeTplStacks">XPND</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnReplay">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Replay
+          </button>
+          <button class="icon-btn is-solid" id="btnTopRef">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Incluir Referencia
+          </button>
+        </div>
+      </header>
+
+      <section class="stage-wrap">
+        <div class="stage-frame aspect-16x9 tex-grain card-lifted" id="stageFrame">
+          <div class="stage-canvas" id="stageCanvas">
+            <div class="mg-stage-inner" id="stageInner"></div>
+            <div class="facecam-slot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              A-ROLL / FACECAM SLOT
+            </div>
+          </div>
+          <div class="compare-layer" id="compareLayer">
+            <img id="compareImg" alt="Reference frame" />
+            <div class="compare-divider"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-dock">
+        <div class="catalog-bar">
+          <div class="cat-pills" id="catPills"></div>
+          <input type="search" class="search-box" id="tplSearch" placeholder="Buscar nos 50 motions..." />
+        </div>
+        <nav class="template-strip" id="templateStrip"></nav>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Incluir Referencia (Print ou Link para Engenharia Reversa) -->
+  <div class="modal-backdrop" id="refModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Incluir Referencia na Biblioteca</h3>
+        <button class="icon-btn" id="btnCloseRefModal">Fechar</button>
+      </div>
+      <p style="font-size:12px; color:var(--ui-muted); line-height:1.45;">
+        Cole um link (YouTube, Reels, TikTok, X, site) ou anexe um print do motion/design que voce gostou. Voce pode testar o print direto no <strong>Compare Wipe</strong> ou copiar o comando pronto para a Lisa fazer a engenharia reversa e adicionar na biblioteca.
+      </p>
+      <div class="ctrl-group">
+        <div class="ctrl-label">Link de Referencia (opcional)</div>
+        <input type="url" class="ctrl-input" id="refLinkInput" placeholder="https://youtu.be/... ou https://instagram.com/reel/..." />
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label">Print / Frame de Referencia (opcional)</div>
+        <label class="drop-zone" for="refModalFile">
+          <span id="refFileLabel">Clique para anexar imagem (PNG/JPG/WebP)</span>
+          <input type="file" id="refModalFile" accept="image/*" style="display:none;" />
+          <div id="refPreviewWrap"></div>
+        </label>
+      </div>
+      <div class="seg-row">
+        <div class="ctrl-group">
+          <div class="ctrl-label">Projeto Alvo</div>
+          <select class="ctrl-select" id="refProject">
+            <option value="Stack Global">Stack Global (Todos)</option>
+            <option value="Suited Capybara">Suited Capybara (Dark Docs)</option>
+            <option value="Gorila Explica">Gorila Explica (News Shorts)</option>
+            <option value="Financial Move">Financial Move (Criativos/WEBN)</option>
+            <option value="XPND">XPND (Clientes / FDE)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Categoria</div>
+          <select class="ctrl-select" id="refCategory">
+            <option value="Data">Data &amp; Charts</option>
+            <option value="Hooks">Hooks &amp; Retention</option>
+            <option value="Editorial">Editorial &amp; News</option>
+            <option value="Comparison">Comparison</option>
+            <option value="Process">Process &amp; AI</option>
+            <option value="Proof & Ads">Proof &amp; Ads</option>
+            <option value="Documentary">Documentary</option>
+          </select>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-label">O que voce quer clonar / adaptar?</div>
+        <textarea class="ctrl-textarea" id="refNotes" rows="2" placeholder="Ex: Gostei da entrada em cascata das barras e da tag de destaque no canto superior..."></textarea>
+      </div>
+      <div class="seg-row">
+        <button class="btn-primary" id="btnCopyReverseCmd">Copiar Comando p/ Lisa</button>
+        <button class="btn-secondary" id="btnLoadToWipe">Carregar Print no Compare Wipe</button>
+      </div>
+      <div class="ctrl-group" id="refQueueWrap" style="display:none;">
+        <div class="ctrl-label"><span>Referencias Salvas Neste Navegador</span><button class="icon-btn" id="btnExportRefs" style="padding:3px 7px; font-size:10.5px;">Baixar JSON</button></div>
+        <div class="ref-queue" id="refQueueList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!--INLINE_BUNDLE_START-->
+  <script>
+// Motion Library — Brand Themes & Curated Font Pairings
+window.MOTION_THEMES = {
+  "editorial-paper": {
+    id: "editorial-paper", name: "Editorial Paper", mode: "light",
+    colors: { bg: "#F4F1EA", surface: "#FFFFFF", surfaceAlt: "#EAE4D8", ink: "#161614", muted: "#5C5850", accent: "#C84B2A", accentSoft: "rgba(200, 75, 42, 0.12)", positive: "#1F7A4D", negative: "#B91C1C", border: "rgba(22, 22, 20, 0.12)" },
+    defaultFont: "instrument-inter", defaultTexture: "grain", defaultCard: "lifted", radius: 14
+  },
+  "financial-move": {
+    id: "financial-move", name: "Financial Move", mode: "dark",
+    colors: { bg: "#0A0D14", surface: "#121824", surfaceAlt: "#1A2232", ink: "#F8FAFC", muted: "#94A3B8", accent: "#F59E0B", accentSoft: "rgba(245, 158, 11, 0.14)", positive: "#22C55E", negative: "#EF4444", border: "rgba(248, 250, 252, 0.11)" },
+    defaultFont: "barlow-inter", defaultTexture: "grid", defaultCard: "lit-edge", radius: 12
+  },
+  "dark-doc-cutpaper": {
+    id: "dark-doc-cutpaper", name: "Suited Capybara", mode: "dark",
+    colors: { bg: "#11100E", surface: "#1B1916", surfaceAlt: "#26231F", ink: "#F5EFE6", muted: "#A89F91", accent: "#E11D48", accentSoft: "rgba(225, 29, 72, 0.15)", positive: "#10B981", negative: "#F43F5E", border: "rgba(245, 239, 230, 0.13)" },
+    defaultFont: "newsreader-dm", defaultTexture: "grain", defaultCard: "hairline", radius: 6
+  },
+  "xpnd-clean": {
+    id: "xpnd-clean", name: "XPND Clean", mode: "light",
+    colors: { bg: "#F8F9FA", surface: "#FFFFFF", surfaceAlt: "#EEF1F5", ink: "#0F172A", muted: "#475569", accent: "#111827", accentSoft: "rgba(17, 24, 39, 0.08)", positive: "#059669", negative: "#DC2626", border: "rgba(15, 23, 42, 0.10)" },
+    defaultFont: "space-jetbrains", defaultTexture: "clean", defaultCard: "lifted", radius: 10
+  },
+  "blueprint-cobalt": {
+    id: "blueprint-cobalt", name: "Blueprint Cobalt", mode: "dark",
+    colors: { bg: "#0E2240", surface: "#142D52", surfaceAlt: "#1B3A68", ink: "#F0F6FF", muted: "#93B4E0", accent: "#38BDF8", accentSoft: "rgba(56, 189, 248, 0.15)", positive: "#34D399", negative: "#FB7185", border: "rgba(147, 180, 224, 0.22)" },
+    defaultFont: "chakra-ibm", defaultTexture: "grid", defaultCard: "hairline", radius: 8
+  },
+  "obsidian-amber": {
+    id: "obsidian-amber", name: "Obsidian Amber", mode: "dark",
+    colors: { bg: "#0C0C0D", surface: "#161618", surfaceAlt: "#202024", ink: "#FAFAFA", muted: "#A1A1AA", accent: "#D97706", accentSoft: "rgba(217, 119, 6, 0.15)", positive: "#22C55E", negative: "#EF4444", border: "rgba(255, 255, 255, 0.10)" },
+    defaultFont: "fraunces-jakarta", defaultTexture: "wash", defaultCard: "lit-edge", radius: 14
+  }
+};
+
+window.FONT_PAIRINGS = [
+  { id: "instrument-inter", label: "Instrument Serif + Inter", display: "'Instrument Serif', Georgia, serif", body: "'Inter', sans-serif", mono: "'JetBrains Mono', monospace", tag: "Editorial" },
+  { id: "fraunces-jakarta", label: "Fraunces + Plus Jakarta", display: "'Fraunces', Georgia, serif", body: "'Plus Jakarta Sans', sans-serif", mono: "'JetBrains Mono', monospace", tag: "Warm Craft" },
+  { id: "barlow-inter", label: "Barlow Condensed + Inter", display: "'Barlow Condensed', sans-serif", body: "'Inter', sans-serif", mono: "'JetBrains Mono', monospace", tag: "Ads / Impact" },
+  { id: "chakra-ibm", label: "Chakra Petch + IBM Mono", display: "'Chakra Petch', sans-serif", body: "'Inter', sans-serif", mono: "'IBM Plex Mono', monospace", tag: "Technical" },
+  { id: "space-jetbrains", label: "Space Grotesk + JetBrains", display: "'Space Grotesk', sans-serif", body: "'Inter', sans-serif", mono: "'JetBrains Mono', monospace", tag: "Modern SaaS" },
+  { id: "newsreader-dm", label: "Newsreader + DM Sans", display: "'Newsreader', Georgia, serif", body: "'DM Sans', sans-serif", mono: "'IBM Plex Mono', monospace", tag: "Documentary" },
+  { id: "bricolage-inter", label: "Bricolage + Inter", display: "'Bricolage Grotesque', sans-serif", body: "'Inter', sans-serif", mono: "'JetBrains Mono', monospace", tag: "Expressive" },
+  { id: "syne-inter", label: "Syne + Inter", display: "'Syne', sans-serif", body: "'Inter', sans-serif", mono: "'JetBrains Mono', monospace", tag: "Avant-Garde" },
+  { id: "oswald-inter", label: "Oswald + Inter", display: "'Oswald', sans-serif", body: "'Inter', sans-serif", mono: "'JetBrains Mono', monospace", tag: "Headline" },
+  { id: "playfair-source", label: "Playfair + Source Sans 3", display: "'Playfair Display', Georgia, serif", body: "'Source Sans 3', sans-serif", mono: "'IBM Plex Mono', monospace", tag: "Classic" },
+  { id: "cormorant-outfit", label: "Cormorant + Outfit", display: "'Cormorant Garamond', Georgia, serif", body: "'Outfit', sans-serif", mono: "'JetBrains Mono', monospace", tag: "Luxury" },
+  { id: "anton-inter", label: "Anton + Inter", display: "'Anton', sans-serif", body: "'Inter', sans-serif", mono: "'JetBrains Mono', monospace", tag: "High-Contrast" }
+];
+
+
+// Part 1: Data & Charts (10 templates — #01 to #10)
+window.MOTION_TEMPLATES = (window.MOTION_TEMPLATES || []).concat([
+  {
+    id: "bar-chart",
+    name: "Bar Chart Comparison",
+    category: "Data",
+    stacks: ["XPND", "Financial Move", "Suited Capybara"],
+    duration: "3.2s",
+    render: (d = {}) => {
+      const items = d.items || [
+        { label: "Decupagem", val: 82, display: "8.2h" },
+        { label: "Rough-Cut", val: 64, display: "6.4h" },
+        { label: "Motion GFX", val: 96, display: "9.6h", highlight: true },
+        { label: "Variacoes", val: 74, display: "7.4h" }
+      ];
+      return `
+        <div class="mg-card mg-enter" style="--d:0ms">
+          <div class="mg-eyebrow">${d.eyebrow || "COMPARATIVO OPERACIONAL"}</div>
+          <h2 class="mg-h2">${d.title || "Horas economizadas por semana"}</h2>
+          <p class="mg-sub">${d.subtitle || "Edicao manual vs. esteira automatizada por etapa"}</p>
+          <div class="mg-bars">
+            ${items.map((it, i) => `
+              <div class="mg-bar-row mg-enter" style="--d:${100 + i * 70}ms">
+                <span class="mg-bar-label">${it.label}</span>
+                <div class="mg-bar-track"><div class="mg-bar-fill ${it.highlight ? 'is-accent' : ''}" style="--w:${it.val}%; --bd:${140 + i * 70}ms"></div></div>
+                <span class="mg-bar-val">${it.display}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+  },
+  {
+    id: "conversion-funnel",
+    name: "Retention Funnel",
+    category: "Data",
+    stacks: ["Financial Move", "XPND"],
+    duration: "3.5s",
+    render: (d = {}) => {
+      const steps = d.steps || [
+        { label: "Impressoes (0s)", val: "100%", pct: 100 },
+        { label: "Hook Visual (3s)", val: "68%", pct: 76, accent: true },
+        { label: "Corpo + Prova (15s)", val: "41%", pct: 54 },
+        { label: "Clique no CTA", val: "12.4%", pct: 34 }
+      ];
+      return `
+        <div class="mg-card mg-enter" style="--d:0ms">
+          <div class="mg-eyebrow">${d.eyebrow || "FUNIL DE RETENCAO"}</div>
+          <h2 class="mg-h2">${d.title || "Onde o publico abandona um criativo"}</h2>
+          <div class="mg-funnel">
+            ${steps.map((s, i) => `
+              <div class="mg-funnel-step mg-enter ${s.accent ? 'is-accent' : ''}" style="width:${s.pct}%; --d:${90 + i * 80}ms">
+                <span>${s.label}</span><strong>${s.val}</strong>
+              </div>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+  },
+  {
+    id: "line-spark-trend",
+    name: "Line Trend & Inflection",
+    category: "Data",
+    stacks: ["Suited Capybara", "Gorila Explica", "Financial Move"],
+    duration: "3.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-row-between">
+          <div>
+            <div class="mg-eyebrow">${d.eyebrow || "TENDENCIA HISTORICA"}</div>
+            <h2 class="mg-h2">${d.title || "Custo de producao vs. volume"}</h2>
+          </div>
+          <span class="mg-pill-positive">${d.delta || "+284%"}</span>
+        </div>
+        <svg class="mg-svg-chart mg-enter" style="--d:120ms" viewBox="0 0 560 170" fill="none">
+          <line x1="0" y1="35" x2="560" y2="35" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4"/>
+          <line x1="0" y1="90" x2="560" y2="90" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 4"/>
+          <line x1="0" y1="145" x2="560" y2="145" stroke="currentColor" stroke-opacity="0.12"/>
+          <path d="M10 138 L95 130 L180 122 L265 110 L350 74 L435 46 L545 20 L545 145 L10 145 Z" fill="var(--mg-accent-soft)"/>
+          <path d="M10 138 L95 130 L180 122 L265 110 L350 74 L435 46 L545 20" stroke="var(--mg-accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="350" cy="74" r="6" fill="var(--mg-surface)" stroke="var(--mg-accent)" stroke-width="3"/>
+          <circle cx="545" cy="20" r="6" fill="var(--mg-accent)"/>
+        </svg>
+        <div class="mg-axis-row"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      </div>`
+  },
+  {
+    id: "stacked-allocation",
+    name: "Stacked Allocation Bar",
+    category: "Data",
+    stacks: ["Suited Capybara", "Financial Move"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "COMPOSICAO DE ALOCACAO"}</div>
+        <h2 class="mg-h2">${d.title || "Para onde vai o orcamento de midia"}</h2>
+        <div class="mg-stacked-bar mg-enter" style="--d:100ms">
+          <div style="width:48%; background:var(--mg-accent)">48%</div>
+          <div style="width:30%; background:var(--mg-ink); color:var(--mg-bg)">30%</div>
+          <div style="width:22%; background:var(--mg-muted); color:#fff">22%</div>
+        </div>
+        <div class="mg-legend-row mg-enter" style="--d:180ms">
+          <span><i style="background:var(--mg-accent)"></i>Criativos de Teste (48%)</span>
+          <span><i style="background:var(--mg-ink)"></i>Escala Campeoes (30%)</span>
+          <span><i style="background:var(--mg-muted)"></i>Remarketing (22%)</span>
+        </div>
+      </div>`
+  },
+  {
+    id: "donut-share",
+    name: "Market Share Donut SVG",
+    category: "Data",
+    stacks: ["Suited Capybara", "Gorila Explica"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "FATIA DE MERCADO"}</div>
+        <div class="mg-donut-wrap">
+          <svg width="150" height="150" viewBox="0 0 120 120" class="mg-enter" style="--d:90ms">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="var(--mg-surface-alt)" stroke-width="14"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="var(--mg-accent)" stroke-width="14" stroke-dasharray="211 289" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            <text x="60" y="65" text-anchor="middle" fill="var(--mg-ink)" font-family="var(--mg-display)" font-size="24" font-weight="700">${d.pct || "73%"}</text>
+          </svg>
+          <div class="mg-enter" style="--d:150ms">
+            <h2 class="mg-h2">${d.title || "Concentracao nos 3 maiores players"}</h2>
+            <p class="mg-sub">${d.sub || "O restante do mercado disputa apenas 27% da receita liquida global."}</p>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    id: "metric-slam",
+    name: "Hero Metric Slam",
+    category: "Data",
+    stacks: ["Financial Move", "Suited Capybara", "Gorila Explica"],
+    duration: "2.4s",
+    render: (d = {}) => `
+      <div class="mg-card mg-center mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.label || "VELOCIDADE DE PRODUCAO"}</div>
+        <div class="mg-hero-num mg-enter" style="--d:80ms">${d.value || "4.8x"}</div>
+        <div class="mg-pill-positive mg-enter" style="--d:160ms">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          ${d.delta || "-78% tempo de edicao por lote"}
+        </div>
+        <p class="mg-sub mg-enter" style="--d:220ms; margin-top:12px;">${d.note || "Mesma biblioteca aplicada em 9:16 e 16:9"}</p>
+      </div>`
+  },
+  {
+    id: "split-stat",
+    name: "Evidence KPI Strip",
+    category: "Data",
+    stacks: ["XPND", "Financial Move", "Suited Capybara"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "PAINEL DE EVIDENCIA"}</div>
+        <h2 class="mg-h2">${d.title || "Benchmark da esteira local"}</h2>
+        <div class="mg-kpi-strip">
+          <div class="mg-kpi-cell mg-enter" style="--d:80ms"><span>ROUGH-CUT</span><strong>3.2s</strong></div>
+          <div class="mg-kpi-cell mg-enter" style="--d:150ms"><span>CACHE HIT</span><strong>0.04s</strong></div>
+          <div class="mg-kpi-cell mg-enter" style="--d:220ms"><span>CUSTO CLOUD</span><strong>R$ 0</strong></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "delta-waterfall",
+    name: "Gain vs Loss Waterfall",
+    category: "Data",
+    stacks: ["Suited Capybara", "Financial Move"],
+    duration: "3.3s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "PONTE DE RESULTADO"}</div>
+        <h2 class="mg-h2">${d.title || "De onde veio a variacao liquida"}</h2>
+        <div class="mg-wf-grid">
+          <div class="mg-wf-col mg-enter" style="--d:80ms"><div class="mg-wf-bar" style="height:55%"></div><strong>100</strong><span>Base</span></div>
+          <div class="mg-wf-col mg-enter" style="--d:140ms"><div class="mg-wf-bar is-pos" style="height:82%"></div><strong>+48</strong><span>Hooks</span></div>
+          <div class="mg-wf-col mg-enter" style="--d:200ms"><div class="mg-wf-bar is-neg" style="height:34%"></div><strong>-16</strong><span>Fadiga</span></div>
+          <div class="mg-wf-col mg-enter" style="--d:260ms"><div class="mg-wf-bar is-accent" style="height:96%"></div><strong>132</strong><span>Final</span></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "gauge-meter",
+    name: "Sentiment / Risk Gauge",
+    category: "Data",
+    stacks: ["Gorila Explica", "Suited Capybara", "Financial Move"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-center mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "TERMOMETRO DE MERCADO"}</div>
+        <svg viewBox="0 0 240 130" width="240" height="130" class="mg-enter" style="--d:90ms; margin:6px auto; display:block;">
+          <path d="M24 115 A96 96 0 0 1 216 115" fill="none" stroke="var(--mg-surface-alt)" stroke-width="16" stroke-linecap="round"/>
+          <path d="M24 115 A96 96 0 0 1 190 46" fill="none" stroke="var(--mg-accent)" stroke-width="16" stroke-linecap="round"/>
+          <circle cx="190" cy="46" r="7" fill="var(--mg-ink)"/>
+          <text x="120" y="106" text-anchor="middle" fill="var(--mg-ink)" font-family="var(--mg-display)" font-size="34" font-weight="700">${d.score || "78/100"}</text>
+        </svg>
+        <p class="mg-sub">${d.caption || "Zona de alta conviccao — sinal acima da media historica"}</p>
+      </div>`
+  },
+  {
+    id: "ranked-leaderboard",
+    name: "Top 5 Ranked Leaderboard",
+    category: "Data",
+    stacks: ["Suited Capybara", "Gorila Explica", "XPND"],
+    duration: "3.4s",
+    render: (d = {}) => {
+      const rows = d.rows || [
+        { pos: "01", name: "Hook Visual 0-3s", metric: "68% ret." },
+        { pos: "02", name: "Corte Seco Frame 0", metric: "54% ret." },
+        { pos: "03", name: "Card Prova Social", metric: "49% ret." },
+        { pos: "04", name: "Comparativo A vs B", metric: "44% ret." }
+      ];
+      return `
+        <div class="mg-card mg-enter" style="--d:0ms">
+          <div class="mg-eyebrow">${d.eyebrow || "RANKING DE PERFORMANCE"}</div>
+          <h2 class="mg-h2">${d.title || "Elementos com maior retencao"}</h2>
+          <div class="mg-rank-list">
+            ${rows.map((r, i) => `
+              <div class="mg-rank-row mg-enter ${i === 0 ? 'is-top' : ''}" style="--d:${80 + i * 65}ms">
+                <span class="mg-rank-pos">${r.pos}</span>
+                <span class="mg-rank-name">${r.name}</span>
+                <strong class="mg-rank-val">${r.metric}</strong>
+              </div>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+  }
+]);
+
+
+// Part 2: Hooks & Retention (#11-#17) + Editorial & News (#18-#25)
+window.MOTION_TEMPLATES = (window.MOTION_TEMPLATES || []).concat([
+  {
+    id: "visual-hook-3s",
+    name: "Visual Hook (0-3s) Annotator",
+    category: "Hooks",
+    stacks: ["Financial Move", "XPND", "Gorila Explica"],
+    duration: "2.2s",
+    render: (d = {}) => `
+      <div class="mg-hook-frame mg-enter" style="--d:0ms">
+        <div class="mg-hook-top">
+          <span class="mg-live-tag">HOOK VISUAL · 0.8s — 3.0s</span>
+          <span class="mg-mono-muted">FREEZE + CALLOUT</span>
+        </div>
+        <div class="mg-hook-canvas">
+          <div class="mg-mock-line w-40"></div>
+          <div class="mg-mock-chart">
+            <div style="height:28%"></div><div style="height:42%"></div><div style="height:36%"></div><div style="height:88%" class="is-peak"></div><div style="height:74%"></div>
+          </div>
+          <div class="mg-callout-box mg-enter" style="--d:140ms"><span class="mg-callout-tag">${d.label || "PONTO DE INFLEXAO · +312%"}</span></div>
+          <svg class="mg-callout-arrow mg-enter" style="--d:220ms" viewBox="0 0 120 60" fill="none">
+            <path d="M12 48 Q 48 10, 102 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <polyline points="94 11 104 18 95 26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>`
+  },
+  {
+    id: "chapter-slam",
+    name: "Documentary Chapter Card",
+    category: "Hooks",
+    stacks: ["Suited Capybara", "XPND"],
+    duration: "2.4s",
+    render: (d = {}) => `
+      <div class="mg-card mg-chapter-card mg-enter" style="--d:0ms">
+        <div class="mg-chapter-num mg-enter" style="--d:60ms">${d.chapter || "CAPITULO 02"}</div>
+        <h2 class="mg-h2 mg-chapter-title mg-enter" style="--d:130ms">${d.title || "O acordo silencioso que mudou o jogo"}</h2>
+        <div class="mg-chapter-rule mg-enter" style="--d:200ms"></div>
+      </div>`
+  },
+  {
+    id: "myth-vs-reality",
+    name: "Myth vs Reality Stamp",
+    category: "Hooks",
+    stacks: ["Financial Move", "Gorila Explica"],
+    duration: "2.6s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-stamp-row">
+          <span class="mg-stamp is-myth mg-enter" style="--d:60ms">MITO</span>
+          <span class="mg-strike">${d.myth || "Precisa gravar 20 videos diferentes por semana"}</span>
+        </div>
+        <div class="mg-stamp-row mg-enter" style="--d:160ms" style="margin-top:14px;">
+          <span class="mg-stamp is-real">FATO</span>
+          <strong>${d.fact || "1 A-roll limpo + 3 Visual Hooks geram 9 variacoes de teste"}</strong>
+        </div>
+      </div>`
+  },
+  {
+    id: "question-hook-box",
+    name: "Q&A Question Sticker",
+    category: "Hooks",
+    stacks: ["Gorila Explica", "Financial Move"],
+    duration: "2.5s",
+    render: (d = {}) => `
+      <div class="mg-qa-box mg-enter" style="--d:0ms">
+        <div class="mg-qa-head">${d.head || "PERGUNTA DA AUDIENCIA"}</div>
+        <div class="mg-qa-body">${d.question || "Por que a maioria dos anuncios morre antes dos 3 segundos?"}</div>
+      </div>`
+  },
+  {
+    id: "redacted-reveal",
+    name: "Classified Redacted Reveal",
+    category: "Hooks",
+    stacks: ["Suited Capybara", "Gorila Explica"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "DOCUMENTO INTERNO · 2026"}</div>
+        <p class="mg-redacted-text">
+          O relatorio confirmou que <span class="mg-redact">REDACTED</span> transferiu
+          <span class="mg-mark">US$ 4,2 bilhoes</span> antes do anuncio oficial de
+          <span class="mg-redact">CONFIDENTIAL</span>.
+        </p>
+      </div>`
+  },
+  {
+    id: "countdown-window",
+    name: "Live Event Window Badge",
+    category: "Hooks",
+    stacks: ["Financial Move"],
+    duration: "2.4s",
+    render: (d = {}) => `
+      <div class="mg-card mg-center mg-enter" style="--d:0ms">
+        <div class="mg-live-pill mg-enter" style="--d:60ms"><span class="mg-pulse-dot"></span>${d.tag || "TRANSMISSAO AO VIVO"}</div>
+        <div class="mg-hero-num mg-enter" style="--d:130ms" style="font-size:56px;">${d.time || "HOJE · 20H"}</div>
+        <p class="mg-sub mg-enter" style="--d:200ms">${d.sub || "Sessao pratica e gratuita — vagas limitadas na sala"}</p>
+      </div>`
+  },
+  {
+    id: "pattern-interrupt-stat",
+    name: "Big Stat Pattern Interrupt",
+    category: "Hooks",
+    stacks: ["Suited Capybara", "Financial Move", "Gorila Explica"],
+    duration: "2.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-pi-grid">
+          <div class="mg-pi-big mg-enter" style="--d:70ms">${d.num || "92%"}</div>
+          <div class="mg-enter" style="--d:150ms">
+            <div class="mg-eyebrow">${d.eyebrow || "DADO DE IMPACTO"}</div>
+            <h2 class="mg-h2">${d.title || "dos espectadores decidem ficar ou sair antes da primeira frase terminar."}</h2>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    id: "news-card",
+    name: "Editorial Proof Card",
+    category: "Editorial",
+    stacks: ["Gorila Explica", "Suited Capybara", "Financial Move"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-news-meta">
+          <span class="mg-source-dot"></span>
+          <span>${d.source || "RELATORIO DE MERCADO · 2026"}</span>
+          <span class="mg-mono-muted">FONTE PRIMARIA</span>
+        </div>
+        <h2 class="mg-h2 mg-enter" style="--d:80ms">
+          ${d.headline || 'Empresas que padronizam <mark class="mg-mark">motion por codigo</mark> reduzem o custo marginal em 82%.'}
+        </h2>
+        <p class="mg-sub mg-enter" style="--d:160ms">${d.excerpt || "A vantagem migra da execucao manual para a curadoria editorial e velocidade de teste."}</p>
+      </div>`
+  },
+  {
+    id: "quote-callout",
+    name: "Editorial Quote Callout",
+    category: "Editorial",
+    stacks: ["Suited Capybara", "XPND", "Gorila Explica"],
+    duration: "2.6s",
+    render: (d = {}) => `
+      <div class="mg-card mg-quote-card mg-enter" style="--d:0ms">
+        <svg class="mg-quote-mark" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" opacity="0.22"><path d="M10 11H6a4 4 0 0 1 4-4V5a6 6 0 0 0-6 6v8h6v-8Zm10 0h-4a4 4 0 0 1 4-4V5a6 6 0 0 0-6 6v8h6v-8Z"/></svg>
+        <blockquote class="mg-blockquote mg-enter" style="--d:80ms">${d.quote || "Ideacao do zero para humanos e cara. Selecionar com criterio sobre boas opcoes e rapido e escalavel."}</blockquote>
+        <div class="mg-quote-author mg-enter" style="--d:160ms">${d.author || "PRINCIPIO DE CURADORIA · STYLE PLAYGROUND"}</div>
+      </div>`
+  },
+  {
+    id: "social-post-card",
+    name: "Social / X Post Proof",
+    category: "Editorial",
+    stacks: ["Gorila Explica", "Financial Move", "XPND"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-social-head">
+          <div class="mg-avatar-circle">XP</div>
+          <div>
+            <strong>${d.name || "Analise de Mercado"}</strong>
+            <div class="mg-mono-muted" style="margin-left:0;">${d.handle || "@relatorio_oficial · 2h"}</div>
+          </div>
+        </div>
+        <p class="mg-social-body mg-enter" style="--d:100ms">${d.body || 'O volume de conteudo generico dobrou em 6 meses. Quem vence retencao hoje combina <mark class="mg-mark">dados verificados</mark> com direcao de arte propria.'}</p>
+        <div class="mg-social-foot mg-enter" style="--d:180ms"><span>4.2K Reposts</span><span>18.9K Likes</span><span>1.4M Views</span></div>
+      </div>`
+  },
+  {
+    id: "headline-ticker",
+    name: "Breaking News Stack",
+    category: "Editorial",
+    stacks: ["Gorila Explica", "Suited Capybara"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">RADAR DE MANCHETES</div>
+        <div class="mg-ticker-list">
+          <div class="mg-ticker-item mg-enter" style="--d:70ms"><span>09:14</span><strong>Big Tech corta 40% do ciclo de pos-producao com pipelines locais</strong></div>
+          <div class="mg-ticker-item is-focus mg-enter" style="--d:150ms"><span>10:02</span><strong>Plataformas apertam filtro contra auto-publicacao massiva via API</strong></div>
+          <div class="mg-ticker-item mg-enter" style="--d:230ms"><span>11:30</span><strong>Bibliotecas de motion por codigo viram padrao em equipes enxutas</strong></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "dossier-file",
+    name: "Investigation Dossier",
+    category: "Editorial",
+    stacks: ["Suited Capybara"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-dossier mg-enter" style="--d:0ms">
+        <div class="mg-dossier-tab">DOSSIE #042 · VERIFICADO</div>
+        <h2 class="mg-h2">${d.title || "Caso: A Bolha de Infraestrutura"}</h2>
+        <div class="mg-dossier-grid mg-enter" style="--d:110ms">
+          <div><span>PERIODO</span><strong>2024 — 2026</strong></div>
+          <div><span>CAPITAL</span><strong>US$ 180B</strong></div>
+          <div><span>STATUS</span><strong>EM CURSO</strong></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "definition-card",
+    name: "Term & Definition Card",
+    category: "Editorial",
+    stacks: ["Gorila Explica", "Suited Capybara", "XPND"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">GLOSSARIO RAPIDO</div>
+        <div class="mg-def-word mg-enter" style="--d:70ms">${d.term || "Wall-Clock Ratio"} <span class="mg-mono-muted">subst.</span></div>
+        <p class="mg-sub mg-enter" style="--d:150ms">${d.def || "Razao entre o tempo total de processamento de um video e sua duracao final. Abaixo de 1.0x significa edicao mais rapida que o tempo real."}</p>
+      </div>`
+  },
+  {
+    id: "source-citation",
+    name: "Primary Source Citation",
+    category: "Editorial",
+    stacks: ["Suited Capybara", "Gorila Explica"],
+    duration: "2.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-cite-card mg-enter" style="--d:0ms">
+        <div class="mg-cite-badge">FONTE PRIMARIA VERIFICADA</div>
+        <div class="mg-cite-title">${d.source || "SEC Form 10-K · Relatorio Anual Auditado"}</div>
+        <div class="mg-mono-muted" style="margin-left:0;">${d.meta || "Secao 7 — Pagina 42 · Publicado em Q4 2026"}</div>
+      </div>`
+  },
+  {
+    id: "highlighted-memo",
+    name: "Highlighted Memo Focus",
+    category: "Editorial",
+    stacks: ["Suited Capybara", "Gorila Explica", "Financial Move"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "TRECHO EM DESTAQUE"}</div>
+        <p class="mg-memo-p">
+          <span class="mg-dim">Enquanto a maior parte do mercado ainda depende de entregas manuais lentas, </span>
+          <mark class="mg-mark">o gargalo deixou de ser a edicao e passou a ser a distribuicao e o criterio editorial.</mark>
+          <span class="mg-dim"> Equipes que operam com bibliotecas reutilizaveis testam 5x mais hipoteses.</span>
+        </p>
+      </div>`
+  }
+]);
+
+
+// Part 3: Comparison & Decision (#26-#32) + Process & Architecture (#33-#40)
+window.MOTION_TEMPLATES = (window.MOTION_TEMPLATES || []).concat([
+  {
+    id: "comparison-ab",
+    name: "Before vs After Split",
+    category: "Comparison",
+    stacks: ["Financial Move", "XPND", "Gorila Explica"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">ANTES VS. DEPOIS</div>
+        <h2 class="mg-h2">${d.title || "Edicao artesanal vs. biblioteca parametrizada"}</h2>
+        <div class="mg-split-2">
+          <div class="mg-col-box is-neg mg-enter" style="--d:90ms">
+            <div class="mg-col-head">FLUXO ANTIGO</div>
+            <ul><li>Recriar cards do zero em cada video</li><li>Cortar erros de fala manualmente</li><li>Lead time de 5 a 7 dias uteis</li></ul>
+          </div>
+          <div class="mg-col-box is-pos mg-enter" style="--d:170ms">
+            <div class="mg-col-head">STACK UNIFICADA</div>
+            <ul><li>50 templates trocando apenas o tema</li><li>Smart Rough-Cut limpa retakes em segundos</li><li>Variacoes A/B/C prontas no mesmo dia</li></ul>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    id: "matrix-2x2",
+    name: "2x2 Strategic Quadrant",
+    category: "Comparison",
+    stacks: ["XPND", "Suited Capybara", "Gorila Explica"],
+    duration: "3.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "MATRIZ 4 QUADRANTES"}</div>
+        <h2 class="mg-h2">${d.title || "As 4 classes de edicao com IA"}</h2>
+        <div class="mg-quad-grid mg-enter" style="--d:100ms">
+          <div class="mg-quad is-focus"><span>FACEFUL · CURTO</span><strong>Reels / Ads / WEBN</strong></div>
+          <div class="mg-quad"><span>FACEFUL · LONGO</span><strong>YouTube Autoridade</strong></div>
+          <div class="mg-quad"><span>FACELESS · CURTO</span><strong>Gorila Explica Shorts</strong></div>
+          <div class="mg-quad"><span>FACELESS · LONGO</span><strong>Suited Capybara Docs</strong></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "balance-scale",
+    name: "Trade-off Balance Scale",
+    category: "Comparison",
+    stacks: ["Suited Capybara", "Financial Move"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-center mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "PESO NA BALANCA"}</div>
+        <h2 class="mg-h2">${d.title || "Custo Fixo vs. Escala Local"}</h2>
+        <svg viewBox="0 0 360 110" width="360" height="110" style="max-width:100%; margin:10px auto 0; display:block;" class="mg-enter" style="--d:120ms">
+          <line x1="180" y1="22" x2="180" y2="96" stroke="var(--mg-muted)" stroke-width="3"/>
+          <line x1="140" y1="96" x2="220" y2="96" stroke="var(--mg-muted)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="56" y1="48" x2="304" y2="26" stroke="var(--mg-ink)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="180" cy="37" r="6" fill="var(--mg-accent)"/>
+          <rect x="26" y="56" width="88" height="28" rx="6" fill="var(--mg-surface-alt)" stroke="var(--mg-border)"/>
+          <text x="70" y="74" text-anchor="middle" fill="var(--mg-ink)" font-family="var(--mg-mono)" font-size="11">CLOUD PAGO</text>
+          <rect x="246" y="34" width="88" height="28" rx="6" fill="var(--mg-accent)"/>
+          <text x="290" y="52" text-anchor="middle" fill="#fff" font-family="var(--mg-mono)" font-size="11" font-weight="600">LOCAL R$ 0</text>
+        </svg>
+      </div>`
+  },
+  {
+    id: "feature-check-table",
+    name: "Comparison Matrix Table",
+    category: "Comparison",
+    stacks: ["XPND", "Financial Move"],
+    duration: "3.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">TABELA COMPARATIVA</div>
+        <table class="mg-table mg-enter" style="--d:90ms">
+          <thead><tr><th>Recurso</th><th>Manual</th><th class="is-accent-col">Motion Lib</th></tr></thead>
+          <tbody>
+            <tr><td>Troca de tema por cliente</td><td>Horas</td><td class="is-accent-col">1 clique</td></tr>
+            <tr><td>Limpeza de retakes</td><td>Manual</td><td class="is-accent-col">Automatica</td></tr>
+            <tr><td>Re-render com cache</td><td>Completo</td><td class="is-accent-col">0.002s</td></tr>
+          </tbody>
+        </table>
+      </div>`
+  },
+  {
+    id: "tier-ladder",
+    name: "3-Tier Value Ladder",
+    category: "Comparison",
+    stacks: ["XPND", "Financial Move"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">ESCADA DE MATURIDADE</div>
+        <div class="mg-ladder">
+          <div class="mg-step-box mg-enter" style="--d:70ms"><span>NIVEL 1</span><strong>Edicao Avulsa</strong><em>Commodity</em></div>
+          <div class="mg-step-box mg-enter" style="--d:140ms"><span>NIVEL 2</span><strong>Biblioteca + Pipeline</strong><em>Velocidade 5x</em></div>
+          <div class="mg-step-box is-top mg-enter" style="--d:210ms"><span>NIVEL 3</span><strong>Growth Partner (FDE)</strong><em>Distribuicao</em></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "pros-cons-split",
+    name: "Pros & Cons Verdict",
+    category: "Comparison",
+    stacks: ["Gorila Explica", "Suited Capybara"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">VEREDITO TECNICO</div>
+        <div class="mg-split-2">
+          <div class="mg-col-box is-pos mg-enter" style="--d:80ms">
+            <div class="mg-col-head">FAZER AGORA</div>
+            <ul><li>Automatizar Rough-Cut</li><li>Padronizar 50 motions</li></ul>
+          </div>
+          <div class="mg-col-box is-neg mg-enter" style="--d:160ms">
+            <div class="mg-col-head">EVITAR</div>
+            <ul><li>Auto-postar em massa via API</li><li>Copiar visual sem skin propria</li></ul>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    id: "slider-spectrum",
+    name: "Spectrum Slider Indicator",
+    category: "Comparison",
+    stacks: ["Suited Capybara", "Gorila Explica", "XPND"],
+    duration: "2.6s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "ESPECTRO DE POSICIONAMENTO"}</div>
+        <h2 class="mg-h2">${d.title || "Onde esta o ponto otimo de automacao"}</h2>
+        <div class="mg-spectrum mg-enter" style="--d:110ms">
+          <div class="mg-spec-track"><div class="mg-spec-thumb" style="left:78%"></div></div>
+          <div class="mg-spec-labels"><span>100% Manual</span><span>Hibrido Assistido</span><span>100% Automatico</span></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "process-timeline",
+    name: "3-Step Process Timeline",
+    category: "Process",
+    stacks: ["Financial Move", "XPND", "Gorila Explica"],
+    duration: "3.4s",
+    render: (d = {}) => {
+      const steps = d.steps || [
+        { num: "01", title: "Smart Rough-Cut", desc: "VAD + remocao semantica de retakes e silencio Frame 0." },
+        { num: "02", title: "Skin + Motion Pack", desc: "Aplica tokens da marca sobre a biblioteca HTML/SVG." },
+        { num: "03", title: "Visual Hook A/B/C", desc: "Gera 3 aberturas visuais com cache SHA-256 local." }
+      ];
+      return `
+        <div class="mg-card mg-enter" style="--d:0ms">
+          <div class="mg-eyebrow">ESTEIRA EM 3 PASSOS</div>
+          <h2 class="mg-h2">${d.title || "Do A-roll bruto ao criativo pronto"}</h2>
+          <div class="mg-timeline">
+            ${steps.map((st, i) => `
+              <div class="mg-tl-item mg-enter" style="--d:${90 + i * 90}ms">
+                <div class="mg-tl-num">${st.num}</div>
+                <div><div class="mg-tl-title">${st.title}</div><div class="mg-tl-desc">${st.desc}</div></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+  },
+  {
+    id: "delegation-tree",
+    name: "Agent Delegation Tree",
+    category: "Process",
+    stacks: ["XPND", "Suited Capybara"],
+    duration: "3.5s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">ROTEAMENTO DE CAMADAS</div>
+        <h2 class="mg-h2">${d.title || "Um nucleo, quatro esteiras conectadas"}</h2>
+        <div class="mg-tree">
+          <div class="mg-node is-root mg-enter" style="--d:70ms">Motion Library Core + Tokens</div>
+          <svg class="mg-tree-lines" viewBox="0 0 400 36" preserveAspectRatio="none">
+            <path d="M200 0 V18 M60 18 H340 M60 18 V36 M200 18 V36 M340 18 V36" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.45"/>
+          </svg>
+          <div class="mg-tree-children">
+            <div class="mg-node mg-enter" style="--d:140ms"><strong>Ads &amp; WEBN</strong><span>9:16 Meta Safe</span></div>
+            <div class="mg-node mg-enter" style="--d:200ms"><strong>Dark Docs</strong><span>16:9 Cut-Paper</span></div>
+            <div class="mg-node mg-enter" style="--d:260ms"><strong>XPND FDE</strong><span>Pack por cliente</span></div>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    id: "checklist-reveal",
+    name: "Quality Gate Checklist",
+    category: "Process",
+    stacks: ["Financial Move", "XPND", "Suited Capybara"],
+    duration: "3.0s",
+    render: (d = {}) => {
+      const items = d.items || [
+        "Corte seco Frame 0 validado por RMS",
+        "Zero retakes ou gaguejos na linha do tempo",
+        "Safe Zones 9:16 e contraste verificados",
+        "Cache SHA-256 ativo para re-renders instantaneos"
+      ];
+      return `
+        <div class="mg-card mg-enter" style="--d:0ms">
+          <div class="mg-eyebrow">GATE DE QUALIDADE</div>
+          <h2 class="mg-h2">${d.title || "Checklist automatico pre-export"}</h2>
+          <div class="mg-checklist">
+            ${items.map((txt, i) => `
+              <div class="mg-check-row mg-enter" style="--d:${80 + i * 75}ms">
+                <span class="mg-check-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>${txt}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+  },
+  {
+    id: "pipeline-nodes",
+    name: "4-Stage Horizontal Pipeline",
+    category: "Process",
+    stacks: ["XPND", "Suited Capybara"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">FLUXO DE PRODUCAO</div>
+        <h2 class="mg-h2">${d.title || "Pipeline deterministica ponta a ponta"}</h2>
+        <div class="mg-pipe-row">
+          <div class="mg-pipe-node mg-enter" style="--d:70ms"><span>01</span><strong>Ingest</strong></div>
+          <div class="mg-pipe-arrow">→</div>
+          <div class="mg-pipe-node mg-enter" style="--d:130ms"><span>02</span><strong>Rough-Cut</strong></div>
+          <div class="mg-pipe-arrow">→</div>
+          <div class="mg-pipe-node is-accent mg-enter" style="--d:190ms"><span>03</span><strong>Motion</strong></div>
+          <div class="mg-pipe-arrow">→</div>
+          <div class="mg-pipe-node mg-enter" style="--d:250ms"><span>04</span><strong>Export</strong></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "cycle-loop",
+    name: "Compounding Flywheel SVG",
+    category: "Process",
+    stacks: ["XPND", "Suited Capybara", "Financial Move"],
+    duration: "3.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-center mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">CICLO DE MELHORIA CONTINUA</div>
+        <div class="mg-cycle-grid mg-enter" style="--d:100ms">
+          <div class="mg-cycle-item"><strong>1. Medir</strong><span>Benchmark por etapa</span></div>
+          <div class="mg-cycle-item"><strong>2. Cachear</strong><span>Hash SHA-256 local</span></div>
+          <div class="mg-cycle-item"><strong>3. Paralelizar</strong><span>Workers seguros 8 GB</span></div>
+          <div class="mg-cycle-item is-accent"><strong>4. Escalar</strong><span>Mais testes / semana</span></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "prompt-card",
+    name: "AI Prompt / Spec Card",
+    category: "Process",
+    stacks: ["XPND", "Gorila Explica"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">COMANDO DE ENGENHARIA REVERSA</div>
+        <div class="mg-code-box mg-enter" style="--d:90ms">
+          <div class="mg-code-bar"><span></span><span></span><span></span><em>prompt.md</em></div>
+          <pre>${d.prompt || "Clone 3 motion graphics ancora em HTML/SVG.\nAplique os tokens do cliente (DESIGN.md).\nValide pixel-a-pixel no Compare Wipe."}</pre>
+        </div>
+      </div>`
+  },
+  {
+    id: "terminal-output",
+    name: "CLI Execution Log",
+    category: "Process",
+    stacks: ["XPND"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-code-box">
+          <div class="mg-code-bar"><span></span><span></span><span></span><em>zsh — local</em></div>
+          <pre>$ python3 smart_rough_cut.py --video bruto.mp4
+[DROP] 01.2s-02.3s retake_superseded
+[DROP] 03.0s-04.1s mistake_marker:errei
+[OK]   9.0s -> 3.28s (-63.6% tempo morto)</pre>
+        </div>
+      </div>`
+  },
+  {
+    id: "stack-layers",
+    name: "4-Layer Token Routing",
+    category: "Process",
+    stacks: ["XPND", "Suited Capybara"],
+    duration: "3.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">ARQUITETURA EM 4 CAMADAS</div>
+        <div class="mg-layers">
+          <div class="mg-layer is-accent mg-enter" style="--d:60ms"><strong>Camada 2</strong><span>Estrategia, Copy 5P &amp; Taste Final</span></div>
+          <div class="mg-layer mg-enter" style="--d:120ms"><strong>Camada 1B</strong><span>Triagem em lote &amp; Busca Web</span></div>
+          <div class="mg-layer mg-enter" style="--d:180ms"><strong>Camada 1A</strong><span>Browser &amp; Pesquisa (Flash Lite)</span></div>
+          <div class="mg-layer mg-enter" style="--d:240ms"><strong>Camada 0</strong><span>Python, FFmpeg &amp; Cache Local (0 tokens)</span></div>
+        </div>
+      </div>`
+  }
+]);
+
+
+// Part 4: Proof, Ads & CTA (#41-#46) + Documentary & Narrative (#47-#50)
+window.MOTION_TEMPLATES = (window.MOTION_TEMPLATES || []).concat([
+  {
+    id: "testimonial-card",
+    name: "Social Proof Testimonial",
+    category: "Proof & Ads",
+    stacks: ["Financial Move", "XPND"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-stars">★★★★★ <span>ALUNO VERIFICADO</span></div>
+        <p class="mg-blockquote" style="font-size:22px; margin:10px 0 12px;">"${d.text || "Em duas semanas organizei minha estrategia com clareza e parei de operar no escuro."}"</p>
+        <div class="mg-quote-author">${d.author || "M. FERREIRA · TURMA 2026"}</div>
+      </div>`
+  },
+  {
+    id: "roi-calculator-card",
+    name: "Time & ROI Summary",
+    category: "Proof & Ads",
+    stacks: ["XPND", "Financial Move"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">IMPACTO MENSAL ESTIMADO</div>
+        <div class="mg-roi-row mg-enter" style="--d:90ms">
+          <div><span>LOTE SEMANAL</span><strong>12 criativos</strong></div>
+          <div><span>TEMPO SALVO</span><strong>32h / mes</strong></div>
+          <div class="is-accent-cell"><span>CUSTO EXTRA</span><strong>R$ 0</strong></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "notification-stack",
+    name: "Live Signal Notifications",
+    category: "Proof & Ads",
+    stacks: ["Financial Move", "Gorila Explica", "XPND"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-notif-stack">
+        <div class="mg-notif mg-enter" style="--d:50ms"><span class="mg-notif-dot"></span><div><strong>Hook A aprovado no Gate Visual</strong><span>Safe Zone 9:16 OK · agora</span></div></div>
+        <div class="mg-notif mg-enter" style="--d:140ms"><span class="mg-notif-dot"></span><div><strong>Smart Rough-Cut finalizado</strong><span>-41% pausas e retakes removidos · 1m</span></div></div>
+        <div class="mg-notif mg-enter" style="--d:230ms"><span class="mg-notif-dot"></span><div><strong>Export V1 + V2 Espelhado pronto</strong><span>Salvo no Google Drive · 2m</span></div></div>
+      </div>`
+  },
+  {
+    id: "objection-breaker",
+    name: "Objection Breaker Card",
+    category: "Proof & Ads",
+    stacks: ["Financial Move", "XPND"],
+    duration: "3.0s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">QUEBRA DE OBJECAO</div>
+        <div class="mg-obj-q mg-enter" style="--d:70ms">"Mas isso nao vai deixar meus videos com cara de IA generica?"</div>
+        <div class="mg-obj-a mg-enter" style="--d:160ms">Nao quando voce separa <strong>estrutura</strong> de <strong>skin</strong> e aplica a tipografia, paleta e direcao de arte oficiais da sua marca.</div>
+      </div>`
+  },
+  {
+    id: "offer-stack-card",
+    name: "Value Breakdown Card",
+    category: "Proof & Ads",
+    stacks: ["Financial Move", "XPND"],
+    duration: "3.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">O QUE VOCE RECEBE HOJE</div>
+        <div class="mg-offer-list">
+          <div class="mg-offer-row mg-enter" style="--d:70ms"><span>01 · Diagnostico Completo</span><strong>Incluso</strong></div>
+          <div class="mg-offer-row mg-enter" style="--d:140ms"><span>02 · Plano Pratico em 3 Passos</span><strong>Incluso</strong></div>
+          <div class="mg-offer-row is-accent mg-enter" style="--d:210ms"><span>03 · Sessao Ao Vivo · Hoje 20h</span><strong>Gratuito</strong></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "cta-end-card",
+    name: "Clean CTA End-Card",
+    category: "Proof & Ads",
+    stacks: ["Financial Move", "XPND", "Gorila Explica"],
+    duration: "2.4s",
+    render: (d = {}) => `
+      <div class="mg-card mg-center mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">${d.eyebrow || "PROXIMO PASSO"}</div>
+        <h2 class="mg-h2">${d.title || "Toque em Saiba Mais e garanta seu acesso"}</h2>
+        <div class="mg-cta-btn mg-enter" style="--d:130ms">${d.cta || "GARANTIR VAGA GRATUITA →"}</div>
+      </div>`
+  },
+  {
+    id: "historical-timeline",
+    name: "Year-by-Year Timeline",
+    category: "Documentary",
+    stacks: ["Suited Capybara", "Gorila Explica"],
+    duration: "3.4s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">LINHA DO TEMPO</div>
+        <div class="mg-yr-list">
+          <div class="mg-yr-row mg-enter" style="--d:70ms"><strong>2019</strong><span>Aposta silenciosa em infraestrutura proprietaria</span></div>
+          <div class="mg-yr-row mg-enter" style="--d:150ms"><strong>2023</strong><span>Ponto de virada regulatorio e consolidacao</span></div>
+          <div class="mg-yr-row is-accent mg-enter" style="--d:230ms"><strong>2026</strong><span>Dominio de 73% do mercado global</span></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "money-flow-map",
+    name: "Capital Flow Diagram",
+    category: "Documentary",
+    stacks: ["Suited Capybara", "Gorila Explica"],
+    duration: "3.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">FLUXO DE CAPITAL</div>
+        <h2 class="mg-h2">${d.title || "Como o dinheiro circula nos bastidores"}</h2>
+        <div class="mg-flow-3 mg-enter" style="--d:100ms">
+          <div class="mg-flow-box"><span>ORIGEM</span><strong>Investidores</strong></div>
+          <div class="mg-flow-mid"><em>US$ 12B</em><svg width="46" height="14" viewBox="0 0 46 14"><path d="M0 7 H40 M35 2 L41 7 L35 12" fill="none" stroke="var(--mg-accent)" stroke-width="2"/></svg></div>
+          <div class="mg-flow-box is-accent"><span>DESTINO</span><strong>Data Centers</strong></div>
+        </div>
+      </div>`
+  },
+  {
+    id: "actor-profile-card",
+    name: "Protagonist Profile Card",
+    category: "Documentary",
+    stacks: ["Suited Capybara", "Gorila Explica"],
+    duration: "2.8s",
+    render: (d = {}) => `
+      <div class="mg-card mg-enter" style="--d:0ms">
+        <div class="mg-eyebrow">PERFIL DO PROTAGONISTA</div>
+        <div class="mg-actor-row">
+          <div class="mg-actor-monogram">SC</div>
+          <div>
+            <h2 class="mg-h2" style="margin-bottom:4px;">${d.name || "Executivo / Instituicao"}</h2>
+            <p class="mg-sub">${d.role || "CEO &amp; Estrategista · US$ 42B sob gestao"}</p>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    id: "alert-banner",
+    name: "Breaking Signal Callout",
+    category: "Documentary",
+    stacks: ["Suited Capybara", "Gorila Explica", "Financial Move"],
+    duration: "2.2s",
+    render: (d = {}) => `
+      <div class="mg-card mg-alert-card mg-enter" style="--d:0ms">
+        <div class="mg-alert-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>${d.kicker || "ATENCAO · MUDANCA DE REGRA"}</span>
+        </div>
+        <h2 class="mg-h2 mg-enter" style="--d:90ms">${d.title || "Evite auto-publicacao massiva via API em 2026"}</h2>
+        <p class="mg-sub mg-enter" style="--d:160ms">${d.body || "Automatize 100% da edicao e variacoes. Mantenha a publicacao assistida."}</p>
+      </div>`
+  }
+]);
+
+  </script>
+  <!--INLINE_BUNDLE_END-->
+  <script>
+    const state = {
+      aspect: "16x9",
+      themeId: "editorial-paper",
+      fontId: "instrument-inter",
+      texture: "grain",
+      cardStyle: "lifted",
+      facecam: "off",
+      templateId: "bar-chart",
+      category: "Todos",
+      search: "",
+      customData: null,
+      modalImageDataUrl: null,
+      modalImageName: ""
+    };
+
+    const els = {
+      themeGrid: document.getElementById("themeGrid"),
+      fontSelect: document.getElementById("fontSelect"),
+      templateStrip: document.getElementById("templateStrip"),
+      catPills: document.getElementById("catPills"),
+      tplSearch: document.getElementById("tplSearch"),
+      tplCountBadge: document.getElementById("tplCountBadge"),
+      stageFrame: document.getElementById("stageFrame"),
+      stageCanvas: document.getElementById("stageCanvas"),
+      stageInner: document.getElementById("stageInner"),
+      activeTplName: document.getElementById("activeTplName"),
+      activeTplCat: document.getElementById("activeTplCat"),
+      activeTplDur: document.getElementById("activeTplDur"),
+      activeTplStacks: document.getElementById("activeTplStacks"),
+      compareLayer: document.getElementById("compareLayer"),
+      compareImg: document.getElementById("compareImg"),
+      wipeRange: document.getElementById("wipeRange"),
+      wipePct: document.getElementById("wipePct"),
+      refModal: document.getElementById("refModal"),
+      toast: document.getElementById("toast")
+    };
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2400);
+    }
+
+    function fitStageCanvas() {
+      const rect = els.stageFrame.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const logicalW = state.aspect === "9x16" ? 405 : 960;
+      const logicalH = state.aspect === "9x16" ? 720 : 540;
+      const scale = Math.min(rect.width / logicalW, rect.height / logicalH);
+      const offsetX = (rect.width - logicalW * scale) / 2;
+      const offsetY = (rect.height - logicalH * scale) / 2;
+      els.stageCanvas.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+    }
+    new ResizeObserver(fitStageCanvas).observe(els.stageFrame);
+    window.addEventListener("resize", fitStageCanvas);
+
+    function applyThemeVars() {
+      const theme = window.MOTION_THEMES[state.themeId] || window.MOTION_THEMES["editorial-paper"];
+      const font = window.FONT_PAIRINGS.find(f => f.id === state.fontId) || window.FONT_PAIRINGS[0];
+      const root = document.documentElement.style;
+      const c = theme.colors;
+      root.setProperty("--mg-bg", c.bg);
+      root.setProperty("--mg-surface", c.surface);
+      root.setProperty("--mg-surface-alt", c.surfaceAlt);
+      root.setProperty("--mg-ink", c.ink);
+      root.setProperty("--mg-muted", c.muted);
+      root.setProperty("--mg-accent", c.accent);
+      root.setProperty("--mg-accent-soft", c.accentSoft);
+      root.setProperty("--mg-positive", c.positive);
+      root.setProperty("--mg-negative", c.negative);
+      root.setProperty("--mg-border", c.border);
+      root.setProperty("--mg-radius", `${theme.radius}px`);
+      root.setProperty("--mg-display", font.display);
+      root.setProperty("--mg-body", font.body);
+      root.setProperty("--mg-mono", font.mono);
+      els.stageFrame.className = `stage-frame aspect-${state.aspect} tex-${state.texture} card-${state.cardStyle} fc-${state.facecam}`;
+      fitStageCanvas();
+    }
+
+    function renderTemplate() {
+      const tpl = window.MOTION_TEMPLATES.find(t => t.id === state.templateId) || window.MOTION_TEMPLATES[0];
+      els.activeTplName.textContent = tpl.name;
+      els.activeTplCat.textContent = tpl.category;
+      els.activeTplDur.textContent = tpl.duration;
+      els.activeTplStacks.textContent = (tpl.stacks || ["Global"]).join(" · ");
+      els.stageInner.innerHTML = "";
+      void els.stageInner.offsetWidth;
+      els.stageInner.innerHTML = tpl.render(state.customData || {});
+    }
+
+    function renderTemplateStrip() {
+      const q = state.search.trim().toLowerCase();
+      els.templateStrip.innerHTML = "";
+      window.MOTION_TEMPLATES.forEach((t, idx) => {
+        if (state.category !== "Todos" && t.category !== state.category) return;
+        if (q && !`${t.name} ${t.category} ${(t.stacks || []).join(" ")} ${t.id}`.toLowerCase().includes(q)) return;
+        const chip = document.createElement("button");
+        chip.className = `tpl-chip ${t.id === state.templateId ? "active" : ""}`;
+        chip.dataset.tpl = t.id;
+        chip.innerHTML = `<span class="tpl-num">#${String(idx + 1).padStart(2, "0")}</span><span>${t.name}</span>`;
+        chip.onclick = () => {
+          state.templateId = t.id;
+          renderTemplate();
+          syncControls();
+        };
+        els.templateStrip.appendChild(chip);
+      });
+    }
+
+    function syncControls() {
+      document.querySelectorAll("#aspectGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.aspect === state.aspect));
+      document.querySelectorAll("#textureGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tex === state.texture));
+      document.querySelectorAll("#cardGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.card === state.cardStyle));
+      document.querySelectorAll("#facecamGroup .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.fc === state.facecam));
+      document.querySelectorAll("#themeGrid .theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === state.themeId));
+      document.querySelectorAll("#templateStrip .tpl-chip").forEach(b => b.classList.toggle("active", b.dataset.tpl === state.templateId));
+      document.querySelectorAll("#catPills .cat-pill").forEach(b => b.classList.toggle("active", b.dataset.cat === state.category));
+      els.fontSelect.value = state.fontId;
+    }
+
+    function buildExportPayload() {
+      const theme = window.MOTION_THEMES[state.themeId];
+      const font = window.FONT_PAIRINGS.find(f => f.id === state.fontId);
+      return {
+        id: theme.id, name: theme.name, aspect: state.aspect, mode: theme.mode,
+        colors: theme.colors,
+        typography: { display: font.display, body: font.body, mono: font.mono, pairingId: font.id },
+        surface: { texture: state.texture, cardStyle: state.cardStyle, radius: theme.radius },
+        facecam: state.facecam
+      };
+    }
+
+    // Populate Controls
+    els.tplCountBadge.textContent = `${window.MOTION_TEMPLATES.length} motions`;
+    Object.values(window.MOTION_THEMES).forEach(t => {
+      const btn = document.createElement("button");
+      btn.className = "theme-btn";
+      btn.dataset.theme = t.id;
+      btn.innerHTML = `<span class="swatch" style="background:${t.colors.bg}; --sw-accent:${t.colors.accent}"></span><span>${t.name}</span>`;
+      btn.onclick = () => {
+        state.themeId = t.id; state.fontId = t.defaultFont; state.texture = t.defaultTexture; state.cardStyle = t.defaultCard;
+        applyThemeVars(); syncControls();
+      };
+      els.themeGrid.appendChild(btn);
+    });
+
+    window.FONT_PAIRINGS.forEach(f => {
+      const opt = document.createElement("option");
+      opt.value = f.id; opt.textContent = `${f.label} (${f.tag})`;
+      els.fontSelect.appendChild(opt);
+    });
+
+    const categories = ["Todos", ...Array.from(new Set(window.MOTION_TEMPLATES.map(t => t.category)))];
+    categories.forEach(cat => {
+      const count = cat === "Todos" ? window.MOTION_TEMPLATES.length : window.MOTION_TEMPLATES.filter(t => t.category === cat).length;
+      const b = document.createElement("button");
+      b.className = `cat-pill ${cat === "Todos" ? "active" : ""}`;
+      b.dataset.cat = cat;
+      b.textContent = `${cat} (${count})`;
+      b.onclick = () => { state.category = cat; renderTemplateStrip(); syncControls(); };
+      els.catPills.appendChild(b);
+    });
+
+    els.tplSearch.oninput = e => { state.search = e.target.value; renderTemplateStrip(); };
+    document.getElementById("aspectGroup").onclick = e => { if (!e.target.dataset.aspect) return; state.aspect = e.target.dataset.aspect; applyThemeVars(); syncControls(); };
+    document.getElementById("textureGroup").onclick = e => { if (!e.target.dataset.tex) return; state.texture = e.target.dataset.tex; applyThemeVars(); syncControls(); };
+    document.getElementById("cardGroup").onclick = e => { if (!e.target.dataset.card) return; state.cardStyle = e.target.dataset.card; applyThemeVars(); syncControls(); };
+    document.getElementById("facecamGroup").onclick = e => { if (!e.target.dataset.fc) return; state.facecam = e.target.dataset.fc; applyThemeVars(); syncControls(); };
+    els.fontSelect.onchange = e => { state.fontId = e.target.value; applyThemeVars(); };
+    document.getElementById("btnReplay").onclick = () => renderTemplate();
+
+    // Compare Wipe
+    function setCompareImage(src) {
+      els.compareImg.src = src;
+      els.compareLayer.classList.add("active");
+      els.wipeRange.disabled = false;
+      els.compareLayer.style.setProperty("--wipe", `${els.wipeRange.value}%`);
+    }
+    document.getElementById("refUpload").onchange = e => {
+      const file = e.target.files[0]; if (!file) return;
+      setCompareImage(URL.createObjectURL(file));
+      showToast("Referencia carregada no Compare Wipe");
+    };
+    els.wipeRange.oninput = e => {
+      els.wipePct.textContent = `${e.target.value}%`;
+      els.compareLayer.style.setProperty("--wipe", `${e.target.value}%`);
+    };
+
+    // Export Theme & Fan-Out
+    document.getElementById("btnExportJson").onclick = () => {
+      const payload = buildExportPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `theme-${payload.id}.json`; a.click();
+      showToast(`Exportado theme-${payload.id}.json`);
+    };
+    document.getElementById("btnCopyFanout").onclick = async () => {
+      const payload = buildExportPayload();
+      const prompt = `Lisa, aprovei este Theme Config na XPND Motion Library. Gere mais 10 templates HTML/SVG seguindo exatamente estes tokens e adicione na biblioteca:\n\n${JSON.stringify(payload, null, 2)}`;
+      try { await navigator.clipboard.writeText(prompt); showToast("Prompt de Fan-Out copiado!"); } catch { showToast("Use Exportar JSON."); }
+    };
+
+    // Modal: Incluir Referencia (Reverse Engineering Queue)
+    const REF_KEY = "xpnd_motion_refs_v1";
+    const loadRefs = () => { try { return JSON.parse(localStorage.getItem(REF_KEY) || "[]"); } catch { return []; } };
+    const saveRefs = list => localStorage.setItem(REF_KEY, JSON.stringify(list));
+
+    function renderRefQueue() {
+      const list = loadRefs();
+      const wrap = document.getElementById("refQueueWrap");
+      const box = document.getElementById("refQueueList");
+      if (!list.length) { wrap.style.display = "none"; return; }
+      wrap.style.display = "flex";
+      box.innerHTML = list.slice(0, 5).map((r, i) => `
+        <div class="ref-item">
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>${r.project}</strong> · ${r.link || r.imageName || "Referencia"}</span>
+          <button class="icon-btn" style="padding:3px 7px; font-size:10.5px;" onclick="window._removeRef(${i})">Remover</button>
+        </div>
+      `).join("");
+    }
+    window._removeRef = idx => { const l = loadRefs(); l.splice(idx, 1); saveRefs(l); renderRefQueue(); };
+
+    const openModal = () => { els.refModal.classList.add("open"); renderRefQueue(); };
+    const closeModal = () => els.refModal.classList.remove("open");
+    document.getElementById("btnOpenRefModal").onclick = openModal;
+    document.getElementById("btnTopRef").onclick = openModal;
+    document.getElementById("btnCloseRefModal").onclick = closeModal;
+    els.refModal.onclick = e => { if (e.target === els.refModal) closeModal(); };
+
+    document.getElementById("refModalFile").onchange = e => {
+      const file = e.target.files[0]; if (!file) return;
+      state.modalImageName = file.name;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.modalImageDataUrl = ev.target.result;
+        document.getElementById("refFileLabel").textContent = `Print anexado: ${file.name}`;
+        document.getElementById("refPreviewWrap").innerHTML = `<img src="${ev.target.result}" alt="Preview"/>`;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    document.getElementById("btnLoadToWipe").onclick = () => {
+      if (!state.modalImageDataUrl) { showToast("Anexe um print primeiro."); return; }
+      setCompareImage(state.modalImageDataUrl);
+      closeModal();
+      showToast("Print aplicado no Compare Wipe!");
+    };
+
+    document.getElementById("btnCopyReverseCmd").onclick = async () => {
+      const link = document.getElementById("refLinkInput").value.trim();
+      const project = document.getElementById("refProject").value;
+      const category = document.getElementById("refCategory").value;
+      const notes = document.getElementById("refNotes").value.trim();
+      if (!link && !state.modalImageName && !notes) { showToast("Adicione um link, print ou nota."); return; }
+
+      const entry = {
+        createdAt: new Date().toISOString(),
+        project, category, link, imageName: state.modalImageName, notes,
+        activeTheme: state.themeId, aspect: state.aspect
+      };
+      const list = loadRefs(); list.unshift(entry); saveRefs(list); renderRefQueue();
+
+      const cmd = `Lisa, quero incluir uma nova referencia na XPND Motion Library (engenharia reversa pixel-a-pixel em HTML/SVG parametrizado):\n- Projeto alvo: ${project}\n- Categoria: ${category}\n- Link: ${link || "(print anexado no chat)"}\n- Print: ${state.modalImageName || "nenhum"}\n- Notas: ${notes || "Clonar estrutura e animacao respeitando nossos tokens de marca."}\n\nDepois de criar o template, valide no Compare Wipe e atualize a Motion Library.`;
+      try { await navigator.clipboard.writeText(cmd); showToast("Comando copiado! Cole no chat com a Lisa (+ print se houver)."); }
+      catch { showToast("Salvo na fila local! Use Baixar JSON."); }
+    };
+
+    document.getElementById("btnExportRefs").onclick = () => {
+      const blob = new Blob([JSON.stringify(loadRefs(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "motion-library-referencias.json"; a.click();
+    };
+
+    // URL query params for deterministic headless rendering
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("render") === "1") document.body.classList.add("render-mode");
+    if (params.get("theme") && window.MOTION_THEMES[params.get("theme")]) {
+      const t = window.MOTION_THEMES[params.get("theme")];
+      state.themeId = t.id; state.fontId = t.defaultFont; state.texture = t.defaultTexture; state.cardStyle = t.defaultCard;
+    }
+    if (params.get("aspect")) state.aspect = params.get("aspect");
+    if (params.get("font")) state.fontId = params.get("font");
+    if (params.get("texture")) state.texture = params.get("texture");
+    if (params.get("card")) state.cardStyle = params.get("card");
+    if (params.get("facecam")) state.facecam = params.get("facecam");
+    if (params.get("template")) state.templateId = params.get("template");
+    if (params.get("data")) { try { state.customData = JSON.parse(decodeURIComponent(params.get("data"))); } catch {} }
+
+    renderTemplateStrip();
+    applyThemeVars();
+    renderTemplate();
+    syncControls();
+  </script>
+</body>
+</html>
