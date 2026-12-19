@@ -7,7 +7,7 @@
 - **Who XPND serves:** Established businesses and leadership teams of 3 to 30 people in Brazil and worldwide who want AI running inside daily operations instead of scattered subscriptions and generic prompts.
 - **Founder & CEO:** Gabriel Gomes (`@gabrielgpg` on X).
 - **Compliance & Security:** Isolated corporate data architecture ready for GDPR (Europe/Global) and LGPD (Brazil); zero public model training on client data.
-- **Contact:** contato@xpnd.company | https://xpnd.company/
+- **Contact:** contato@xpnd.company | https://xpnd.company/ | https://xpnd.substack.com
 
 ## What XPND Implements Inside Companies
 1. **Private AI Infrastructure & Agents:** Dedicated operational assistants for lead triage, commercial proposals, internal knowledge vaults, reporting, and recurring routines.
