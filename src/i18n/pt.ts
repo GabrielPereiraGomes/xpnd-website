@@ -415,11 +415,11 @@ export const ptDictionary: SiteDictionary = {
         detail: 'Fluência em Cripto, Web3, Fintech e B2B desde 2018. Atendimento bilíngue EN/PT.',
       },
     ],
-    specialistRole: 'Especialista em Implementação de IA & Treinamento de Equipes',
+    specialistRole: 'CEO & Fundador · Implementação de IA & Treinamento',
     specialistName: 'Gabriel Pereira Gomes',
     specialistLocation: 'OnChain / Brasil · Remoto Brasil & Global',
     specialistSummary:
-      'À disposição 1-a-1 para implementar infraestrutura de IA sob medida, automações de growth/conteúdo e treinamento personalizado adaptado às dores reais da sua equipe.',
+      'À frente da XPND como CEO e fundador, atuo diretamente 1-a-1 com empresas para implementar infraestrutura privada de IA, automações de growth e treinamento personalizado de equipes.',
     specialistAvailability: 'Agenda aberta para diagnósticos (PT & EN)',
     specialistCta: 'Falar diretamente com Gabriel',
     scenariosEyebrow: 'Impacto por Vertical',

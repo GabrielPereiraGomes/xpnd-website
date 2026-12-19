@@ -415,11 +415,11 @@ export const enDictionary: SiteDictionary = {
         detail: 'Crypto, Web3, Fintech & B2B fluency since 2018. Serving teams in English & Portuguese.',
       },
     ],
-    specialistRole: 'Lead AI Implementation & Team Training Specialist',
+    specialistRole: 'Founder & CEO · AI Implementation & Team Training',
     specialistName: 'Gabriel Pereira Gomes',
     specialistLocation: 'OnChain / Brasil · Remote Global & Brazil',
     specialistSummary:
-      'Available 1-on-1 for custom company AI implementation, creative/social growth automation, and personalized team training tailored to your real daily bottlenecks.',
+      'As Founder & CEO of XPND, I work 1-on-1 with leadership teams to design private AI systems, growth pipelines, and hands-on team training tailored to daily bottlenecks.',
     specialistAvailability: 'Accepting diagnostic calls (EN & PT)',
     specialistCta: 'Work directly with Gabriel',
     scenariosEyebrow: 'Cross-Sector Impact',

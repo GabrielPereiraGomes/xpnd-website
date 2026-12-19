@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Globe2 } from 'lucide-react';
 import { SiteDictionary } from '../i18n/types';
-import { xpndAvatarFounderUrl } from '../assets/avatarFounder';
 import { getLenis } from '../hooks/useLenisScroll';
 
 interface AboutSectionProps {
@@ -24,10 +23,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ copy, contactAnchor 
   return (
     <section id={copy.sectionId} className="w-full py-24 md:py-28 px-4 sm:px-6 bg-[#F9F8F6]">
       <div className="mx-auto max-w-6xl space-y-12">
-        {/* Company-First Narrative + Direct Specialist Band */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Company-First Narrative + Direct CEO Portrait & Availability Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Company Mission + LinkedIn AI-Grounded Operational Metrics */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <h2 className="font-sans text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-[#1A1817] leading-tight mb-5">
               {copy.headingLead}{' '}
               <span className="text-[#5E4B43] font-serif italic font-medium">
@@ -65,48 +64,53 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ copy, contactAnchor 
             </div>
           </div>
 
-          {/* Right Column: Concise AI Implementation Specialist Availability Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-[28px] bg-[#F3EFEA] border border-[#1A1817]/[0.09] p-7 sm:p-8 shadow-subtle">
-              <div className="flex items-center gap-4 mb-5">
-                <div className="h-16 w-16 rounded-full overflow-hidden bg-[#E5D4C0]/40 border-2 border-[#D4C0AC] shrink-0">
-                  <img
-                    src={xpndAvatarFounderUrl}
-                    alt={copy.specialistName}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-sans text-lg font-bold text-[#1A1817] leading-tight">
+          {/* Right Column: Executive Portrait + Concise CEO / Implementation Card */}
+          <div className="lg:col-span-5 min-w-0">
+            <div className="rounded-[28px] bg-[#F3EFEA] border border-[#1A1817]/[0.09] shadow-subtle overflow-hidden">
+              <div className="relative aspect-[5/4] w-full bg-[#4A3A33] border-b border-[#1A1817]/[0.08] overflow-hidden">
+                <img
+                  src="/assets/gabriel-ceo.jpg"
+                  alt={`${copy.specialistName} — ${copy.specialistRole}`}
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-[50%_24%] select-none"
+                />
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <div className="mb-4">
+                  <h3 className="font-sans text-xl font-bold text-[#1A1817] leading-tight">
                     {copy.specialistName}
                   </h3>
-                  <p className="font-sans text-xs font-semibold text-[#5E4B43] mt-0.5">
+                  <p className="font-sans text-xs sm:text-sm font-semibold text-[#5E4B43] mt-1">
                     {copy.specialistRole}
                   </p>
-                  <p className="inline-flex items-center gap-1.5 font-body text-xs text-[#5C5A58] mt-1">
+                  <p className="inline-flex items-center gap-1.5 font-body text-xs text-[#5C5A58] mt-1.5">
                     <Globe2 size={13} className="shrink-0" />
                     <span>{copy.specialistLocation}</span>
                   </p>
                 </div>
+
+                <p className="font-body text-sm text-[#1A1817]/80 leading-relaxed mb-5">
+                  {copy.specialistSummary}
+                </p>
+
+                <div className="flex items-center gap-2 rounded-full bg-white border border-[#1A1817]/[0.08] px-3.5 py-2 text-xs font-medium text-[#1A1817] mb-5 w-fit">
+                  <span className="h-2 w-2 rounded-full bg-[#3F6A58]" aria-hidden="true" />
+                  <span>{copy.specialistAvailability}</span>
+                </div>
+
+                <a
+                  href={contactAnchor}
+                  onClick={scrollToContato}
+                  className="editorial-btn-pill flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#1A1817] font-sans text-sm font-semibold text-[#F9F8F6] hover:bg-[#5E4B43]"
+                >
+                  <span>{copy.specialistCta}</span>
+                  <ArrowRight size={16} />
+                </a>
               </div>
-
-              <p className="font-body text-sm text-[#1A1817]/80 leading-relaxed mb-6">
-                {copy.specialistSummary}
-              </p>
-
-              <div className="flex items-center gap-2 rounded-full bg-white border border-[#1A1817]/[0.08] px-3.5 py-2 text-xs font-medium text-[#1A1817] mb-5 w-fit">
-                <span className="h-2 w-2 rounded-full bg-[#3F6A58]" aria-hidden="true" />
-                <span>{copy.specialistAvailability}</span>
-              </div>
-
-              <a
-                href={contactAnchor}
-                onClick={scrollToContato}
-                className="editorial-btn-pill flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#1A1817] font-sans text-sm font-semibold text-[#F9F8F6] hover:bg-[#5E4B43]"
-              >
-                <span>{copy.specialistCta}</span>
-                <ArrowRight size={16} />
-              </a>
             </div>
           </div>
         </div>
