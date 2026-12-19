@@ -7,7 +7,12 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/pt
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pt/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /c/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
   Cache-Control: private, no-cache, no-store, must-revalidate
-

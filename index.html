@@ -1,30 +1,43 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>XPND — Assessoria Privada de Inteligência Artificial para Empresas</title>
-    <meta name="description" content="Sua empresa não precisa de mais ferramentas. Precisa de Inteligência Artificial funcionando na rotina com segurança e sem tecniquês." />
+    <title>XPND — Private AI Infrastructure &amp; Team Training for Companies</title>
+    <meta
+      name="description"
+      content="Your company doesn't need more AI tools. It needs private AI workflows, custom team training, and GDPR & LGPD-ready governance running in daily operations."
+    />
     <meta name="theme-color" content="#F9F8F6" />
     <link rel="canonical" href="https://xpnd.company/" />
+    <link rel="alternate" hreflang="en" href="https://xpnd.company/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt" />
+    <link rel="alternate" hreflang="x-default" href="https://xpnd.company/" />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
     <meta property="og:site_name" content="XPND" />
-    <meta property="og:title" content="XPND — Assessoria Privada de Inteligência Artificial para Empresas" />
-    <meta property="og:description" content="Menos ferramentas. Mais IA funcionando na rotina da sua empresa de 3 a 30 colaboradores — com dados protegidos, governança e implementação real." />
+    <meta property="og:title" content="XPND — Private AI Infrastructure &amp; Team Training for Companies" />
+    <meta
+      property="og:description"
+      content="Built for 3–30 person companies worldwide and in Brazil: private AI workflows, custom team training, and GDPR & LGPD-ready data isolation with zero jargon."
+    />
     <meta property="og:url" content="https://xpnd.company/" />
     <meta property="og:image" content="https://xpnd.company/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="XPND — Menos ferramentas. Mais IA funcionando na rotina." />
+    <meta property="og:image:alt" content="XPND — Less tool sprawl. More AI running in daily operations." />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="XPND — Assessoria Privada de IA para Empresas" />
-    <meta name="twitter:description" content="Para empresas de 3 a 30 colaboradores. Dados protegidos, governança clara e implementação real sem tecniquês." />
+    <meta name="twitter:title" content="XPND — Private AI Implementation &amp; Team Training" />
+    <meta
+      name="twitter:description"
+      content="Private AI workflows, custom team training, and GDPR & LGPD-ready governance for established teams of 3–30 people."
+    />
     <meta name="twitter:image" content="https://xpnd.company/og-image.png" />
 
     <!-- Structured Data -->
@@ -36,7 +49,7 @@
         "url": "https://xpnd.company/",
         "logo": "https://xpnd.company/assets/xpnd_logo_fluffy_pale_oak_v2_static.png",
         "image": "https://xpnd.company/og-image.png",
-        "description": "Assessoria privada de Inteligência Artificial para empresas de 3 a 30 colaboradores: governança, educação executiva e implementação real.",
+        "description": "Private AI advisory, automated workflows, and custom team training for established businesses worldwide and in Brazil.",
         "email": "contato@xpnd.company",
         "telephone": "+55-47-99124-7390",
         "founder": {
@@ -50,55 +63,18 @@
       }
     </script>
 
-    <!-- Favicon & Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/assets/xpnd_logo_fluffy_pale_oak_v2_static.webp" type="image/webp" fetchpriority="high" />
 
-    <!-- Preload Official Hero Fluffy Logo -->
-    <link rel="preload" as="image" href="/assets/xpnd_logo_fluffy_pale_oak_v2.webp" type="image/webp" fetchpriority="high" />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-      /* Base resets & Apple-inspired rendering */
-      :root {
-        --color-snow: #F9F8F6;
-        --color-carbon: #1A1817;
-        --color-taupe: #8B746B;
-        --color-oak: #D4C0AC;
-      }
-      body {
-        background-color: #F9F8F6;
-        color: #1A1817;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        text-rendering: optimizeLegibility;
-      }
-      ::selection {
-        background: #8B746B;
-        color: #F9F8F6;
-      }
-      /* Custom scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #F9F8F6;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #D4C0AC;
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #8B746B;
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-xpnd-snow text-xpnd-carbon min-h-screen selection:bg-xpnd-taupe selection:text-xpnd-snow">
+  <body class="bg-xpnd-snow text-xpnd-carbon min-h-screen selection:bg-xpnd-espresso selection:text-xpnd-snow">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

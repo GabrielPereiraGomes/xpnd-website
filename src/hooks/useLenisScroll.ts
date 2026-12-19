@@ -42,19 +42,28 @@ export const useLenisScroll = () => {
     // Initial ScrollTrigger calculation refresh
     ScrollTrigger.refresh();
 
-    // Global smooth anchor click handler
+    // Global smooth anchor click handler (only for same-page #hash anchors)
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement)?.closest('a');
       if (!target) return;
 
       const href = target.getAttribute('href');
-      if (href && href.startsWith('#') && href.length > 1) {
-        const targetElement = document.querySelector(href);
+      if (!href) return;
+
+      let hashSelector = '';
+      if (href.startsWith('#') && href.length > 1) {
+        hashSelector = href;
+      } else if (href.includes('#') && href.startsWith(window.location.pathname + '#')) {
+        hashSelector = '#' + href.split('#')[1];
+      }
+
+      if (hashSelector.length > 1) {
+        const targetElement = document.querySelector(hashSelector);
         if (targetElement) {
           e.preventDefault();
           lenis.scrollTo(targetElement as HTMLElement, {
-            offset: -72,
-            duration: prefersReducedMotion ? 0 : 1.15,
+            offset: -80,
+            duration: prefersReducedMotion ? 0 : 1.0,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Apple-like exponential ease
           });
         }

@@ -1,73 +1,71 @@
 /**
- * XPND — Configuração Centralizada de Links, Contatos e Integrações
+ * XPND — Centralized Configuration (Links, Contacts, Routes & Hero Sequence)
  */
 
-const WHATSAPP_NUMBER = '5547991247390';
-const WHATSAPP_DEFAULT_MESSAGE =
-  'Fala time da XPND, quero mais informações sobre a consultoria em IA';
+export type Locale = 'en' | 'pt';
+export type PageView = 'home' | 'not-found';
 
-export const buildWhatsAppUrl = (customMessage?: string) =>
+const WHATSAPP_NUMBER = '5547991247390';
+
+export const WHATSAPP_DEFAULT_MESSAGES: Record<Locale, string> = {
+  en: 'Hi XPND team, I would like information about private AI implementation and team training for my company.',
+  pt: 'Fala time da XPND, quero mais informações sobre implementação de IA e treinamento de equipe para a minha empresa.',
+};
+
+export const buildWhatsAppUrl = (customMessage?: string, locale: Locale = 'en') =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    customMessage || WHATSAPP_DEFAULT_MESSAGE
+    customMessage || WHATSAPP_DEFAULT_MESSAGES[locale]
   )}`;
+
+export const getRouteForPath = (pathname: string): { locale: Locale; view: PageView } => {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  if (normalized === '/' || normalized === '/index.html') {
+    return { locale: 'en', view: 'home' };
+  }
+  if (normalized === '/pt' || normalized === '/pt/index.html') {
+    return { locale: 'pt', view: 'home' };
+  }
+  return {
+    locale: normalized.startsWith('/pt') ? 'pt' : 'en',
+    view: 'not-found',
+  };
+};
+
+export const getLocalizedPath = (locale: Locale) => (locale === 'pt' ? '/pt' : '/');
 
 export const siteConfig = {
   brand: {
     name: 'XPND',
-    fullName: 'XPND',
-    legalName: 'XPND',
     signatureDomain: 'XPND.COMPANY',
     domain: 'xpnd.company',
-    tagline: 'Assessoria Privada de Inteligência Artificial para Empresas',
   },
 
-  // Contatos Oficiais
   contacts: {
     emailGeneral: 'contato@xpnd.company',
     whatsappNumber: WHATSAPP_NUMBER,
-    whatsappDisplay: '(47) 99124-7390',
-    whatsappDefaultMessage: WHATSAPP_DEFAULT_MESSAGE,
-    whatsappUrl: buildWhatsAppUrl(),
+    whatsappDisplay: '+55 (47) 99124-7390',
   },
 
-  // Redes Sociais Ativas
   social: {
     instagram: 'https://instagram.com/xpnd.company',
     youtube: 'https://youtube.com/@xpndcompany',
   },
 
-  // Integração Comercial (Webhook / Endpoint opcional)
   rdStation: {
     conversionIdentifier: 'diagnostico-xpnd-site',
-    webhookUrl: '',
+    webhookUrl: '/api/diagnostic',
     fallbackMailto: 'contato@xpnd.company',
   },
 
-  // Sequência de Palavras da Rotação da Abertura
   heroAnimation: {
-    words: [
-      'AI',
-      'Negócios',
-      'Automações',
-      'Agentes',
-      'Taste',
-      'Growth',
-      'Company',
-    ],
-    finalSignature: 'Company',
+    wordsByLocale: {
+      en: ['AI', 'Business', 'Workflows', 'Agents', 'Taste', 'Growth', 'Company'],
+      pt: ['AI', 'Negócios', 'Automações', 'Agentes', 'Taste', 'Growth', 'Company'],
+    } as Record<Locale, string[]>,
     initialDelay: 0.15,
     durationPerWord: 0.28,
     pauseBetweenWords: 0.16,
   },
-
-  // Navegação Principal do Header (ordem narrativa da página)
-  navLinks: [
-    { label: 'Sistema', href: '#sistema' },
-    { label: 'Método', href: '#metodo' },
-    { label: 'Segurança', href: '#seguranca' },
-    { label: 'Formatos', href: '#formatos' },
-    { label: 'Sobre', href: '#sobre' },
-  ],
 };
 
 export default siteConfig;

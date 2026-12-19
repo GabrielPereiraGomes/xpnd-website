@@ -1,8 +1,11 @@
 {
   "name": "xpnd-website",
-  "compatibility_date": "2024-11-01",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-19",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   }
 }
