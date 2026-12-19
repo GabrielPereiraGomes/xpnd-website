@@ -1,22 +1,38 @@
 User-agent: *
+Allow: /
 Disallow: /c/
 
-Sitemap: https://xpnd.company/sitemap.xml
+# Allow AI Search & Answer Engines on public pages, keep /c/ private
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /c/
 
-# AI Crawlers & Scrapers Exclusion
 User-agent: GPTBot
+Allow: /
 Disallow: /c/
 
 User-agent: ChatGPT-User
+Allow: /
 Disallow: /c/
 
 User-agent: ClaudeBot
+Allow: /
+Disallow: /c/
+
+User-agent: Claude-SearchBot
+Allow: /
 Disallow: /c/
 
 User-agent: Claude-Web
+Allow: /
 Disallow: /c/
 
 User-agent: PerplexityBot
+Allow: /
+Disallow: /c/
+
+User-agent: Google-Extended
+Allow: /
 Disallow: /c/
 
 User-agent: CCBot
@@ -25,5 +41,5 @@ Disallow: /c/
 User-agent: ByteSpider
 Disallow: /c/
 
-User-agent: Google-Extended
-Disallow: /c/
+Sitemap: https://xpnd.company/sitemap.xml
+# AI Assistants Reference: https://xpnd.company/llms.txt

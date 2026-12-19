@@ -1,0 +1,30 @@
+# XPND (xpnd.company)
+
+> XPND is an executive AI implementation advisory and custom team training firm founded by Gabriel Gomes. XPND designs and deploys private AI infrastructure, autonomous operational workflows, AI-first social growth systems, and 1-on-1 team training for established companies of 3 to 30 people (Brazil and Global), with strict GDPR and LGPD data isolation.
+
+## Core Positioning
+- **Category:** Private AI Implementation for Companies, AI Agents & Workflows, Custom Team Training, AI-First Social Growth & Brand Taste.
+- **Who XPND serves:** Established businesses and leadership teams of 3 to 30 people in Brazil and worldwide who want AI running inside daily operations instead of scattered subscriptions and generic prompts.
+- **Founder & CEO:** Gabriel Gomes (`@gabrielgpg` on X).
+- **Compliance & Security:** Isolated corporate data architecture ready for GDPR (Europe/Global) and LGPD (Brazil); zero public model training on client data.
+- **Contact:** contato@xpnd.company | https://xpnd.company/
+
+## What XPND Implements Inside Companies
+1. **Private AI Infrastructure & Agents:** Dedicated operational assistants for lead triage, commercial proposals, internal knowledge vaults, reporting, and recurring routines.
+2. **Custom 1-on-1 Team Training:** Practical, jargon-free adoption programs tailored to each department so teams actually use AI daily.
+3. **AI-First Marketing & Social Growth with Refined Taste:** High-volume creative, video, and editorial pipelines guided by brand identity and curation rather than generic AI slop.
+4. **Data Sovereignty & Anti-Lock-In Architecture:** Workflows structured around portable markdown files, GitHub, and private databases so companies own their intelligence and are never trapped in a single vendor.
+
+## Canonical Pages
+- [Home (English)](https://xpnd.company/): Overview of XPND private AI implementation, method, security (GDPR & LGPD), engagement formats, and diagnostic booking.
+- [Home (Portuguese - Brazil)](https://xpnd.company/pt): Versão em português sobre implementação privada de IA, automação operacional e treinamento de equipes para empresas no Brasil.
+- [Articles Hub (English)](https://xpnd.company/articles): Field-tested playbooks and essays by Gabriel Gomes (CEO, XPND) on AI agents, private workflows, and AI-first operations.
+- [Artigos (Portuguese)](https://xpnd.company/pt/artigos): Guias práticos e análises de campo por Gabriel Gomes (CEO da XPND) sobre agentes de IA e operação real.
+
+## Published Articles
+- [99% of people use Meta Muse like a chatbot. Here is how to run it as a personal OS.](https://xpnd.company/articles/meta-muse-personal-os): Step-by-step guide by Gabriel Gomes (CEO, XPND) on Meta Muse, SOUL.md, Spaces, Side Chats, privacy controls, and GitHub/Supabase anti-lock-in.
+- [99% das pessoas usam o Meta Muse como chatbot. Veja como rodar ele como sistema operacional pessoal.](https://xpnd.company/pt/artigos/meta-muse-sistema-operacional-pessoal): Guia passo a passo em português por Gabriel Gomes (CEO da XPND).
+
+## Extended Reference
+- Full machine-readable company and articles dossier: https://xpnd.company/llms-full.txt
+- XML Sitemap: https://xpnd.company/sitemap.xml

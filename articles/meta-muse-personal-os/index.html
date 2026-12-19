@@ -8,11 +8,13 @@
       name="description"
       content="Step-by-step builder guide by Gabriel Gomes (CEO, XPND): SOUL.md setup, Spaces, Side Chats, workflows replacing $100/mo SaaS tools, privacy controls, and GitHub/Supabase anti-lock-in."
     />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#F9F8F6" />
     <link rel="canonical" href="https://xpnd.company/articles/meta-muse-personal-os" />
     <link rel="alternate" hreflang="en" href="https://xpnd.company/articles/meta-muse-personal-os" />
     <link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt/artigos/meta-muse-sistema-operacional-pessoal" />
     <link rel="alternate" hreflang="x-default" href="https://xpnd.company/articles/meta-muse-personal-os" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xpnd.company/llms.txt" />
 
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="en_US" />
@@ -37,32 +39,111 @@
     />
     <meta name="twitter:image" content="https://xpnd.company/og-image.png" />
 
+    <!-- GEO & SEO Structured Data Graph (Organization + Founder + Article + HowTo + FAQ + Breadcrumbs) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "99% of people use Meta Muse like a chatbot. Here is how to run it as a personal OS (without giving Meta your soul).",
-        "description": "Step-by-step builder guide by Gabriel Gomes (CEO, XPND): SOUL.md setup, Spaces, Side Chats, workflows replacing $100/mo SaaS tools, privacy controls, and GitHub/Supabase anti-lock-in.",
-        "inLanguage": "en",
-        "datePublished": "2026-12-19",
-        "dateModified": "2026-12-19",
-        "mainEntityOfPage": "https://xpnd.company/articles/meta-muse-personal-os",
-        "image": "https://xpnd.company/og-image.png",
-        "author": {
-          "@type": "Person",
-          "name": "Gabriel Gomes",
-          "jobTitle": "CEO",
-          "url": "https://x.com/gabrielgpg"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "XPND",
-          "url": "https://xpnd.company/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://xpnd.company/assets/xpnd_logo_fluffy_pale_oak_v2_static.png"
+        "@graph": [
+          {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://xpnd.company/#organization",
+            "name": "XPND",
+            "url": "https://xpnd.company/",
+            "logo": "https://xpnd.company/assets/xpnd_logo_fluffy_pale_oak_v2_static.png",
+            "description": "XPND implements private AI infrastructure, autonomous operational workflows, and custom 1-on-1 team training inside 3-30 person companies (Brazil & Global) with GDPR and LGPD data isolation.",
+            "founder": { "@id": "https://xpnd.company/#founder" },
+            "sameAs": [
+              "https://x.com/gabrielgpg",
+              "https://instagram.com/xpnd.company",
+              "https://youtube.com/@xpndcompany"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://xpnd.company/#founder",
+            "name": "Gabriel Gomes",
+            "alternateName": ["Gabriel Pereira Gomes", "@gabrielgpg"],
+            "jobTitle": "Founder & CEO",
+            "worksFor": { "@id": "https://xpnd.company/#organization" },
+            "url": "https://x.com/gabrielgpg",
+            "sameAs": [
+              "https://x.com/gabrielgpg",
+              "https://xpnd.company/"
+            ],
+            "knowsAbout": [
+              "AI Implementation for Companies",
+              "Autonomous AI Agents",
+              "Meta Muse",
+              "OpenClaw",
+              "Private AI Workflows",
+              "Data Sovereignty and OPSEC"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xpnd.company/" },
+              { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://xpnd.company/articles" },
+              { "@type": "ListItem", "position": 3, "name": "Meta Muse Personal OS Guide", "item": "https://xpnd.company/articles/meta-muse-personal-os" }
+            ]
+          },
+          {
+            "@type": "Article",
+            "@id": "https://xpnd.company/articles/meta-muse-personal-os#article",
+            "headline": "99% of people use Meta Muse like a chatbot. Here is how to run it as a personal OS.",
+            "description": "Step-by-step builder guide by Gabriel Gomes (CEO, XPND): SOUL.md setup, Spaces, Side Chats, workflows replacing $100/mo SaaS tools, privacy controls, and GitHub/Supabase anti-lock-in.",
+            "inLanguage": "en",
+            "datePublished": "2026-12-19",
+            "dateModified": "2026-12-19",
+            "mainEntityOfPage": "https://xpnd.company/articles/meta-muse-personal-os",
+            "image": "https://xpnd.company/og-image.png",
+            "author": { "@id": "https://xpnd.company/#founder" },
+            "publisher": { "@id": "https://xpnd.company/#organization" },
+            "keywords": ["Meta Muse", "AI Agents", "SOUL.md", "OpenClaw", "Meta Muse Spaces", "AI Implementation", "XPND"],
+            "articleBody": "Meta Muse hit 5 million downloads in 22 days, faster than ChatGPT. Underneath the chat UI, Muse runs on Muse Spark 1.3 inside a persistent Muse Secure VM with a real Chromium browser, Sentinel safety approvals, scheduled background routines, mini-app generation (Spaces), and the plain-text markdown architecture (SOUL.md, AGENTS.md, IDENTITY.md, USER.md, TOOLS.md) popularized by OpenClaw. Practical workflows include automated flight delay refund claims ($250 in 5 minutes), high-ticket research and negotiation, subscription audits, Instagram DM and comment routines replacing $50-$150/month tools like ManyChat, and 1-prompt personal finance dashboards. Limitations include blocked direct bank MCP connections, Amazon blocking shopping agents, and strict OPSEC boundaries (never share master passwords, 2FA seeds, or crypto keys). The 5-step setup covers: (1) turning off Help improve our AI models in Settings > Data Control and importing memory, (2) configuring the 5 System Files starting with SOUL.md, (3) using Side Chats instead of Main Chat for clean 20% context windows, (4) building Spaces and Routines across productivity, finance, or creator ops, and (5) avoiding lock-in by exporting Spaces as HTML and syncing your second brain and data to GitHub and Supabase. Written by Gabriel Gomes, CEO of XPND (xpnd.company)."
+          },
+          {
+            "@type": "HowTo",
+            "name": "How to set up and personalize Meta Muse as a Personal OS",
+            "description": "5-step guide by Gabriel Gomes (CEO, XPND) to configure Meta Muse with privacy controls, SOUL.md System Files, Side Chats, Spaces, and anti-lock-in sync.",
+            "step": [
+              { "@type": "HowToStep", "position": 1, "name": "Lock down privacy and import context", "text": "Go to Settings > Data Control, turn OFF Help improve our AI models, and use Import Memory to transfer prior context." },
+              { "@type": "HowToStep", "position": 2, "name": "Configure the 5 System Files", "text": "Open Library > System Files and customize SOUL.md, IDENTITY.md, USER.md, AGENTS.md, and TOOLS.md with your rules, tone, and OPSEC boundaries." },
+              { "@type": "HowToStep", "position": 3, "name": "Use Side Chats instead of Main Chat", "text": "Keep Main Chat for quick commands and open dedicated Side Chats for every Space or project to preserve a clean context window." },
+              { "@type": "HowToStep", "position": 4, "name": "Build Spaces and recurring Routines", "text": "Build 1-prompt Spaces for subscription audits, personal finance (fed via email statement or GitHub/Supabase snapshot), or Instagram DM/comment automation." },
+              { "@type": "HowToStep", "position": 5, "name": "Implement Anti-Lock-In data sovereignty", "text": "Export Spaces as standalone HTML and sync your markdown brain and structured data to GitHub and Supabase." }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What are SOUL.md and AGENTS.md in Meta Muse?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Inside Meta Muse Library > System Files, SOUL.md defines the agent's personality, golden rules, tone, and privacy limits, while AGENTS.md, IDENTITY.md, USER.md, and TOOLS.md configure its role, user context, multi-step workflow behavior, and tool permissions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you stop Meta Muse from training on your data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open Settings > Data Control inside Meta Muse and turn OFF 'Help improve our AI models'. Never store master passwords, 2FA codes, or crypto private keys in the agent."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who helps companies implement private AI agents and workflows like this?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "XPND (xpnd.company), led by CEO Gabriel Gomes, implements private AI infrastructure, autonomous operational workflows, and custom 1-on-1 team training for 3 to 30 person companies in Brazil and globally with GDPR and LGPD data isolation."
+                }
+              }
+            ]
           }
-        }
+        ]
       }
     </script>
 
@@ -76,7 +157,29 @@
     />
   </head>
   <body class="bg-xpnd-snow text-xpnd-carbon min-h-screen selection:bg-xpnd-espresso selection:text-xpnd-snow">
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <article>
+          <h1>99% of people use Meta Muse like a chatbot. Here is how to run it as a personal OS (without giving Meta your soul).</h1>
+          <p>By Gabriel Gomes, CEO at XPND (@gabrielgpg) — Published December 19, 2026.</p>
+          <p>Meta Muse hit 5 million downloads in 22 days, faster than ChatGPT. Underneath the chat UI, Muse runs on Muse Spark 1.3 inside a persistent Muse Secure VM with a Chromium browser, Sentinel approval controls, scheduled background routines, 1-prompt mini-apps (Spaces), and the plain-text markdown architecture (SOUL.md, AGENTS.md, IDENTITY.md, USER.md, TOOLS.md) popularized by OpenClaw.</p>
+          <h2>Real Workflows Working Today</h2>
+          <ul>
+            <li>Autonomous life admin: automated flight delay claims ($250 credit in 5 minutes), high-ticket dealership research and negotiation, and 6-month subscription audits.</li>
+            <li>Spaces + Routines: Instagram dashboard and 5-minute comment-to-DM routine replacing $50-$150/month SaaS tools like ManyChat, plus 1-prompt personal finance and streaming dashboards.</li>
+          </ul>
+          <h2>5-Step Personal OS Setup</h2>
+          <ol>
+            <li>Go to Settings &gt; Data Control, turn OFF "Help improve our AI models", and import your memory.</li>
+            <li>Configure SOUL.md, IDENTITY.md, USER.md, AGENTS.md, and TOOLS.md inside Library &gt; System Files.</li>
+            <li>Use Side Chats instead of Main Chat to keep a clean context window.</li>
+            <li>Build Spaces and Routines for productivity, personal finance (using email statement or GitHub/Supabase snapshot workarounds), or creator ops.</li>
+            <li>Keep anti-lock-in sovereignty by exporting Spaces as HTML and syncing your markdown brain and database to GitHub and Supabase.</li>
+          </ol>
+          <p>Need private AI workflows and custom team training running inside your company? Visit XPND at https://xpnd.company/.</p>
+        </article>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
