@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Locale, PageView, getLocalizedPath } from '../site.config';
+import { getArticleBySlug, getArticlesBasePath, getArticleUrlPath } from '../data/articles';
 import { SiteDictionary } from '../i18n/types';
 import { getLenis } from '../hooks/useLenisScroll';
 import { BrazilFlagIcon, HeaderLogoMark, HeaderLogoVariant } from './BrandMark';
@@ -8,6 +9,7 @@ import { BrazilFlagIcon, HeaderLogoMark, HeaderLogoVariant } from './BrandMark';
 interface HeaderProps {
   locale: Locale;
   view: PageView;
+  slug?: string;
   copy: SiteDictionary['nav'];
   contactAnchor: string;
   onNavigate: (path: string, hash?: string) => void;
@@ -17,6 +19,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   locale,
   view,
+  slug,
   copy,
   contactAnchor,
   onNavigate,
@@ -24,7 +27,12 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState<string>(() => copy.links[0]?.href || '#system');
+  const [activeHref, setActiveHref] = useState<string>(() => {
+    if (view === 'articles' || view === 'article') {
+      return copy.links.find((l) => l.type === 'route')?.href || copy.links[0]?.href || '#system';
+    }
+    return copy.links[0]?.href || '#system';
+  });
   const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
     left: 0,
     width: 0,
@@ -48,6 +56,17 @@ export const Header: React.FC<HeaderProps> = ({
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
+
+  // Keep active pill synced on route views (e.g., Articles)
+  useEffect(() => {
+    if (view === 'articles' || view === 'article') {
+      const routeLink = copy.links.find((l) => l.type === 'route');
+      if (routeLink) setActiveHref(routeLink.href);
+    } else if (view === 'home') {
+      const firstAnchor = copy.links.find((l) => l.type !== 'route');
+      if (firstAnchor) setActiveHref(firstAnchor.href);
+    }
+  }, [view, locale, copy.links]);
 
   // ScrollSpy for home page anchors
   useEffect(() => {
@@ -144,6 +163,19 @@ export const Header: React.FC<HeaderProps> = ({
 
   const handleSwitchLocale = (targetLocale: Locale) => {
     setMobileMenuOpen(false);
+    if (view === 'articles') {
+      onNavigate(getArticlesBasePath(targetLocale));
+      return;
+    }
+    if (view === 'article' && slug) {
+      const currentEntry = getArticleBySlug(locale, slug);
+      if (currentEntry) {
+        onNavigate(getArticleUrlPath(targetLocale, currentEntry));
+        return;
+      }
+      onNavigate(getArticlesBasePath(targetLocale));
+      return;
+    }
     onNavigate(getLocalizedPath(targetLocale));
   };
 

@@ -13,6 +13,7 @@ export const ptDictionary: SiteDictionary = {
       { label: 'Segurança', href: '#seguranca', type: 'anchor' },
       { label: 'Formatos', href: '#formatos', type: 'anchor' },
       { label: 'Sobre', href: '#sobre', type: 'anchor' },
+      { label: 'Artigos', href: '/pt/artigos', type: 'route' },
     ],
     ctaLabel: 'Agendar diagnóstico',
     ctaMobileLabel: 'Agendar sessão de 45 min',

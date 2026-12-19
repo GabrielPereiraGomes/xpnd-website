@@ -1,6 +1,8 @@
 User-agent: *
 Disallow: /c/
 
+Sitemap: https://xpnd.company/sitemap.xml
+
 # AI Crawlers & Scrapers Exclusion
 User-agent: GPTBot
 Disallow: /c/

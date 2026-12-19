@@ -10,10 +10,13 @@ import AboutSection from './components/AboutSection';
 import FaqSection from './components/FaqSection';
 import FinalCtaSection from './components/FinalCtaSection';
 import NotFoundView from './components/NotFoundView';
+import ArticlesListView from './components/ArticlesListView';
+import ArticleDetailView from './components/ArticleDetailView';
 import Footer from './components/Footer';
 import { HeaderLogoVariant } from './components/BrandMark';
 import { useLenisScroll, getLenis } from './hooks/useLenisScroll';
-import { getRouteForPath, Locale, PageView } from './site.config';
+import { getRouteForPath, RouteState } from './site.config';
+import { getArticleBySlug } from './data/articles';
 import { enDictionary } from './i18n/en';
 import { ptDictionary } from './i18n/pt';
 
@@ -27,7 +30,7 @@ const resolveLogoVariant = (): HeaderLogoVariant => {
 };
 
 export const App: React.FC = () => {
-  const [route, setRoute] = useState<{ locale: Locale; view: PageView }>(() =>
+  const [route, setRoute] = useState<RouteState>(() =>
     getRouteForPath(typeof window !== 'undefined' ? window.location.pathname : '/')
   );
   const [logoVariant] = useState<HeaderLogoVariant>(() => resolveLogoVariant());
@@ -38,12 +41,33 @@ export const App: React.FC = () => {
   const contactAnchor = `#${dict.contact.sectionId}`;
   const systemAnchor = `#${dict.showcase.sectionId}`;
 
+  const activeArticle =
+    route.view === 'article' && route.slug
+      ? getArticleBySlug(route.locale, route.slug)
+      : undefined;
+
   // Keep <html lang>, <title>, and <meta name="description"> synchronized on client navigation
   useEffect(() => {
     document.documentElement.lang = route.locale === 'pt' ? 'pt-BR' : 'en';
 
-    const title = route.view === 'not-found' ? `404 — XPND` : dict.meta.title;
-    const description = dict.meta.description;
+    let title = dict.meta.title;
+    let description = dict.meta.description;
+
+    if (route.view === 'articles') {
+      title =
+        route.locale === 'pt'
+          ? 'Artigos — Análises Práticas sobre Agentes de IA e Operação | XPND'
+          : 'Articles — Practical Breakdowns on AI Agents & Operations | XPND';
+      description =
+        route.locale === 'pt'
+          ? 'Guias práticos e análises de campo por Gabriel Gomes (CEO da XPND) sobre agentes de IA, fluxos privados, automação e soberania de dados.'
+          : 'Field-tested playbooks and breakdowns by Gabriel Gomes (CEO, XPND) on AI agents, private workflows, automation, and data sovereignty.';
+    } else if (route.view === 'article' && activeArticle) {
+      title = activeArticle[route.locale].seoTitle;
+      description = activeArticle[route.locale].seoDescription;
+    } else if (route.view === 'not-found' || (route.view === 'article' && !activeArticle)) {
+      title = `404 — XPND`;
+    }
 
     document.title = title;
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -56,7 +80,7 @@ export const App: React.FC = () => {
     }, 120);
 
     return () => window.clearTimeout(timer);
-  }, [route.locale, route.view, dict.meta]);
+  }, [route.locale, route.view, activeArticle, dict.meta]);
 
   // Browser Back/Forward support
   useEffect(() => {
@@ -129,6 +153,7 @@ export const App: React.FC = () => {
       <Header
         locale={route.locale}
         view={route.view}
+        slug={route.slug}
         copy={dict.nav}
         contactAnchor={contactAnchor}
         onNavigate={handleNavigate}
@@ -158,7 +183,19 @@ export const App: React.FC = () => {
           </>
         )}
 
-        {route.view === 'not-found' && (
+        {route.view === 'articles' && (
+          <ArticlesListView locale={route.locale} onNavigate={handleNavigate} />
+        )}
+
+        {route.view === 'article' && activeArticle && (
+          <ArticleDetailView
+            locale={route.locale}
+            article={activeArticle}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {(route.view === 'not-found' || (route.view === 'article' && !activeArticle)) && (
           <NotFoundView
             copy={dict.notFound}
             onNavigate={handleNavigate}

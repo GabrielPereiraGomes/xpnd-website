@@ -15,6 +15,13 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         pt: resolve(__dirname, 'pt/index.html'),
+        articles: resolve(__dirname, 'articles/index.html'),
+        articleMetaMuseEn: resolve(__dirname, 'articles/meta-muse-personal-os/index.html'),
+        ptArtigos: resolve(__dirname, 'pt/artigos/index.html'),
+        articleMetaMusePt: resolve(
+          __dirname,
+          'pt/artigos/meta-muse-sistema-operacional-pessoal/index.html'
+        ),
         notFound: resolve(__dirname, '404.html'),
       },
       output: {

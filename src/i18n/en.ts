@@ -13,6 +13,7 @@ export const enDictionary: SiteDictionary = {
       { label: 'Security', href: '#security', type: 'anchor' },
       { label: 'Formats', href: '#formats', type: 'anchor' },
       { label: 'About', href: '#about', type: 'anchor' },
+      { label: 'Articles', href: '/articles', type: 'route' },
     ],
     ctaLabel: 'Book diagnostic',
     ctaMobileLabel: 'Book 45-min diagnostic',
