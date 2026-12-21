@@ -5,7 +5,7 @@ export interface NavLinkItem {
 }
 
 export interface DemoTab {
-  key: 'triage' | 'proposals' | 'vault';
+  key: 'ratio' | 'orchestrator' | 'stack';
   label: string;
   title: string;
   status: string;
@@ -37,6 +37,17 @@ export interface MethodStep {
   phase: string;
   desc: string;
   output: string;
+}
+
+export interface FormatTrack {
+  id: string;
+  num: string;
+  tag: string;
+  title: string;
+  desc: string;
+  items: string[];
+  cta: string;
+  featured?: boolean;
 }
 
 export interface SecurityModeData {
@@ -75,14 +86,13 @@ export interface SiteDictionary {
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
-    proofs: [string, string];
+    proofLine: string;
     workspaceTitle: string;
     tabsAriaLabel: string;
     liveModeLabel: string;
     pausedModeLabel: string;
     pauseActionLabel: string;
     resumeActionLabel: string;
-    noCodeNote: string;
     tabs: DemoTab[];
   };
   showcase: {
@@ -104,12 +114,16 @@ export interface SiteDictionary {
     stepPrefix: string;
     deliverableLabel: string;
     steps: MethodStep[];
+    curveTabLabel: string;
+    traitsTabLabel: string;
     curveEyebrow: string;
     curveStat: string;
     curveCaption: string;
     curveSummary: string;
     bars: { label: string; heightPct: number; highlight?: boolean; caption: string }[];
-    metrics: [{ value: string; label: string }, { value: string; label: string }];
+    traitsEyebrow: string;
+    traits: { num: string; name: string; focus: string }[];
+    equationNote: string;
     principles: { title: string; desc: string }[];
   };
   security: {
@@ -130,26 +144,7 @@ export interface SiteDictionary {
     headingLead: string;
     headingAccent: string;
     subtitle: string;
-    sprint: {
-      tag: string;
-      cycle: string;
-      status: string;
-      title: string;
-      desc: string;
-      scopeLabel: string;
-      items: string[];
-      cta: string;
-    };
-    transformation: {
-      tag: string;
-      cycle: string;
-      status: string;
-      title: string;
-      desc: string;
-      scopeLabel: string;
-      items: string[];
-      cta: string;
-    };
+    tracks: FormatTrack[];
   };
   about: {
     sectionId: string;

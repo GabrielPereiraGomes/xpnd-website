@@ -101,7 +101,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ copy }) => {
                     aria-labelledby={triggerId}
                     className="mt-3.5 pr-12 font-body text-sm sm:text-base leading-relaxed text-[#1A1817]/80"
                   >
-                    <p className="max-w-[68ch]">{faq.a}</p>
+                    <p className="max-w-[58ch]">{faq.a}</p>
                   </div>
                 )}
               </div>

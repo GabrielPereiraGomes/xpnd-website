@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { CheckCircle2, AlertTriangle, ArrowUpRight } from 'lucide-react';
+import { CheckCircle2, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SiteDictionary } from '../i18n/types';
@@ -98,7 +98,7 @@ export const StickyShowcaseSection: React.FC<StickyShowcaseSectionProps> = ({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => handleSelectModule(idx)}
-                    className={`editorial-press rounded-full px-3.5 py-2 font-sans text-xs font-semibold transition-[background-color,color] duration-200 min-h-[36px] ${
+                    className={`editorial-press rounded-full px-3.5 py-2 font-sans text-xs font-semibold whitespace-nowrap transition-[background-color,color] duration-200 min-h-[36px] ${
                       isSelected
                         ? 'bg-[#1A1817] text-[#F9F8F6] shadow-subtle'
                         : 'text-[#5C5A58] hover:text-[#1A1817]'
@@ -143,21 +143,20 @@ export const StickyShowcaseSection: React.FC<StickyShowcaseSectionProps> = ({
               </ul>
             </div>
 
-            {/* Right Dark Surface (Flattened rows separated by hairlines, zero card-in-card nesting) */}
+            {/* Right Dark Surface (Flattened rows separated by hairlines, zero pill soup) */}
             <div className="lg:col-span-6 xpnd-window rounded-[24px] p-6 sm:p-8 text-[#F9F8F6]">
               <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-5 border-b border-white/[0.10]">
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#D4C0AC]" aria-hidden="true" />
-                  <span className="font-sans text-xs font-medium text-[#D6D1CA]">{active.surfaceTitle}</span>
+                  <span className="h-2 w-2 rounded-full bg-[#D4C0AC]" aria-hidden="true" />
+                  <span className="font-mono text-xs text-[#D6D1CA]">{active.surfaceTitle}</span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D4C0AC]/15 border border-[#D4C0AC]/30 px-3 py-1 font-sans text-xs font-semibold text-[#E5D4C0] whitespace-nowrap">
-                  {activeIdx === 0 && <AlertTriangle size={12} />}
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#E5D4C0] whitespace-nowrap">
                   {active.surfaceBadge}
                 </span>
               </div>
 
               <div className="mb-5">
-                <div className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight mb-1.5">
+                <div className="font-sans text-lg sm:text-2xl font-bold text-white tracking-tight mb-1.5">
                   {active.surfaceHeadline}
                 </div>
                 <p className="font-body text-sm text-[#C4BEB7]">
@@ -173,12 +172,12 @@ export const StickyShowcaseSection: React.FC<StickyShowcaseSectionProps> = ({
                   >
                     <span className="font-body text-sm text-[#F9F8F6]/90">{row.left}</span>
                     <span
-                      className={`shrink-0 rounded-full px-3 py-1 font-sans text-xs font-semibold ${
+                      className={`shrink-0 font-mono text-xs font-semibold whitespace-nowrap ${
                         row.tone === 'ok'
-                          ? 'bg-[#3F6A58]/35 text-[#A7EBC9] border border-[#7CC9A8]/35'
+                          ? 'text-[#A7EBC9]'
                           : row.tone === 'accent'
-                            ? 'bg-[#D4C0AC]/20 text-[#E5D4C0] border border-[#D4C0AC]/40'
-                            : 'bg-white/10 text-[#E5E2DD] border border-white/20'
+                            ? 'text-[#E5D4C0]'
+                            : 'text-[#C4BEB7]'
                       }`}
                     >
                       {row.right}

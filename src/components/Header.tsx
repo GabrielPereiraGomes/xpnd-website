@@ -185,7 +185,7 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="fixed top-0 left-0 right-0 z-50">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#1A1817] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#F9F8F6]"
+        className="fixed left-4 -top-20 z-[60] rounded-full bg-[#1A1817] px-4 py-2 text-xs font-semibold text-[#F9F8F6] transition-transform duration-150 focus:translate-y-[92px]"
       >
         {copy.skipToContent}
       </a>

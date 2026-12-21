@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Shield, KeyRound, HardDrive, FileCheck, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { KeyRound, HardDrive, FileCheck } from 'lucide-react';
 import { SiteDictionary } from '../i18n/types';
 
 interface SecuritySectionProps {
@@ -19,14 +19,13 @@ export const SecuritySection: React.FC<SecuritySectionProps> = ({ copy }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-12">
             {/* Left Copy */}
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.07] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#E5D4C0] uppercase tracking-wider mb-5">
-                <Shield size={14} className="text-[#E5D4C0]" />
-                <span>{copy.badge}</span>
-              </div>
+              <span className="block font-mono text-xs font-semibold text-[#E5D4C0] uppercase tracking-wider mb-3">
+                {copy.badge}
+              </span>
 
               <h2 className="font-sans text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-tight text-white mb-4">
                 {copy.headingLead}{' '}
-                <span className="text-[#E5D4C0] font-serif italic font-medium">
+                <span className="text-[#E5D4C0] font-serif italic font-normal">
                   {copy.headingAccent}
                 </span>
               </h2>
@@ -70,21 +69,18 @@ export const SecuritySection: React.FC<SecuritySectionProps> = ({ copy }) => {
               </div>
             </div>
 
-            {/* Right Flattened Audit Surface (No nested bordered sub-cards) */}
+            {/* Right Flattened Audit Surface (Clean monospace labels, zero badge pills) */}
             <div className="lg:col-span-6 lg:border-l lg:border-white/[0.10] lg:pl-10">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/[0.10]">
                 <h3 className="font-sans text-lg font-bold text-white">
                   {active.label}
                 </h3>
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold ${
-                    mode === 'xpnd'
-                      ? 'bg-[#3F6A58]/35 text-[#A7EBC9] border border-[#7CC9A8]/35'
-                      : 'bg-[#D4C0AC]/20 text-[#E5D4C0] border border-[#D4C0AC]/35'
+                  className={`font-mono text-xs font-semibold uppercase tracking-wider ${
+                    mode === 'xpnd' ? 'text-[#A7EBC9]' : 'text-[#E5D4C0]'
                   }`}
                 >
-                  {mode === 'xpnd' ? <CheckCircle2 size={13} /> : <ShieldAlert size={13} />}
-                  <span>{active.badge}</span>
+                  {active.badge}
                 </span>
               </div>
 
