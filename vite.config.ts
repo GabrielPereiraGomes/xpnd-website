@@ -16,9 +16,11 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         pt: resolve(__dirname, 'pt/index.html'),
         articles: resolve(__dirname, 'articles/index.html'),
+        articleGoodTasteEn: resolve(__dirname, 'articles/2027-is-good-taste/index.html'),
         articleFutureOfJobsEn: resolve(__dirname, 'articles/future-of-jobs-2027/index.html'),
         articleMetaMuseEn: resolve(__dirname, 'articles/meta-muse-personal-os/index.html'),
         ptArtigos: resolve(__dirname, 'pt/artigos/index.html'),
+        articleGoodTastePt: resolve(__dirname, 'pt/artigos/2027-e-bom-gosto/index.html'),
         articleFutureOfJobsPt: resolve(
           __dirname,
           'pt/artigos/futuro-do-trabalho-2027/index.html'

@@ -56,6 +56,336 @@ export interface ArticleEntry {
 
 export const ARTICLES: ArticleEntry[] = [
   {
+    id: '2027-is-good-taste',
+    publishedIso: '2026-12-21',
+    author: {
+      name: 'Gabriel Gomes',
+      roleByLocale: {
+        en: 'CEO, XPND',
+        pt: 'CEO, XPND',
+      },
+      handle: '@gabrielgpg',
+      xUrl: 'https://x.com/gabrielgpg',
+      avatar: '/assets/gabriel-ceo.jpg',
+    },
+    en: {
+      slug: '2027-is-good-taste',
+      title: "The 2026 Word of the Year was Slopaganda. I'm calling 2027's right now: Good Taste.",
+      titleLead: 'The 2026 Word of the Year was Slopaganda.',
+      titleAccent: "I'm calling 2027's right now: Good Taste.",
+      seoTitle: "The 2026 Word of the Year was Slopaganda. 2027 Is Good Taste | XPND",
+      seoDescription:
+        '2026 AI slop saturation data (Oxford, Pangram, Harris Poll, Kapwing, YouTube, X), neuroscience of training Good Taste (Harvard, UPenn, Max Planck), and the 20/70/10 execution rule.',
+      excerpt:
+        'Oxford named Slopaganda the 2026 Word of the Year (+1,300%). Mass-produced AI content just hit a brick wall. Here is the data, the neuroscience of training taste, and the 20/70/10 rule.',
+      category: 'Brand Taste & AI-First Ops',
+      readTime: '7 min read',
+      publishedLabel: 'Dec 21, 2026',
+      tags: ['Good Taste', 'Slopaganda', 'AI Content', 'Neuroaesthetics', 'XPND'],
+      leadQuote:
+        'When anyone can generate 100 thumbnails, 50 carousels, and 30 threads before lunch, restraint becomes the rarest signal on the timeline.',
+      blocks: [
+        {
+          type: 'image',
+          src: '/assets/articles/capa-good-taste-2027.jpg',
+          alt: 'Editorial Cover: 2027 Is Good Taste',
+        },
+        {
+          type: 'p',
+          text: "Look at Oxford's last three Words of the Year in sequence: 2024 Brain rot, 2025 Rage bait, 2026 Slopaganda. That three-year timeline tells the entire story of modern social media.",
+        },
+        {
+          type: 'p',
+          text: 'Oxford University Press officially defined slopaganda as "low-quality propaganda produced using generative artificial intelligence and widely distributed online, in particular via social media." Usage of the term surged 1,300% in a single year. Mass-produced, copy-paste AI content is hitting a brick wall.',
+        },
+        {
+          type: 'h2',
+          id: 'numbers-behind-saturation',
+          text: '1. The numbers behind the saturation (2026 data)',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-01-slop-saturation-2026.jpg',
+          alt: 'Exhibit 01: Feeds are saturated. Audiences tuned out.',
+          caption: 'Exhibit 01: 2026 AI saturation and consumer fatigue data.',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'Feeds are flooded with synthetic text:',
+              text: '2026 scans of over one million social posts (Pangram) found 25% to over 50% of long-form posts across X, LinkedIn, Threads, and Facebook are AI-written or AI-assisted, with LinkedIn peaking at 78% in September 2026.',
+            },
+            {
+              bold: 'Short-form video is drowning in junk:',
+              text: 'A Kapwing study of 15,000 trending YouTube Shorts found roughly 21% served to new users are mass-produced AI slop.',
+            },
+            {
+              bold: 'Platforms are pulling the plug:',
+              text: 'YouTube enforced its updated Inauthentic Content Policy and wiped 16 major AI slop channels (4.7 billion views, 35 million subscribers, ~$9.8M annual revenue). Starting Dec 1, 2026, X aggressively paused payouts for non-original aggregation and recycled noise.',
+            },
+            {
+              bold: 'Audiences are completely fatigued:',
+              text: 'A June 2026 Harris Poll found 78% of consumers say obvious AI makes ads feel less authentic and 63% are less likely to buy. TRG Datacenters showed consumer excitement about AI fell from 50% down to 19% in two years.',
+            },
+          ],
+        },
+        {
+          type: 'h2',
+          id: 'fatal-mistake',
+          text: '2. The fatal mistake brands and creators are making right now',
+        },
+        {
+          type: 'p',
+          text: 'Most companies saw a viral format, cloned the editing style, plugged generic prompts into Claude, Gemini, or ChatGPT, and hit publish at 10x volume. The result is the average of the internet. Your audience scrolls past it in half a second because their brain immediately tags it as slopaganda.',
+        },
+        {
+          type: 'h2',
+          id: 'what-good-taste-means',
+          text: '3. What "Good Taste" actually means',
+        },
+        {
+          type: 'p',
+          text: 'Taste is a filtering system built from real-world references, lived friction, and restraint. Look at a 1979 air-cooled Porsche 911, a classic Defender 90, or a 90s Ralph Lauren archive, or Stripe and Linear in software. They endure because every material, proportion, and omission was intentional.',
+        },
+        {
+          type: 'h2',
+          id: 'science-of-good-taste',
+          text: '4. The science of Good Taste: are you born with it, or can it be trained?',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-03-science-of-taste.jpg',
+          alt: 'Research Exhibit: Good taste is not genetic. It is trained.',
+          caption: 'Research Exhibit: Empirical aesthetics and neuroscience findings on training taste.',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'Environment beats DNA (Harvard / MGH / Wellesley, Current Biology):',
+              text: 'Dr. Laura Germine studied 547 identical and 214 fraternal twin pairs. Even identical twins raised in the same home had sharply different visual tastes. Personal taste is built through unique exposure and references.',
+            },
+            {
+              bold: 'Knowledge rewires valuation (University of Pennsylvania, Penn Center for Neuroaesthetics):',
+              text: "Dr. Anjan Chatterjee's Aesthetic Triad shows Meaning-Knowledge networks actively modulate Emotion-Valuation. Training visual vocabulary literally changes what feels sharp versus cheap.",
+            },
+            {
+              bold: 'Expertise rewires perception (University of Vienna & Max Planck Institute):',
+              text: 'fMRI studies led by Dr. Helmut Leder (VIMAP) show trained eyes use perceptual chunking like chess masters, spotting the 5% structural flaw novices cannot name.',
+            },
+          ],
+        },
+        {
+          type: 'callout',
+          label: 'Cognitive science conclusion',
+          text: 'Nature gives you the hardware. Deliberate training writes the software. Good taste is built through curated exposure, analytical deconstruction, and tight critique loops.',
+        },
+        {
+          type: 'h2',
+          id: 'the-2027-equation',
+          text: '5. The 2027 equation: AI is a multiplier, not a taste engine',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-02-taste-equation-2027.jpg',
+          alt: 'Exhibit 02: AI is a multiplier, not a taste engine.',
+          caption: 'Exhibit 02: The Slopaganda Trap vs. The 2027 Edge.',
+        },
+        {
+          type: 'p',
+          text: 'Zero taste x 100x AI volume = 100x faster flop. Refined taste + clear identity x 10x AI leverage = unfair advantage. Even Adobe December 2026 research across 850 small businesses confirmed brand voice and taste are now the #1 competitive moat.',
+        },
+        {
+          type: 'h2',
+          id: 'xpnd-step-by-step',
+          text: '6. How to train Good Taste + AI-first execution (the 20 / 70 / 10 rule)',
+        },
+        {
+          type: 'ordered',
+          items: [
+            {
+              bold: 'Identity & Anti-Pattern Lock:',
+              text: 'Lock your visual grammar, tone of voice, timeless references, and explicit anti-patterns before scaling volume.',
+            },
+            {
+              bold: 'Deconstruction Over Gut Reaction:',
+              text: 'Train your team to name why a hook, typography pairing, pacing cut, or screen works or feels cheap.',
+            },
+            {
+              bold: 'Tight Critique Loops:',
+              text: 'Review outputs side-by-side against high-bar references and cut the 5% generic AI residue every cycle.',
+            },
+            {
+              bold: 'Encode Taste Into Your AI Stack (20 / 70 / 10 Rule):',
+              text: '20% human direction (positioning, taste, exact input), 70% AI execution (speed, drafts, variations), and 10% human final review. Most teams run 0% / 100% / 0% and wonder why nobody stops scrolling.',
+            },
+          ],
+        },
+      ],
+      closingQuestion:
+        'What is the most obvious sign of "slopaganda" that makes you instantly scroll past a brand or creator today?',
+    },
+    pt: {
+      slug: '2027-e-bom-gosto',
+      title: 'A palavra do ano de 2026 foi Slopaganda. Estou decretando a de 2027 agora: Good Taste.',
+      titleLead: 'A palavra do ano de 2026 foi Slopaganda.',
+      titleAccent: 'Estou decretando a de 2027 agora: Good Taste.',
+      seoTitle: 'A palavra do ano de 2026 foi Slopaganda. 2027 será Good Taste | XPND',
+      seoDescription:
+        'Dados de saturação de AI slop em 2026 (Oxford, Pangram, Harris Poll, Kapwing, YouTube, X), neurociência do Bom Gosto (Harvard, UPenn, Max Planck) e a regra 20/70/10.',
+      excerpt:
+        'Oxford elegeu Slopaganda a Palavra do Ano de 2026 (+1.300%). Conteúdo genérico de IA bateu no muro. Veja os dados, a ciência de treinar bom gosto e a regra 20/70/10.',
+      category: 'Bom Gosto & Operações AI-First',
+      readTime: '7 min de leitura',
+      publishedLabel: '21 dez, 2026',
+      tags: ['Good Taste', 'Slopaganda', 'Conteúdo IA', 'Neuroestética', 'XPND'],
+      leadQuote:
+        'Quando qualquer pessoa gera 100 thumbnails, 50 carrosséis e 30 threads antes do almoço, contenção vira o sinal mais raro da timeline.',
+      blocks: [
+        {
+          type: 'image',
+          src: '/assets/articles/capa-good-taste-2027-PT.jpg',
+          alt: 'Capa Editorial: 2027 é Good Taste',
+        },
+        {
+          type: 'p',
+          text: 'Olhe para as últimas três Palavras do Ano de Oxford em sequência: 2024 Brain rot, 2025 Rage bait, 2026 Slopaganda. Essa linha do tempo de três anos conta a história inteira das redes sociais modernas.',
+        },
+        {
+          type: 'p',
+          text: 'A Oxford University Press definiu oficialmente slopaganda como "propaganda de baixa qualidade produzida com inteligência artificial generativa e distribuída em larga escala online". O uso do termo explodiu 1.300% em um único ano. Conteúdo de IA em massa no modo copia e cola está batendo em um muro.',
+        },
+        {
+          type: 'h2',
+          id: 'numeros-saturacao-2026',
+          text: '1. Os números por trás da saturação (dados de 2026)',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-01-slop-saturation-2026-PT.jpg',
+          alt: 'Quadro 01: Os feeds saturaram. A audiência desligou.',
+          caption: 'Quadro 01: Dados de saturação de IA e fadiga de audiência em 2026.',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'Feeds inundados de texto sintético:',
+              text: 'Varreduras da Pangram em mais de um milhão de posts mostraram que entre 25% e mais de 50% dos posts longos no X, LinkedIn, Threads e Facebook são assistidos por IA, com o LinkedIn atingindo pico de 78% em setembro de 2026.',
+            },
+            {
+              bold: 'Vídeos curtos afogados em lixo:',
+              text: 'Um estudo da Kapwing com 15.000 YouTube Shorts em alta revelou que cerca de 21% dos Shorts entregues a novos usuários são AI slop produzido em massa.',
+            },
+            {
+              bold: 'Plataformas puxando a tomada:',
+              text: 'O YouTube removeu 16 grandes canais de AI slop (4,7 bilhões de views, 35M de inscritos e ~US$ 9,8M/ano). Em 1º de dezembro de 2026, o X passou a pausar pagamentos para agregação sem originalidade e ruído reciclado.',
+            },
+            {
+              bold: 'Fadiga total da audiência:',
+              text: 'Na Harris Poll de junho de 2026, 78% dos consumidores disseram que IA óbvia torna anúncios menos autênticos e 63% têm menos chance de comprar. A TRG Datacenters mostrou a empolgação com IA cair de 50% para 19% em dois anos.',
+            },
+          ],
+        },
+        {
+          type: 'h2',
+          id: 'erro-fatal',
+          text: '2. O erro fatal que marcas e criadores estão cometendo agora',
+        },
+        {
+          type: 'p',
+          text: 'A maioria clonou o mesmo formato viral, jogou prompts genéricos no Claude, Gemini ou ChatGPT e publicou em volume 10x maior. O resultado é a média da internet. Sua audiência passa direto em meio segundo porque o cérebro rotula aquilo como slopaganda.',
+        },
+        {
+          type: 'h2',
+          id: 'o-que-e-good-taste',
+          text: '3. O que "Good Taste" realmente significa',
+        },
+        {
+          type: 'p',
+          text: 'Bom gosto é um sistema de filtragem construído a partir de referências reais, fricção vivida e contenção. Olhe para um Porsche 911 de 1979, um Defender 90 clássico ou Stripe e Linear em software. Eles permanecem porque cada material, proporção e omissão foi intencional.',
+        },
+        {
+          type: 'h2',
+          id: 'ciencia-do-bom-gosto',
+          text: '4. A ciência do Bom Gosto: você nasce com isso ou pode treinar?',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-03-science-of-taste-PT.jpg',
+          alt: 'Quadro Científico: Bom gosto não é genético. É treinado.',
+          caption: 'Quadro Científico: Estética empírica e neurociência sobre o treino do bom gosto.',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'Ambiente vence o DNA (Harvard / MGH / Wellesley, Current Biology):',
+              text: 'A Dra. Laura Germine estudou 547 pares de gêmeos idênticos e 214 fraternos. Mesmo gêmeos idênticos na mesma casa desenvolveram gostos visuais muito diferentes, provando que o gosto nasce da exposição e referências.',
+            },
+            {
+              bold: 'Conhecimento molda valor (University of Pennsylvania, Penn Center for Neuroaesthetics):',
+              text: 'A Tríade Estética do Dr. Anjan Chatterjee provou que redes de Significado-Conhecimento modulam Emoção-Valoração, mudando o que seu cérebro percebe como afiado versus barato.',
+            },
+            {
+              bold: 'Expertise reconfigura a percepção (Universidade de Viena e Max Planck):',
+              text: 'Estudos de fMRI do Dr. Helmut Leder (VIMAP) mostram que olhos treinados operam via chunking perceptual como mestres de xadrez, detectando a falha estrutural de 5% invisível a iniciantes.',
+            },
+          ],
+        },
+        {
+          type: 'callout',
+          label: 'Conclusão da ciência cognitiva',
+          text: 'A natureza te dá o hardware. O treino deliberado escreve o software. Bom gosto se constrói com exposição curada, desconstrução analítica e ciclos curtos de crítica.',
+        },
+        {
+          type: 'h2',
+          id: 'equacao-2027',
+          text: '5. A equação de 2027: IA é um multiplicador, não um motor de bom gosto',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-02-taste-equation-2027-PT.jpg',
+          alt: 'Quadro 02: IA é um multiplicador, não um motor de bom gosto.',
+          caption: 'Quadro 02: A Armadilha da Slopaganda vs. A Vantagem de 2027.',
+        },
+        {
+          type: 'p',
+          text: 'Zero bom gosto x 100x volume de IA = fracasso 100x mais rápido. Gosto refinado + identidade clara x 10x alavancagem de IA = vantagem desleal. A pesquisa da Adobe de dezembro de 2026 com 850 empresas confirmou que voz de marca e bom gosto viraram o fosso nº 1.',
+        },
+        {
+          type: 'h2',
+          id: 'passo-a-passo-xpnd',
+          text: '6. Como treinar Bom Gosto + execução AI-first (a regra 20 / 70 / 10)',
+        },
+        {
+          type: 'ordered',
+          items: [
+            {
+              bold: 'Trava de Identidade e Anti-Padrões:',
+              text: 'Trave gramática visual, tom de voz, referências atemporais e anti-padrões explícitos antes de escalar volume.',
+            },
+            {
+              bold: 'Desconstrução Acima de Reação Intuitiva:',
+              text: 'Treine seu time para nomear por que um gancho, tipografia, corte ou tela funciona ou parece barato.',
+            },
+            {
+              bold: 'Ciclos Curtos de Crítica:',
+              text: 'Revise entregas contra referências de barra alta e corte os 5% de resíduo genérico de IA em todo ciclo.',
+            },
+            {
+              bold: 'Codifique o Bom Gosto na Pilha de IA (Regra 20 / 70 / 10):',
+              text: '20% direção humana (posicionamento, bom gosto, comando exato), 70% execução de IA (velocidade, rascunhos, variações) e 10% revisão humana final. A maioria roda 0% / 100% / 0% e se pergunta por que ninguém para no feed.',
+            },
+          ],
+        },
+      ],
+      closingQuestion:
+        'Qual é o sinal mais óbvio de "slopaganda" que faz você pular imediatamente uma marca ou criador hoje?',
+    },
+  },
+  {
     id: 'future-of-jobs-2027',
     publishedIso: '2026-12-21',
     author: {
