@@ -281,7 +281,7 @@ export const ARTICLES: ArticleEntry[] = [
       blocks: [
         {
           type: 'image',
-          src: '/assets/articles/capa-future-of-jobs-2027.jpg',
+          src: '/assets/articles/capa-future-of-jobs-2027-PT.jpg',
           alt: 'Capa editorial: O Futuro do Trabalho Não É Sobre Ferramentas de IA. É Sobre o Que a IA Amplifica em Você.',
         },
         {
@@ -307,9 +307,9 @@ export const ARTICLES: ArticleEntry[] = [
         },
         {
           type: 'image',
-          src: '/assets/articles/chart-01-wef-labor-shift-2027.jpg',
-          alt: 'Exhibit 01: Polarização global do mercado de trabalho 2027-2032 (WEF 2027 e Stanford)',
-          caption: 'Exhibit 01: Polarização do trabalho e gargalo de transição (WEF 2027 e Stanford).',
+          src: '/assets/articles/chart-01-wef-labor-shift-2027-PT.jpg',
+          alt: 'Quadro 01: Polarização global do mercado de trabalho 2027-2032 (WEF 2027 e Stanford)',
+          caption: 'Quadro 01: Polarização do trabalho e gargalo de transição (WEF 2027 e Stanford).',
         },
         {
           type: 'list',
@@ -339,9 +339,9 @@ export const ARTICLES: ArticleEntry[] = [
         },
         {
           type: 'image',
-          src: '/assets/articles/chart-02-human-traits-puzzle-2027.jpg',
-          alt: 'Exhibit 02: Quebra-cabeça dos 6 atributos humanos amplificados pela IA',
-          caption: 'Exhibit 02: As seis peças que se encaixam no sistema operacional humano de alta agência.',
+          src: '/assets/articles/chart-02-human-traits-puzzle-2027-PT.jpg',
+          alt: 'Quadro 02: Quebra-cabeça dos 6 atributos humanos amplificados pela IA',
+          caption: 'Quadro 02: As seis peças que se encaixam no sistema operacional humano de alta agência.',
         },
         {
           type: 'p',
@@ -405,9 +405,9 @@ export const ARTICLES: ArticleEntry[] = [
         },
         {
           type: 'image',
-          src: '/assets/articles/chart-02-enterprise-gap-2026.jpg',
-          alt: 'Exhibit 03: A realidade corporativa de IA em 2026 (McKinsey e Microsoft)',
-          caption: 'Exhibit 03: O Abismo dos 6% de EBIT (McKinsey 2026) e a Regra dos 67% (Microsoft 2026).',
+          src: '/assets/articles/chart-02-enterprise-gap-2026-PT.jpg',
+          alt: 'Quadro 03: A realidade corporativa de IA em 2026 (McKinsey e Microsoft)',
+          caption: 'Quadro 03: O Abismo dos 6% de EBIT (McKinsey 2026) e a Regra dos 67% (Microsoft 2026).',
         },
         {
           type: 'list',
