@@ -270,6 +270,24 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
               );
             }
 
+            if (block.type === 'image') {
+              return (
+                <figure key={index} className="my-8">
+                  <img
+                    src={block.src}
+                    alt={block.alt}
+                    loading="lazy"
+                    className="w-full rounded-[16px] border border-[#1A1817]/[0.09] bg-[#F9F8F6]"
+                  />
+                  {block.caption && (
+                    <figcaption className="mt-2.5 font-mono text-xs text-[#5C5A58]">
+                      {block.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            }
+
             if (block.type === 'code') {
               return (
                 <div

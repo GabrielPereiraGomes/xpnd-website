@@ -20,7 +20,8 @@ export type ArticleBlock =
       type: 'tracks';
       items: { num: string; title: string; subtitle: string; bullets: string[] }[];
     }
-  | { type: 'callout'; label: string; text: string };
+  | { type: 'callout'; label: string; text: string }
+  | { type: 'image'; src: string; alt: string; caption?: string };
 
 export interface ArticleLocalizedContent {
   slug: string;
@@ -54,6 +55,408 @@ export interface ArticleEntry {
 }
 
 export const ARTICLES: ArticleEntry[] = [
+  {
+    id: 'future-of-jobs-2027',
+    publishedIso: '2026-12-21',
+    author: {
+      name: 'Gabriel Gomes',
+      roleByLocale: {
+        en: 'CEO, XPND',
+        pt: 'CEO, XPND',
+      },
+      handle: '@gabrielgpg',
+      xUrl: 'https://x.com/gabrielgpg',
+      avatar: '/assets/gabriel-ceo.jpg',
+    },
+    en: {
+      slug: 'future-of-jobs-2027',
+      title: "The Future of Jobs Isn't About AI Tools. It's About What AI Amplifies in You.",
+      titleLead: "The Future of Jobs Isn't About AI Tools.",
+      titleAccent: "It's About What AI Amplifies in You.",
+      seoTitle: "The Future of Jobs Isn't About AI Tools. It's About What AI Amplifies in You. | XPND",
+      seoDescription:
+        'WEF Future of Jobs 2027, Stanford, Anthropic, Goldman Sachs, McKinsey, and Microsoft WTI 2026 data crossed with the 6 human traits AI amplifies and how companies close the 6% EBIT gap.',
+      excerpt:
+        '128 million roles are being displaced while 217 million emerge. When everyone runs the same frontier models, the human operating system behind the prompt becomes the only real moat.',
+      category: 'Future of Work & AI Ops',
+      readTime: '9 min read',
+      publishedLabel: 'Dec 21, 2026',
+      tags: ['Future of Jobs', 'WEF 2027', 'AI Agents', 'Good Taste', 'Leadership'],
+      leadQuote:
+        'AI is not replacing real human value. It is stripping away the illusion of busywork, exposing who actually brings sharp human capability to the table, and amplifying that capability by 10x.',
+      blocks: [
+        {
+          type: 'image',
+          src: '/assets/articles/capa-future-of-jobs-2027.jpg',
+          alt: "Editorial cover: The Future of Jobs Isn't About AI Tools. It's About What AI Amplifies in You.",
+        },
+        {
+          type: 'p',
+          text: 'Every time a major labor report drops, the internet splits into the same two camps: panic ("AI will erase every job") or denial ("technology always creates new ones"). Both miss what is actually happening on the ground.',
+        },
+        {
+          type: 'p',
+          text: 'The World Economic Forum just released its Future of Jobs Report 2027 (December 2026), surveying more than 1,500 major global employers representing over 24 million workers across 55 economies. Between 2027 and 2032, the global economy is projected to create 217 million new jobs and displace 128 million roles. On paper, that looks like a comforting net gain of 89 million jobs.',
+        },
+        {
+          type: 'p',
+          text: 'It is not a comforting number once you look underneath it. Work is not disappearing. What is collapsing is the comfortable middle layer of repetitive cognitive execution.',
+        },
+        {
+          type: 'p',
+          text: 'In my previous article, I argued that after Slopaganda defined 2026, Good Taste will define 2027. Generic, copy-paste AI content hit a brick wall because volume stopped being scarce. Now the exact same economic law is hitting careers and companies. Generic office output ("work slop") is losing its market value overnight.',
+        },
+        {
+          type: 'h2',
+          id: 'labor-data-2026-2027',
+          text: '1. The 2026 and 2027 data most people are misreading',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-01-wef-labor-shift-2027.jpg',
+          alt: 'Exhibit 01: Global Labor Shift 2027-2032 (WEF 2027 & Stanford Digital Economy Lab)',
+          caption: 'Exhibit 01: Global labor polarization and transition bottleneck (WEF 2027 & Stanford).',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'The labor market is splitting into two poles (WEF Figure 2.3):',
+              text: 'Through 2032, the largest absolute growth comes from physical and human-care work (agricultural workers +12M, construction +10M, nurses +8M) alongside specialized AI and data roles. The sharpest declines hit routine clerical work: cashiers (-11M), administrative assistants, data entry, stock clerks, basic customer service, routine payroll/accounting, and operational auditors.',
+            },
+            {
+              bold: 'The transition bottleneck is harsher than headlines admit (WEF 2027):',
+              text: 'AI is expected to reshape roughly 79% of all jobs. By 2032, 64 out of every 100 workers will require formal training (31 deep upskilling, 19 full reskilling), yet 14 out of 100 are unlikely to receive it. For shrinking roles, 44% of the most similar alternative jobs are also shrinking.',
+            },
+            {
+              bold: 'The bottom rung of the corporate ladder is eroding (Stanford & Goldman Sachs):',
+              text: 'Stanford Digital Economy Lab payroll data shows employment for young professionals (ages 22 to 25) in high-AI-exposure white-collar roles dropped 13% to nearly 20% compared to less-exposed fields, while senior headcount held steady. Goldman Sachs confirms major firms are cutting junior intakes by roughly 10% as AI absorbs boilerplate coding, research, and spreadsheet work.',
+            },
+            {
+              bold: 'Automation is outpacing credentials (Anthropic & WEF):',
+              text: 'Anthropic Economic Index API data shows enterprise adoption leans heavily toward full task delegation in coding, writing, and admin workflows. Meanwhile, fewer than 25% of employers still rely primarily on university degrees to evaluate skills.',
+            },
+          ],
+        },
+        {
+          type: 'h2',
+          id: 'six-human-traits',
+          text: '2. The real differentiator: the 6 human traits AI amplifies',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-02-human-traits-puzzle-2027.jpg',
+          alt: 'Exhibit 02: Six interlocking human traits AI cannot fabricate, only amplify',
+          caption: 'Exhibit 02: The six interlocking pieces of the high-agency human operating system.',
+        },
+        {
+          type: 'p',
+          text: 'When every company and every worker has access to the exact same frontier models, the model stops being a competitive advantage. With Claude, ChatGPT, Gemini, and Meta Muse already executing most standard cognitive tasks in seconds, independent thinking is becoming the scarcest luxury of 2027.',
+        },
+        {
+          type: 'p',
+          text: 'Look at WEF Figure 3.10 (Hard-to-hire skills in 2027): right alongside AI literacy and automation sit creative thinking, analytical and systems thinking, leadership, and social influence. In the Microsoft 2026 Work Trend Index (20,000 workers), 86% to 92% treat AI output as a starting point, naming quality control of AI outputs (50%) and critical thinking (46%) as the top two human skills.',
+        },
+        {
+          type: 'ordered',
+          items: [
+            {
+              bold: 'Refined Taste (Good Taste):',
+              text: 'Your internal filter separating sharp, original work from generic AI slop. Without taste you ship the first average output; with refined taste + AI you spot the weak 5% immediately and iterate 10x faster.',
+            },
+            {
+              bold: 'Analytical Thinking:',
+              text: 'Decomposing messy business problems into clear constraints, metrics, and trade-offs instead of accepting confident-sounding shallow answers.',
+            },
+            {
+              bold: 'Creativity:',
+              text: 'Bringing cross-domain references and contrarian angles beyond the statistical mean, using AI to prototype concepts that previously required a full studio.',
+            },
+            {
+              bold: 'Curiosity:',
+              text: 'Testing new models and workflows on day one, breaking your own processes before the market breaks them for you.',
+            },
+            {
+              bold: 'Resilience:',
+              text: 'Adapting fast when last quarter playbook stops working, treating friction as feedback and shipping under uncertainty.',
+            },
+            {
+              bold: 'Leadership & Relational Depth:',
+              text: 'Building genuine human trust, navigating high-stakes negotiations, aligning people, coordinating autonomous workflows, and owning the final outcome.',
+            },
+          ],
+        },
+        {
+          type: 'callout',
+          label: 'The 2027 amplification equation',
+          text: 'Weak human traits x 100x AI speed = faster irrelevance. Refined taste + analytical rigor + creativity + curiosity + resilience + leadership x AI agents = asymmetric leverage.',
+        },
+        {
+          type: 'h2',
+          id: 'for-professionals',
+          text: '3. For professionals still operating on the old model',
+        },
+        {
+          type: 'p',
+          text: 'Speeding up your old tasks by 20% with a chat window is not safety. Microsoft 2026 Work Trend Index maps four collaboration stages: Author (manual work with isolated AI help), Editor (intent + AI first draft), Director (clear specs delegated to multi-step background agents), and Orchestrator (parallel agent architectures with human judgment on exceptions).',
+        },
+        {
+          type: 'p',
+          text: 'Agent usage surged 15x year-over-year overall and 18x inside large enterprises. Among the 16% of workers operating as Frontier Professionals, 80% now produce work they could not have done a year ago. Stop selling hours of execution. Start selling judgment, taste, clear specifications, and outcomes.',
+        },
+        {
+          type: 'h2',
+          id: 'for-founders-and-ceos',
+          text: '4. For founders and CEOs buying tools without redesigning the machine',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-02-enterprise-gap-2026.jpg',
+          alt: 'Exhibit 03: The Enterprise AI Reality 2026 (McKinsey State of AI & Microsoft WTI)',
+          caption: 'Exhibit 03: The 6% EBIT Divide (McKinsey 2026) and the 67% Organizational Rule (Microsoft 2026).',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'The 6% EBIT Divide (McKinsey State of AI 2026):',
+              text: '88% to 89% of organizations use AI and 80% of workers report individual gains, yet only 37% see measurable EBIT impact and just 6% are AI High Performers (+5% EBIT). Nearly 73% of that top 6% substantially redesigned workflows and operating models (vs. 25% of others). Meanwhile, 40% of $1B+ enterprises are scaling agents (31% scaling coding agents for internal software) vs. 22% of smaller firms, and 39% of executives expect headcount reductions.',
+            },
+            {
+              bold: 'The 67% Organizational Rule (Microsoft WTI 2026):',
+              text: 'Individual skill explains only 32% of measured AI impact. Organizational factors explain 67%. In the Transformation Paradox, 65% fear falling behind, 45% stick to legacy goals, and only 13% feel formally rewarded for reinventing work.',
+            },
+            {
+              bold: 'What top managers do differently:',
+              text: 'Managers of Frontier Professionals model AI use themselves (85% vs. 64%), set explicit quality standards (83% vs. 57%), create space for experimentation (84% vs. 61%), and push for ambitious work redesign (87% vs. 61%).',
+            },
+          ],
+        },
+        {
+          type: 'h2',
+          id: 'how-we-build-at-xpnd',
+          text: '5. How we build this in practice at XPND',
+        },
+        {
+          type: 'p',
+          text: 'Real transformation never happens through generic templates or 40-hour recorded courses. That is why at xpnd.company we built our entire model around personalized, individualized, close one-on-one direction with founders, executives, and core teams.',
+        },
+        {
+          type: 'ordered',
+          items: [
+            {
+              bold: 'Workflow & Operating Model Redesign:',
+              text: 'We audit where time, margin, and execution quality leak today and redesign core workflows around human judgment + private AI agents to move your company into the top 6%.',
+            },
+            {
+              bold: 'One-on-One Human Capability Building:',
+              text: 'Because 67% of impact is organizational and leadership-driven, we work closely one-on-one with founders and key leaders to sharpen analytical framing, refined taste, quality bars, and Director/Orchestrator habits.',
+            },
+            {
+              bold: 'Practical Implementation That Sticks:',
+              text: 'Zero hype, zero shelfware. Real systems, clear specifications, and private AI workflows built for your exact business model.',
+            },
+          ],
+        },
+      ],
+      closingQuestion:
+        'Which of the 6 human traits is your biggest bottleneck right now, and is your company actually redesigning workflows or just buying AI seats?',
+    },
+    pt: {
+      slug: 'futuro-do-trabalho-2027',
+      title: 'O Futuro do Trabalho Não É Sobre Ferramentas de IA. É Sobre o Que a IA Amplifica em Você.',
+      titleLead: 'O Futuro do Trabalho Não É Sobre Ferramentas de IA.',
+      titleAccent: 'É Sobre o Que a IA Amplifica em Você.',
+      seoTitle: 'O Futuro do Trabalho Não É Sobre Ferramentas de IA | XPND',
+      seoDescription:
+        'WEF Future of Jobs 2027, Stanford, Anthropic, Goldman Sachs, McKinsey e Microsoft WTI 2026 cruzados com os 6 atributos humanos que a IA amplifica e como empresas fecham o abismo dos 6% de EBIT.',
+      excerpt:
+        '128 milhões de funções estão sendo deslocadas enquanto 217 milhões surgem. Quando todo mundo roda os mesmos modelos de ponta, o sistema operacional humano por trás do comando vira o único fosso real.',
+      category: 'Futuro do Trabalho & Operações de IA',
+      readTime: '9 min de leitura',
+      publishedLabel: '21 dez, 2026',
+      tags: ['Futuro do Trabalho', 'WEF 2027', 'Agentes de IA', 'Bom Gosto', 'Liderança'],
+      leadQuote:
+        'A IA não está substituindo valor humano real. Ela está removendo a ilusão de estar ocupado, expondo quem realmente traz capacidade humana afiada para a mesa e amplificando essa capacidade em 10x.',
+      blocks: [
+        {
+          type: 'image',
+          src: '/assets/articles/capa-future-of-jobs-2027.jpg',
+          alt: 'Capa editorial: O Futuro do Trabalho Não É Sobre Ferramentas de IA. É Sobre o Que a IA Amplifica em Você.',
+        },
+        {
+          type: 'p',
+          text: 'Toda vez que sai um grande relatório sobre o mercado de trabalho, a internet se divide nos mesmos dois extremos: pânico ("a IA vai acabar com todos os empregos") ou negação ("a tecnologia sempre cria novas vagas"). Os dois lados erram o que está acontecendo na prática.',
+        },
+        {
+          type: 'p',
+          text: 'O Fórum Econômico Mundial (WEF) publicou o Future of Jobs Report 2027 (dezembro de 2026), ouvindo mais de 1.500 grandes empregadores globais que representam mais de 24 milhões de trabalhadores em 55 economias. Entre 2027 e 2032, a projeção é criar 217 milhões de novos empregos e eliminar 128 milhões de funções, um saldo líquido de +89 milhões de vagas.',
+        },
+        {
+          type: 'p',
+          text: 'Mas esse número deixa de ser confortável quando você olha para baixo dele. O trabalho não vai desaparecer. O que está colapsando é a camada confortável do meio: a execução cognitiva repetitiva.',
+        },
+        {
+          type: 'p',
+          text: 'No meu último artigo, defendi que depois de Slopaganda definir 2026, o Bom Gosto (Good Taste) vai definir 2027. Agora exatamente a mesma lei econômica chegou às carreiras e às empresas: trabalho genérico de escritório ("work slop") está perdendo valor de mercado da noite para o dia.',
+        },
+        {
+          type: 'h2',
+          id: 'dados-2026-2027',
+          text: '1. Os dados de 2026 e 2027 que a maioria está lendo errado',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-01-wef-labor-shift-2027.jpg',
+          alt: 'Exhibit 01: Polarização global do mercado de trabalho 2027-2032 (WEF 2027 e Stanford)',
+          caption: 'Exhibit 01: Polarização do trabalho e gargalo de transição (WEF 2027 e Stanford).',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'Mercado dividido em dois polos (WEF Figure 2.3):',
+              text: 'Até 2032, o maior crescimento em volume vem de funções físicas e de cuidado humano (agricultura +12M, construção civil +10M, enfermeiros +8M) e papéis especializados em IA/dados. As maiores quedas atingem a rotina burocrática de escritório: caixas (-11M), assistentes administrativos, entrada de dados, estoque, atendimento básico, folha/contabilidade rotineira e auditores operacionais.',
+            },
+            {
+              bold: 'Gargalo de transição severo (WEF 2027):',
+              text: 'A IA deve redesenhar cerca de 79% de todas as funções. Até 2032, 64 em cada 100 trabalhadores precisarão de treinamento formal (31 upskilling profundo, 19 reskilling completo), mas 14 em cada 100 provavelmente ficarão sem acesso. Entre cargos em queda, 44% das funções alternativas mais próximas também estão encolhendo.',
+            },
+            {
+              bold: 'Erosão do degrau júnior (Stanford e Goldman Sachs):',
+              text: 'Dados de folha de pagamento do Stanford Digital Economy Lab mostram queda de 13% a quase 20% no emprego de jovens profissionais (22 a 25 anos) em áreas de escritório expostas à IA, enquanto seniores mantiveram estabilidade. O Goldman Sachs confirma redução de cerca de 10% em entradas juniores à medida que a IA absorve código boilerplate, pesquisa inicial e planilhas.',
+            },
+            {
+              bold: 'Automação superando diplomas (Anthropic e WEF):',
+              text: 'O Anthropic Economic Index mostra uso corporativo focado em delegação total de tarefas em código, escrita e rotinas administrativas. Ao mesmo tempo, menos de 25% dos empregadores ainda usam diploma universitário como filtro principal.',
+            },
+          ],
+        },
+        {
+          type: 'h2',
+          id: 'seis-atributos-humanos',
+          text: '2. O verdadeiro diferencial: os 6 atributos humanos que a IA amplifica',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-02-human-traits-puzzle-2027.jpg',
+          alt: 'Exhibit 02: Quebra-cabeça dos 6 atributos humanos amplificados pela IA',
+          caption: 'Exhibit 02: As seis peças que se encaixam no sistema operacional humano de alta agência.',
+        },
+        {
+          type: 'p',
+          text: 'Quando toda empresa e todo profissional têm acesso aos mesmos modelos de ponta, a ferramenta deixa de ser vantagem competitiva. Com Claude, ChatGPT, Gemini e Meta Muse executando rotinas cognitivas padrão em segundos, pensar com independência está se tornando o luxo mais raro de 2027.',
+        },
+        {
+          type: 'p',
+          text: 'Na Figure 3.10 do WEF (habilidades mais difíceis de contratar em 2027), lado a lado com letramento em IA estão pensamento criativo, pensamento analítico e sistêmico, liderança e influência social. No Microsoft 2026 Work Trend Index (20.000 trabalhadores), entre 86% e 92% tratam output de IA como rascunho inicial, apontando controle de qualidade (50%) e pensamento crítico (46%) como as duas habilidades humanas nº 1.',
+        },
+        {
+          type: 'ordered',
+          items: [
+            {
+              bold: 'Bom Gosto (Gosto Refinado):',
+              text: 'O filtro interno que separa entregas afiadas de ruído genérico. Sem bom gosto você publica a média; com gosto refinado + IA você corta os 5% fracos na hora e itera 10x mais rápido.',
+            },
+            {
+              bold: 'Pensamento Analítico:',
+              text: 'Quebrar problemas complexos em restrições claras, métricas e trade-offs em vez de aceitar respostas rasas bem escritas.',
+            },
+            {
+              bold: 'Criatividade:',
+              text: 'Cruzar referências de outros universos e criar ângulos originais além da média estatística, usando IA para prototipar o que antes exigia um estúdio.',
+            },
+            {
+              bold: 'Curiosidade:',
+              text: 'Testar novos modelos e fluxos no primeiro dia e quebrar seus próprios processos antes que o mercado quebre por você.',
+            },
+            {
+              bold: 'Resiliência:',
+              text: 'Adaptar rápido quando o playbook do trimestre passado para de funcionar, tratando fricção como dado.',
+            },
+            {
+              bold: 'Liderança e Profundidade Relacional:',
+              text: 'Construir confiança humana genuína, navegar negociações difíceis, alinhar pessoas, orquestrar fluxos autônomos e assumir a conta do resultado final.',
+            },
+          ],
+        },
+        {
+          type: 'callout',
+          label: 'A equação da amplificação em 2027',
+          text: 'Atributos humanos fracos x 100x de velocidade de IA = irrelevância acelerada. Gosto refinado + rigor analítico + criatividade + curiosidade + resiliência + liderança x agentes de IA = alavancagem assimétrica.',
+        },
+        {
+          type: 'h2',
+          id: 'para-profissionais',
+          text: '3. Para profissionais que ainda operam no modelo antigo',
+        },
+        {
+          type: 'p',
+          text: 'Acelerar suas tarefas antigas em 20% com um chat não é segurança. O Microsoft 2026 Work Trend Index mapeia quatro estágios: Author (execução manual com IA isolada), Editor (intenção + primeiro rascunho de IA), Director (especificações claras delegadas a agentes multi-etapa) e Orchestrator (arquitetura de múltiplos agentes em paralelo com julgamento humano nas exceções).',
+        },
+        {
+          type: 'p',
+          text: 'O uso de agentes cresceu 15x em um ano no geral e 18x em grandes empresas. Entre os 16% de Frontier Professionals, 80% entregam trabalhos que não conseguiam fazer há um ano. Pare de vender horas de execução e passe a vender critério, bom gosto, especificações claras e resultado.',
+        },
+        {
+          type: 'h2',
+          id: 'para-founders-e-ceos',
+          text: '4. Para founders e CEOs que compram ferramentas sem redesenhar a máquina',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-02-enterprise-gap-2026.jpg',
+          alt: 'Exhibit 03: A realidade corporativa de IA em 2026 (McKinsey e Microsoft)',
+          caption: 'Exhibit 03: O Abismo dos 6% de EBIT (McKinsey 2026) e a Regra dos 67% (Microsoft 2026).',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'O Abismo dos 6% de EBIT (McKinsey State of AI 2026):',
+              text: 'Entre 88% e 89% das empresas usam IA e 80% dos trabalhadores relatam ganho individual, mas apenas 37% veem impacto no EBIT e só 6% são AI High Performers (+5% EBIT). Quase 73% desses 6% redesenharam seus workflows e modelos operacionais (contra 25% do resto). Enquanto 40% das grandes corporações ($1B+) já escalam agentes (31% escalando agentes de código para software interno), empresas menores ficaram em 22%, e 39% dos executivos projetam reduzir headcount.',
+            },
+            {
+              bold: 'A Regra Organizacional dos 67% (Microsoft WTI 2026):',
+              text: 'Habilidade individual explica apenas 32% do impacto real de IA. Fatores organizacionais explicam 67%. No Paradoxo da Transformação, 65% temem ficar para trás, 45% mantêm metas antigas por segurança e apenas 13% se sentem recompensados por reinventar o trabalho.',
+            },
+            {
+              bold: 'O que gestores de alta performance fazem diferente:',
+              text: 'Dão o exemplo usando IA abertamente (85% vs. 64%), definem régua clara de qualidade (83% vs. 57%), criam espaço para experimentação (84% vs. 61%) e pressionam por redesenho ambicioso de processos (87% vs. 61%).',
+            },
+          ],
+        },
+        {
+          type: 'h2',
+          id: 'como-construimos-na-xpnd',
+          text: '5. Como construímos isso na prática na XPND',
+        },
+        {
+          type: 'p',
+          text: 'Transformação real nunca acontece com template genérico nem curso gravado de 40 horas. É por isso que na xpnd.company construímos todo o nosso modelo em torno de direcionamento personalizado, individualizado e próximo no formato one-on-one com founders, executivos e times-chave.',
+        },
+        {
+          type: 'ordered',
+          items: [
+            {
+              bold: 'Redesenho de Workflows e Modelo Operacional:',
+              text: 'Auditamos onde tempo, margem e qualidade vazam hoje e redesenhamos os fluxos centrais combinando critério humano + agentes privados de IA para colocar a empresa no grupo dos 6%.',
+            },
+            {
+              bold: 'Desenvolvimento da Camada Humana no One-on-One:',
+              text: 'Como 67% do impacto é organizacional e guiado pela liderança, atuamos próximo e individualmente com founders e líderes para fortalecer pensamento analítico, gosto refinado, régua de qualidade e hábitos de Director/Orchestrator.',
+            },
+            {
+              bold: 'Implementação Prática que Fica de Pé:',
+              text: 'Zero hype, zero ferramenta encostada. Sistemas reais, especificações claras e fluxos privados de IA construídos sob medida para o seu modelo de negócio.',
+            },
+          ],
+        },
+      ],
+      closingQuestion:
+        'Qual dos 6 atributos humanos é o seu maior gargalo hoje, e sua empresa está redesenhando workflows ou apenas pagando licenças de IA?',
+    },
+  },
   {
     id: 'meta-muse-personal-os',
     publishedIso: '2026-12-19',
