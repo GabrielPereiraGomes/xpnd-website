@@ -5,6 +5,14 @@ compatibility_date = "2026-12-19"
 [vars]
 RESEND_FROM_EMAIL = "XPND <noreply@xpnd.company>"
 
+[[kv_namespaces]]
+binding = "DOWNLOAD_KV"
+id = "54171ad45d5046999ff7c6c631dbd351"
+
+[[r2_buckets]]
+binding = "PRODUCTS_R2"
+bucket_name = "xpnd-digital-products"
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
