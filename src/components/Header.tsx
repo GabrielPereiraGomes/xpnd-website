@@ -45,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 36);
+    const handleScroll = () => setScrolled(window.scrollY > 28);
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
     };
@@ -57,7 +57,6 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, []);
 
-  // Keep active pill synced on route views (e.g., Articles)
   useEffect(() => {
     if (view === 'articles' || view === 'article') {
       const routeLink = copy.links.find((l) => l.type === 'route');
@@ -68,7 +67,6 @@ export const Header: React.FC<HeaderProps> = ({
     }
   }, [view, locale, copy.links]);
 
-  // ScrollSpy for home page anchors
   useEffect(() => {
     if (view !== 'home') return;
 
@@ -155,7 +153,7 @@ export const Header: React.FC<HeaderProps> = ({
     const lenis = getLenis();
     const el = document.querySelector(href);
     if (lenis && el) {
-      lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.0 });
+      lenis.scrollTo(el as HTMLElement, { offset: -84, duration: 1.0 });
     } else if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -196,10 +194,15 @@ export const Header: React.FC<HeaderProps> = ({
         }`}
       >
         <div
-          className={`flex h-14 items-center justify-between gap-2 sm:gap-3 rounded-full px-3 sm:px-5 transition-[background-color,border-color,box-shadow] duration-200 ease-apple border ${
+          style={{
+            boxShadow: scrolled
+              ? '0 0 0 1px rgba(26, 24, 23, 0.07), inset 0 1px 0.5px rgba(255, 255, 255, 0.92), 0 4px 12px -2px rgba(26, 24, 23, 0.06), 0 18px 38px -12px rgba(26, 24, 23, 0.11)'
+              : '0 0 0 1px rgba(26, 24, 23, 0.05), inset 0 1px 0.5px rgba(255, 255, 255, 0.85), 0 2px 8px -2px rgba(26, 24, 23, 0.04)',
+          }}
+          className={`flex h-14 items-center justify-between gap-2 sm:gap-3 rounded-full px-3.5 sm:px-5 transition-[background-color,box-shadow] duration-200 ease-apple ${
             scrolled
-              ? 'bg-[#F9F8F6]/90 backdrop-blur-[18px] border-[#1A1817]/[0.10] shadow-[0_6px_28px_-6px_rgba(26,24,23,0.08)]'
-              : 'bg-[#F9F8F6]/75 backdrop-blur-[10px] border-[#1A1817]/[0.06]'
+              ? 'bg-[#FFFFFF]/82 backdrop-blur-[22px] backdrop-saturate-[180%]'
+              : 'bg-[#FFFFFF]/68 backdrop-blur-[16px] backdrop-saturate-[160%]'
           }`}
         >
           {/* Logo XPND */}
@@ -224,25 +227,33 @@ export const Header: React.FC<HeaderProps> = ({
             </a>
           </div>
 
-          {/* Segmented Pill Nav with Sliding Highlight */}
+          {/* Segmented Pill Nav with Sliding Tactile Highlight */}
           <nav
             aria-label={locale === 'pt' ? 'Navegação principal' : 'Primary navigation'}
             className="hidden lg:flex items-center justify-center"
           >
             <div
               ref={navContainerRef}
-              className="relative inline-flex items-center rounded-full bg-[#F3EFEA] p-1 border border-[#1A1817]/[0.07]"
+              style={{
+                boxShadow:
+                  'inset 0 1px 2px rgba(26, 24, 23, 0.05), 0 0 0 1px rgba(26, 24, 23, 0.05)',
+              }}
+              className="relative inline-flex items-center rounded-full bg-[#F3EFEA]/90 p-1"
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute left-0 top-1 bottom-1 rounded-full bg-white shadow-[0_2px_8px_rgba(26,24,23,0.08)] ${
-                  pillAnimate ? 'transition-[transform,width,opacity] duration-200 ease-apple' : 'transition-none'
-                }`}
                 style={{
                   transform: `translate3d(${pillStyle.left}px, 0, 0)`,
                   width: `${pillStyle.width}px`,
                   opacity: pillStyle.opacity,
+                  boxShadow:
+                    '0 0 0 1px rgba(26, 24, 23, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 2px 6px rgba(26, 24, 23, 0.08)',
                 }}
+                className={`pointer-events-none absolute left-0 top-1 bottom-1 rounded-full bg-white ${
+                  pillAnimate
+                    ? 'transition-[transform,width,opacity] duration-200 ease-apple'
+                    : 'transition-none'
+                }`}
               />
               {copy.links.map((item) => {
                 const isActive = activeHref === item.href;
@@ -257,7 +268,7 @@ export const Header: React.FC<HeaderProps> = ({
                       e.preventDefault();
                       handleNavClick(item.href, item.type);
                     }}
-                    className={`relative z-10 rounded-full px-3 py-1.5 font-sans text-xs font-semibold transition-colors duration-150 whitespace-nowrap ${
+                    className={`relative z-10 rounded-full px-3.5 py-1.5 font-sans text-xs font-semibold transition-colors duration-150 whitespace-nowrap ${
                       isActive ? 'text-[#1A1817]' : 'text-[#5C5A58] hover:text-[#1A1817]'
                     }`}
                   >
@@ -268,19 +279,23 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </nav>
 
-          {/* Language Switcher (EN / BR Flag PT) + CTA + Mobile Trigger */}
+          {/* Language Switcher + Specular CTA + Mobile Trigger */}
           <div className="flex items-center gap-2 shrink-0">
             <div
               role="group"
               aria-label={locale === 'pt' ? 'Seletor de idioma' : 'Language selector'}
-              className="inline-flex items-center rounded-full bg-[#F3EFEA] p-0.5 border border-[#1A1817]/[0.08]"
+              style={{
+                boxShadow:
+                  'inset 0 1px 2px rgba(26, 24, 23, 0.05), 0 0 0 1px rgba(26, 24, 23, 0.05)',
+              }}
+              className="inline-flex items-center rounded-full bg-[#F3EFEA]/90 p-0.5"
             >
               <button
                 type="button"
                 onClick={() => handleSwitchLocale('en')}
                 aria-label={copy.switchToEnLabel}
                 aria-pressed={locale === 'en'}
-                className={`editorial-press inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-xs font-semibold transition-colors duration-150 min-h-[32px] ${
+                className={`editorial-press inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-sans text-xs font-semibold transition-colors duration-150 min-h-[32px] ${
                   locale === 'en'
                     ? 'bg-white text-[#1A1817] shadow-subtle'
                     : 'text-[#5C5A58] hover:text-[#1A1817]'
@@ -293,7 +308,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => handleSwitchLocale('pt')}
                 aria-label={copy.switchToPtLabel}
                 aria-pressed={locale === 'pt'}
-                className={`editorial-press inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-semibold transition-colors duration-150 min-h-[32px] ${
+                className={`editorial-press inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-sans text-xs font-semibold transition-colors duration-150 min-h-[32px] ${
                   locale === 'pt'
                     ? 'bg-white text-[#1A1817] shadow-subtle'
                     : 'text-[#5C5A58] hover:text-[#1A1817]'
@@ -310,16 +325,15 @@ export const Header: React.FC<HeaderProps> = ({
                 e.preventDefault();
                 handleNavClick(contactAnchor, 'anchor');
               }}
-              className="hidden sm:inline-flex editorial-btn-pill h-9 items-center justify-center gap-2 rounded-full bg-[#1A1817] px-4 font-sans text-xs font-semibold text-[#F9F8F6] shadow-subtle hover:bg-[#5E4B43] whitespace-nowrap"
+              className="hidden sm:inline-flex apple-btn-primary h-9 items-center justify-center gap-2 rounded-full px-4 font-sans text-xs font-semibold whitespace-nowrap"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#7CC9A8]" aria-hidden="true" />
               <span>{copy.ctaLabel}</span>
             </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden editorial-press flex h-10 w-10 items-center justify-center rounded-full bg-[#F3EFEA] text-[#1A1817] border border-[#1A1817]/[0.08]"
+              className="lg:hidden apple-btn-secondary flex h-10 w-10 items-center justify-center rounded-full text-[#1A1817]"
               aria-label={copy.menuToggleLabel}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-panel"
@@ -329,13 +343,13 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Mobile Frosted Sheet (Concentric 24px outer / 14px inner) */}
         {mobileMenuOpen && (
           <div
             id="mobile-nav-panel"
-            className="lg:hidden mt-2 rounded-[24px] bg-[#F9F8F6]/95 backdrop-blur-[20px] border border-[#1A1817]/[0.09] p-5 shadow-elevated"
+            className="lg:hidden mt-2.5 rounded-[24px] mineral-glass-lens p-2.5"
           >
-            <nav className="flex flex-col gap-1.5 text-sm font-medium text-[#1A1817]">
+            <nav className="flex flex-col gap-1 text-sm font-medium text-[#1A1817]">
               {copy.links.map((item) => (
                 <a
                   key={item.href}
@@ -344,7 +358,7 @@ export const Header: React.FC<HeaderProps> = ({
                     e.preventDefault();
                     handleNavClick(item.href, item.type);
                   }}
-                  className={`rounded-xl px-3.5 py-2.5 transition-colors duration-150 ${
+                  className={`rounded-[14px] px-4 py-3 transition-colors duration-150 ${
                     activeHref === item.href
                       ? 'bg-[#F3EFEA] font-semibold text-[#1A1817]'
                       : 'text-[#5C5A58] hover:bg-[#F3EFEA]/70 hover:text-[#1A1817]'
@@ -353,16 +367,15 @@ export const Header: React.FC<HeaderProps> = ({
                   {item.label}
                 </a>
               ))}
-              <div className="pt-3 mt-2 border-t border-[#1A1817]/[0.08]">
+              <div className="pt-2.5 mt-1 border-t border-[#1A1817]/[0.07] px-1.5 pb-1">
                 <a
                   href={`${currentHomePath}${contactAnchor}`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNavClick(contactAnchor, 'anchor');
                   }}
-                  className="editorial-btn-pill flex w-full h-11 items-center justify-center gap-2 rounded-full bg-[#1A1817] font-sans font-semibold text-sm text-[#F9F8F6]"
+                  className="apple-btn-primary flex w-full h-11 items-center justify-center rounded-full font-sans font-semibold text-sm"
                 >
-                  <span className="h-2 w-2 rounded-full bg-[#7CC9A8]" aria-hidden="true" />
                   <span>{copy.ctaMobileLabel}</span>
                 </a>
               </div>

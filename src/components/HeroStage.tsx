@@ -1,14 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
-import {
-  ArrowRight,
-  ArrowDown,
-  Pause,
-  Play,
-} from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { ArrowRight, ArrowDown, Compass, Cpu, Check } from 'lucide-react';
 import gsap from 'gsap';
-import { Locale, siteConfig } from '../site.config';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Locale } from '../site.config';
 import { SiteDictionary } from '../i18n/types';
 import { getLenis } from '../hooks/useLenisScroll';
+import { TactileIcon } from './TactileIcon';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroStageProps {
   locale: Locale;
@@ -17,319 +16,281 @@ interface HeroStageProps {
   contactAnchor: string;
 }
 
+const LENS_ICONS = [Compass, Cpu, Check];
+const LENS_TONES = ['oak', 'ceramic', 'moss'] as const;
+
 export const HeroStage: React.FC<HeroStageProps> = ({
-  locale,
   copy,
   systemAnchor,
   contactAnchor,
 }) => {
-  const words = siteConfig.heroAnimation.wordsByLocale[locale];
-  const { initialDelay, durationPerWord, pauseBetweenWords } = siteConfig.heroAnimation;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const stageFrameRef = useRef<HTMLDivElement | null>(null);
+  const heroArtRef = useRef<HTMLImageElement | null>(null);
+  const lensesWrapRef = useRef<HTMLDivElement | null>(null);
+  const manifestoRef = useRef<HTMLParagraphElement | null>(null);
 
-  const [activeTabIdx, setActiveTabIdx] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
-  const [isHeroInView, setIsHeroInView] = useState(true);
-  const heroSectionRef = useRef<HTMLElement | null>(null);
-  const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const manifestoWords = copy.manifesto.split(' ');
 
-  // One-shot kinetic word rotation ending permanently on XPND.Company
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      words.forEach((_, idx) => {
-        const el = wordRefs.current[idx];
-        if (el) {
-          gsap.set(el, {
-            yPercent: idx === words.length - 1 ? 0 : 100,
-            autoAlpha: idx === words.length - 1 ? 1 : 0,
-          });
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      // 1. One-shot calm entrance for hero typography + frame
+      gsap.fromTo(
+        '.hero-enter-item',
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.72,
+          ease: 'power3.out',
+          stagger: { amount: 0.24, ease: 'power2.out' },
         }
-      });
-      return;
-    }
+      );
 
-    words.forEach((_, idx) => {
-      const el = wordRefs.current[idx];
-      if (el) {
-        gsap.set(el, {
-          yPercent: idx === 0 ? 0 : -100,
-          autoAlpha: idx === 0 ? 1 : 0,
-        });
+      // 2. Physical Apple scroll-scrubbed expansion on the Architectural Stage
+      if (stageFrameRef.current) {
+        gsap.fromTo(
+          stageFrameRef.current,
+          { scale: 0.955, y: 20 },
+          {
+            scale: 1,
+            y: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stageFrameRef.current,
+              start: 'top 88%',
+              end: 'top 28%',
+              scrub: 0.45,
+            },
+          }
+        );
       }
-    });
 
-    const tl = gsap.timeline({ delay: initialDelay });
+      if (heroArtRef.current) {
+        gsap.fromTo(
+          heroArtRef.current,
+          { scale: 1.05 },
+          {
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stageFrameRef.current,
+              start: 'top 90%',
+              end: 'bottom 25%',
+              scrub: 0.5,
+            },
+          }
+        );
+      }
 
-    for (let i = 0; i < words.length - 1; i++) {
-      const currentEl = wordRefs.current[i];
-      const nextEl = wordRefs.current[i + 1];
-      const stepLabel = `hero-word-${i}`;
+      if (lensesWrapRef.current) {
+        gsap.fromTo(
+          lensesWrapRef.current.children,
+          { y: 22, opacity: 0.82 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.04,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stageFrameRef.current,
+              start: 'top 80%',
+              end: 'top 30%',
+              scrub: 0.4,
+            },
+          }
+        );
+      }
 
-      tl.to({}, { duration: pauseBetweenWords });
-      tl.to(currentEl, { yPercent: 100, autoAlpha: 0, duration: durationPerWord, ease: 'power3.out' }, stepLabel);
-      tl.to(nextEl, { yPercent: 0, autoAlpha: 1, duration: durationPerWord, ease: 'power3.out' }, stepLabel);
-    }
+      // 3. Apple Scroll-Illuminated Manifesto Bridge (Word-by-word contrast reveal)
+      if (manifestoRef.current) {
+        const wordEls = manifestoRef.current.querySelectorAll('.manifesto-word');
+        if (wordEls.length > 0) {
+          gsap.fromTo(
+            wordEls,
+            { opacity: 0.24 },
+            {
+              opacity: 1,
+              stagger: 0.04,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: manifestoRef.current,
+                start: 'top 82%',
+                end: 'bottom 48%',
+                scrub: 0.35,
+              },
+            }
+          );
+        }
+      }
+    }, section);
 
-    return () => {
-      tl.kill();
-    };
-  }, [words, initialDelay, durationPerWord, pauseBetweenWords]);
-
-  useEffect(() => {
-    const el = heroSectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsHeroInView(entry.isIntersecting),
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || userPaused || !isHeroInView) return;
-
-    const timer = window.setInterval(() => {
-      setActiveTabIdx((prev) => (prev + 1) % copy.tabs.length);
-    }, 3600);
-
-    return () => window.clearInterval(timer);
-  }, [userPaused, isHeroInView, copy.tabs.length]);
+    return () => ctx.revert();
+  }, [copy.manifesto]);
 
   const scrollTo = (selector: string) => {
     const lenis = getLenis();
     const el = document.querySelector(selector);
     if (lenis && el) {
-      lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.0 });
+      lenis.scrollTo(el as HTMLElement, { offset: -84, duration: 1.0 });
     } else if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const activeDemo = copy.tabs[activeTabIdx] || copy.tabs[0];
-
   return (
     <section
       id="hero"
-      ref={heroSectionRef}
-      className="relative w-full pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-24 lg:pb-16 lg:min-h-[88svh] lg:flex lg:items-center px-4 sm:px-6 overflow-hidden bg-[#F9F8F6]"
+      ref={sectionRef}
+      className="relative w-full pt-24 sm:pt-28 pb-20 sm:pb-28 px-4 sm:px-6 bg-[#F9F8F6] overflow-hidden"
     >
-      {/* Subtle Mineral Radial Wash */}
+      {/* Warm Architectural Daylight Wash */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[720px] -z-10"
         style={{
           background:
-            'radial-gradient(ellipse 75% 60% at 72% 38%, rgba(212, 192, 172, 0.24) 0%, rgba(249, 248, 246, 0) 70%), radial-gradient(ellipse 55% 50% at 15% 85%, rgba(229, 212, 192, 0.18) 0%, rgba(249, 248, 246, 0) 70%)',
+            'radial-gradient(ellipse 70% 50% at 50% 18%, rgba(212, 192, 172, 0.26) 0%, rgba(249, 248, 246, 0) 72%)',
         }}
       />
 
       <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-w-0">
-          {/* Left Column: Kinetic Lockup + Headline + Single Action Row */}
-          <div className="lg:col-span-6 min-w-0 flex flex-col items-start text-left">
-            {/* Clean Kinetic Mark + Plain Context Metadata (Zero nested wrapper pill) */}
-            <div className="inline-flex flex-wrap items-center gap-3 mb-4 sm:mb-5 max-w-full">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#1A1817] px-3 py-1.5 shrink-0">
-                <picture className="inline-flex items-center select-none pointer-events-none">
-                  <source srcSet="/assets/xpnd_logo_fluffy_pale_oak_v2_static.webp" type="image/webp" />
-                  <img
-                    src="/assets/xpnd_logo_fluffy_pale_oak_v2_static.png"
-                    alt="XPND"
-                    width={108}
-                    height={39}
-                    className="h-4 w-auto object-contain"
-                    loading="eager"
-                    decoding="sync"
-                  />
-                </picture>
-                <span className="h-1 w-1 rounded-full bg-[#D4C0AC]" aria-hidden="true" />
-                <span className="sr-only">Company</span>
-                <span aria-hidden="true" className="relative h-4 w-[78px] sm:w-[86px] overflow-hidden font-sans text-xs font-bold text-[#F9F8F6]">
-                  {words.map((word, index) => (
-                    <span
-                      key={word}
-                      ref={(el) => {
-                        wordRefs.current[index] = el;
-                      }}
-                      className="absolute inset-0 flex items-center whitespace-nowrap"
-                      style={{ opacity: index === 0 ? 1 : 0, visibility: index === 0 ? 'visible' : 'hidden' }}
-                    >
-                      {word}
-                    </span>
-                  ))}
-                </span>
-              </span>
-
-              <span className="font-mono text-xs font-medium text-[#5E4B43] tracking-tight">
-                {copy.audienceTag}
-              </span>
-            </div>
-
-            <h1 className="font-sans text-[31px] leading-[1.07] sm:text-[46px] lg:text-[52px] font-extrabold tracking-[-0.035em] text-[#1A1817] mb-4">
-              {copy.headlineLead}{' '}
-              <span className="text-[#5E4B43] font-serif italic font-normal tracking-[-0.015em]">
-                {copy.headlineAccent}
-              </span>
-            </h1>
-
-            <p className="font-body text-[15px] sm:text-[17px] text-[#1A1817]/80 leading-relaxed mb-6 max-w-[44ch]">
-              {copy.subtitle}
-            </p>
-
-            {/* Restrained Action Hierarchy: 1 Pill Primary + 1 Editorial Link */}
-            <div className="flex flex-wrap items-center gap-5 sm:gap-6 mb-4">
-              <a
-                href={contactAnchor}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo(contactAnchor);
-                }}
-                className="editorial-btn-pill group inline-flex h-[46px] sm:h-[50px] items-center justify-center gap-2 rounded-full bg-[#1A1817] px-5 sm:px-6 font-sans text-sm font-semibold text-[#F9F8F6] shadow-subtle hover:bg-[#5E4B43] whitespace-nowrap"
-              >
-                <span>{copy.primaryCta}</span>
-                <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1 shrink-0" />
-              </a>
-              <a
-                href={systemAnchor}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo(systemAnchor);
-                }}
-                className="editorial-link inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-[#1A1817] py-2 whitespace-nowrap"
-              >
-                <span>{copy.secondaryCta}</span>
-                <ArrowDown size={14} className="shrink-0 text-[#5E4B43]" />
-              </a>
-            </div>
-
-            <p className="font-mono text-xs text-[#5C5A58]">
-              {copy.proofLine}
-            </p>
+        {/* Centered LoveFrom × Apple Editorial Headline Block */}
+        <div className="mx-auto max-w-4xl text-center flex flex-col items-center">
+          <div className="hero-enter-item inline-flex items-center gap-2 rounded-full apple-btn-secondary px-4 py-1.5 mb-5">
+            <span className="h-2 w-2 rounded-full bg-[#3F6A58]" aria-hidden="true" />
+            <span className="font-sans text-xs font-semibold tracking-tight text-[#4A3A33]">
+              {copy.eyebrowTag}
+            </span>
           </div>
 
-          {/* Right Column: Clean Visual Focal Artifact (20/70/10 Interactive Canvas) */}
-          <div className="lg:col-span-6 min-w-0">
-            <div className="xpnd-window relative rounded-[24px] p-5 sm:p-7 text-[#F9F8F6] overflow-hidden">
-              {/* Top Chrome + Segmented Switch */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-5 border-b border-white/[0.10]">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#7CC9A8]" aria-hidden="true" />
-                  <span className="font-mono text-xs text-[#D6D1CA]">
-                    {copy.workspaceTitle}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setUserPaused((p) => !p)}
-                    aria-label={userPaused ? copy.resumeActionLabel : copy.pauseActionLabel}
-                    title={userPaused ? copy.pausedModeLabel : copy.liveModeLabel}
-                    className="editorial-press inline-flex h-6 w-6 items-center justify-center rounded-full text-[#C4BEB7] hover:text-white hover:bg-white/[0.08] transition-colors"
-                  >
-                    {userPaused ? <Play size={11} /> : <Pause size={11} />}
-                  </button>
-                </div>
+          <h1 className="hero-enter-item font-sans text-[32px] sm:text-[48px] lg:text-[56px] font-extrabold leading-[1.05] tracking-[-0.036em] text-[#1A1817] mb-4">
+            <span>{copy.headingPrimary}</span>{' '}
+            <span className="text-[#7A726B]">{copy.headingMuted}</span>
+          </h1>
 
-                <div
-                  role="tablist"
-                  aria-label={copy.tabsAriaLabel}
-                  className="inline-flex items-center rounded-full bg-white/[0.06] p-0.5 border border-white/[0.10]"
-                >
-                  {copy.tabs.map((tab, idx) => {
-                    const isActive = idx === activeTabIdx;
-                    return (
-                      <button
-                        key={tab.key}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => {
-                          setUserPaused(true);
-                          setActiveTabIdx(idx);
-                        }}
-                        className={`editorial-press rounded-full px-2.5 sm:px-3 py-1 font-sans text-xs font-semibold transition-[background-color,color] duration-200 min-h-[28px] ${
-                          isActive
-                            ? 'bg-[#F9F8F6] text-[#1A1817]'
-                            : 'text-[#C4BEB7] hover:text-white'
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+          <p className="hero-enter-item font-body text-base sm:text-[17px] text-[#5C5A58] leading-relaxed max-w-[50ch] mb-6">
+            {copy.subtitle}
+          </p>
 
-              {/* Main Module Header & Single Right Metric */}
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 pb-5">
-                <div>
-                  <span className="block font-mono text-xs uppercase tracking-wider text-[#E5D4C0] mb-1">
-                    {activeDemo.status}
-                  </span>
-                  <h2 className="font-sans text-lg sm:text-2xl font-bold text-white tracking-tight leading-snug">
-                    {activeDemo.title}
-                  </h2>
-                  <p className="font-body text-xs sm:text-sm text-[#C4BEB7] mt-1.5 sm:max-w-[38ch] leading-relaxed">
-                    {activeDemo.summary}
-                  </p>
-                </div>
+          <div className="hero-enter-item flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-9 sm:mb-10">
+            <a
+              href={contactAnchor}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo(contactAnchor);
+              }}
+              className="apple-btn-primary group inline-flex h-[50px] items-center justify-center gap-2.5 rounded-full px-7 font-sans text-sm font-semibold whitespace-nowrap"
+            >
+              <span>{copy.primaryCta}</span>
+              <ArrowRight
+                size={15}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 shrink-0"
+              />
+            </a>
 
-                <div className="shrink-0 flex sm:block items-baseline justify-between gap-2 sm:text-right pt-2 sm:pt-0 border-t sm:border-t-0 border-white/[0.08]">
-                  <div className="font-sans text-xl sm:text-2xl font-extrabold tracking-tight text-[#E5D4C0] tabular-nums whitespace-nowrap">
-                    {activeDemo.metricValue}
-                  </div>
-                  <div className="font-mono text-xs text-[#C4BEB7] whitespace-nowrap mt-0.5">
-                    {activeDemo.metricLabel}
-                  </div>
-                </div>
-              </div>
+            <a
+              href={systemAnchor}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo(systemAnchor);
+              }}
+              className="apple-btn-secondary inline-flex h-[50px] items-center justify-center gap-2 rounded-full px-6 font-sans text-sm font-semibold whitespace-nowrap"
+            >
+              <span>{copy.secondaryCta}</span>
+              <ArrowDown size={14} className="text-[#5E4B43] shrink-0" />
+            </a>
+          </div>
+        </div>
 
-              {/* Visual Ratio Bar (Immediate Focal Cue for 20 / 70 / 10 vs Progress for Tab 2 & 3) */}
-              {activeDemo.key === 'ratio' ? (
-                <div className="mb-5" aria-hidden="true">
-                  <div className="grid grid-cols-[2fr_7fr_1fr] gap-1 h-2.5 rounded-full overflow-hidden mb-1.5">
-                    <div className="bg-[#D4C0AC] rounded-l-full" />
-                    <div className="bg-[#3F6A58]" />
-                    <div className="bg-[#E5D4C0] rounded-r-full" />
-                  </div>
-                  <div className="grid grid-cols-[2fr_7fr_1fr] gap-1 font-mono text-xs text-[#C4BEB7]">
-                    <span>20%</span>
-                    <span>70%</span>
-                    <span className="text-right">10%</span>
-                  </div>
-                </div>
-              ) : (
-                <div className="mb-5 h-2 rounded-full bg-white/[0.08] overflow-hidden" aria-hidden="true">
-                  <div
-                    className={`h-full rounded-full transition-[width] duration-500 ${
-                      activeDemo.key === 'orchestrator' ? 'w-4/5 bg-[#D4C0AC]' : 'w-full bg-[#3F6A58]'
-                    }`}
-                  />
-                </div>
-              )}
+        {/* 1. Pure Unobstructed XPND 3D Hero Frame (Concentric 32px outer -> 22px inner) */}
+        <div
+          ref={stageFrameRef}
+          className="hero-enter-item mx-auto max-w-5xl rounded-[32px] mineral-card p-2.5 sm:p-3.5"
+        >
+          <div className="relative rounded-[22px] overflow-hidden bg-[#D9CCB9] optical-img-frame">
+            <div className="relative aspect-[16/8.8] sm:aspect-[16/8.2] w-full overflow-hidden">
+              <img
+                ref={heroArtRef}
+                src="/assets/luce/xpnd-light-hero.jpg"
+                alt="XPND"
+                width={1600}
+                height={900}
+                loading="eager"
+                decoding="sync"
+                className="h-full w-full object-cover object-center select-none pointer-events-none"
+              />
+            </div>
+          </div>
+        </div>
 
-              {/* Clean Hairline Rows (ZERO pill boxes around row tags or status) */}
-              <div className="divide-y divide-white/[0.08] border-t border-white/[0.10]">
-                {activeDemo.items.map((item) => (
-                  <div
-                    key={item.tag}
-                    className="flex items-center justify-between gap-3 py-3"
-                  >
-                    <div className="flex items-baseline gap-2.5 sm:gap-3 min-w-0">
-                      <span className="shrink-0 font-mono text-xs font-semibold text-[#E5D4C0] w-[76px] sm:w-20">
-                        {item.tag}
-                      </span>
-                      <span className="font-body text-xs sm:text-sm text-[#F9F8F6]/90 leading-snug">
-                        {item.text}
-                      </span>
-                    </div>
-                    <span className="shrink-0 font-mono text-xs text-[#A7EBC9] whitespace-nowrap">
-                      {item.state}
+        {/* 2. Three Standalone Tactile Informative Cards Directly Below (Zero overlap, zero truncation) */}
+        <div
+          ref={lensesWrapRef}
+          className="hero-enter-item mx-auto max-w-5xl mt-4 sm:mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
+        >
+          {copy.lenses.map((lens, idx) => {
+            const Icon = LENS_ICONS[idx] || Compass;
+            const tone = LENS_TONES[idx] || 'ceramic';
+            return (
+              <div
+                key={lens.ratio}
+                className="mineral-card mineral-card-interactive rounded-[24px] p-5 sm:p-6 flex items-start gap-4 text-left"
+              >
+                <TactileIcon icon={Icon} tone={tone} size="md" />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    <span className="font-sans text-xl font-extrabold tracking-tight text-[#1A1817] tabular-nums">
+                      {lens.ratio}
+                    </span>
+                    <span className="font-sans text-sm sm:text-[15px] font-bold text-[#1A1817] leading-snug">
+                      {lens.title}
                     </span>
                   </div>
-                ))}
+                  <p className="font-body text-xs sm:text-sm text-[#5C5A58] leading-relaxed mt-1">
+                    {lens.detail}
+                  </p>
+                </div>
               </div>
-            </div>
+            );
+          })}
+        </div>
+
+        {/* Act 2: Apple Scroll-Illuminated Editorial Manifesto */}
+        <div className="mx-auto max-w-4xl pt-24 sm:pt-36 pb-4 text-center">
+          <p
+            ref={manifestoRef}
+            className="font-sans text-[23px] sm:text-[34px] lg:text-[40px] font-bold leading-[1.2] tracking-[-0.028em] text-[#1A1817]"
+          >
+            {manifestoWords.map((word, index) => (
+              <React.Fragment key={`${word}-${index}`}>
+                <span className="manifesto-word inline-block transition-opacity duration-75">
+                  {word}
+                </span>
+                {index < manifestoWords.length - 1 ? ' ' : ''}
+              </React.Fragment>
+            ))}
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
+            {copy.manifestoPills.map((pill) => (
+              <span
+                key={pill}
+                style={{
+                  boxShadow:
+                    '0 0 0 1px rgba(26, 24, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(26, 24, 23, 0.04)',
+                }}
+                className="inline-flex items-center rounded-full bg-white px-4 py-1.5 font-sans text-xs font-semibold text-[#4A3A33]"
+              >
+                {pill}
+              </span>
+            ))}
           </div>
         </div>
       </div>

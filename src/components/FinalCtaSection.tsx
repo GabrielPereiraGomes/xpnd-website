@@ -8,9 +8,10 @@ import {
   Copy,
   Check,
   Mail,
-  Clock,
+  CalendarClock,
   ChevronDown,
 } from 'lucide-react';
+import { TactileIcon } from './TactileIcon';
 
 interface FinalCtaSectionProps {
   locale: Locale;
@@ -23,6 +24,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const [webhookDelivered, setWebhookDelivered] = useState(false);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -49,8 +51,6 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
   };
 
   const buildSummaryText = () => {
-    const baseMsg = buildWhatsAppUrl(undefined, locale);
-    void baseMsg;
     const prefix =
       locale === 'en'
         ? 'Hi XPND team, I would like to book a 45-min AI implementation & team training diagnostic.'
@@ -86,8 +86,6 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
     }
   };
 
-  const [webhookDelivered, setWebhookDelivered] = useState(false);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -118,7 +116,6 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
           return;
         }
 
-        // Graceful fallback before RESEND_API_KEY secret is attached in Cloudflare
         if (res.status === 503 || data.fallback) {
           window.location.href = getMailtoUrl();
           setSubmitted(true);
@@ -139,41 +136,50 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
   };
 
   return (
-    <section id={copy.sectionId} className="w-full py-24 md:py-28 px-4 sm:px-6 bg-[#F3EFEA]">
+    <section id={copy.sectionId} className="w-full py-24 sm:py-32 px-4 sm:px-6 bg-[#F9F8F6]">
       <div className="mx-auto max-w-6xl">
-        {/* Clean Side-by-Side Architectural Split (Flattened — no giant nested card boxes) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left Column: 45:00 Live Session Panel */}
-          <div className="lg:col-span-5 xpnd-window rounded-[32px] p-7 sm:p-9 text-[#F9F8F6] flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
+          {/* Left Column: Warm Luminous 45-Min Session Card */}
+          <div className="lg:col-span-5 rounded-[32px] mineral-card-featured p-7 sm:p-9 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-white/[0.10]">
-                <span className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-[#E5D4C0]">
-                  <span className="h-2 w-2 rounded-full bg-[#7CC9A8]" aria-hidden="true" />
-                  {copy.sessionBadge}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1 font-sans text-xs font-medium text-[#F9F8F6]">
-                  <Clock size={12} className="text-[#E5D4C0]" />
+              <div className="flex items-center justify-between gap-3 mb-7">
+                <TactileIcon icon={CalendarClock} tone="oak" size="lg" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-sans text-xs font-semibold text-[#4A3A33] shadow-subtle">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#3F6A58]" aria-hidden="true" />
                   <span>{copy.sessionFormat}</span>
                 </span>
               </div>
 
-              <div className="mb-6">
-                <div className="font-sans text-5xl sm:text-6xl font-extrabold tracking-[-0.04em] text-white tabular-nums leading-none mb-3">
+              <span className="block font-mono text-xs font-semibold uppercase tracking-wider text-[#5E4B43] mb-2">
+                {copy.sessionBadge}
+              </span>
+
+              <div className="flex items-baseline gap-2.5 mb-3">
+                <span className="font-sans text-5xl sm:text-6xl font-extrabold tracking-[-0.04em] text-[#1A1817] tabular-nums leading-none">
                   {copy.sessionDuration}
-                </div>
-                <p className="font-body text-sm text-[#D6D1CA] leading-relaxed">
-                  {copy.sessionSummary}
-                </p>
+                </span>
+                <span className="font-sans text-lg font-bold text-[#7A726B]">
+                  {copy.sessionUnit}
+                </span>
               </div>
 
-              <div className="divide-y divide-white/[0.10] border-t border-b border-white/[0.10] mb-7">
-                {copy.agenda.map((step) => (
+              <p className="font-body text-sm text-[#5C5A58] leading-relaxed mb-7">
+                {copy.sessionSummary}
+              </p>
+
+              <div className="divide-y divide-[#1A1817]/[0.07] border-t border-b border-[#1A1817]/[0.07] mb-8">
+                {copy.agenda.map((step, i) => (
                   <div
                     key={step.label}
                     className="flex items-center justify-between gap-3 py-3 text-sm"
                   >
-                    <span className="font-body text-[#F9F8F6]/90">{step.label}</span>
-                    <span className="font-mono text-xs text-[#E5D4C0] shrink-0 whitespace-nowrap tabular-nums">
+                    <div className="flex items-baseline gap-2.5 min-w-0">
+                      <span className="font-mono text-xs font-semibold text-[#7A726B] tabular-nums">
+                        0{i + 1}
+                      </span>
+                      <span className="font-body text-[#1A1817] truncate">{step.label}</span>
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-[#5E4B43] shrink-0 tabular-nums">
                       {step.duration}
                     </span>
                   </div>
@@ -186,37 +192,35 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                 href={buildWhatsAppUrl(undefined, locale)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-btn-pill flex h-[50px] items-center justify-center gap-2.5 rounded-full bg-[#F9F8F6] px-6 font-sans text-sm font-semibold text-[#1A1817] hover:bg-[#D4C0AC]"
+                className="apple-btn-primary flex h-[50px] items-center justify-center gap-2.5 rounded-full px-6 font-sans text-sm font-semibold"
               >
-                <MessageSquare size={17} />
+                <MessageSquare size={16} />
                 <span>{copy.whatsappBtn}</span>
               </a>
 
               <a
                 href={`mailto:${siteConfig.contacts.emailGeneral}`}
-                className="editorial-btn-pill flex h-[44px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 font-sans text-xs font-semibold text-white hover:bg-white/[0.14]"
+                className="apple-btn-secondary flex h-[44px] items-center justify-center gap-2 rounded-full px-5 font-sans text-xs font-semibold"
               >
-                <Mail size={15} />
+                <Mail size={14} />
                 <span>{siteConfig.contacts.emailGeneral}</span>
               </a>
 
-              <p className="font-body text-xs text-[#C4BEB7] text-center mt-1">
+              <p className="font-body text-xs text-[#7A726B] text-center mt-1">
                 {copy.sessionFooterNote}
               </p>
             </div>
           </div>
 
-          {/* Right Column: Low-Friction Diagnostic Form on Light Editorial Surface */}
-          <div className="lg:col-span-7 rounded-[32px] bg-[#F9F8F6] p-7 sm:p-10 md:p-12 border border-[#1A1817]/[0.09] shadow-elevated flex flex-col justify-center">
+          {/* Right Column: Tactile Ceramic Form Card with Multi-Layer Input Shadows */}
+          <div className="lg:col-span-7 rounded-[32px] mineral-card p-7 sm:p-10 md:p-11 flex flex-col justify-center">
             {submitted ? (
               <div className="py-6 text-center">
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#3F6A58] text-white">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#3F6A58] text-white shadow-subtle">
                   <CheckCircle2 size={24} />
                 </div>
                 <h3 className="font-sans text-xl font-bold text-[#1A1817] mb-2">
-                  {webhookDelivered
-                    ? copy.submittedWebhookTitle
-                    : copy.submittedDraftTitle}
+                  {webhookDelivered ? copy.submittedWebhookTitle : copy.submittedDraftTitle}
                 </h3>
                 <p className="font-body text-sm text-[#5C5A58] leading-relaxed mb-6 max-w-md mx-auto">
                   {submitError
@@ -231,7 +235,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                     href={buildWhatsAppUrl(buildSummaryText(), locale)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-btn-pill inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1A1817] px-6 font-sans text-sm font-semibold text-[#F9F8F6] hover:bg-[#5E4B43]"
+                    className="apple-btn-primary inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 font-sans text-sm font-semibold"
                   >
                     <MessageSquare size={16} />
                     <span>{copy.whatsappSendBtn}</span>
@@ -239,7 +243,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
 
                   <a
                     href={getMailtoUrl()}
-                    className="editorial-btn-pill inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#1A1817]/[0.18] bg-white px-5 font-sans text-sm font-semibold text-[#1A1817] hover:bg-[#F3EFEA]"
+                    className="apple-btn-secondary inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 font-sans text-sm font-semibold"
                   >
                     <Mail size={16} />
                     <span>{copy.mailtoOpenBtn}</span>
@@ -270,20 +274,17 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
               </div>
             ) : (
               <div>
-                <div className="mb-6">
-                  <h2 className="font-sans text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#1A1817] leading-tight mb-2">
-                    {copy.formHeadingLead}{' '}
-                    <span className="text-[#5E4B43] font-serif italic font-medium">
-                      {copy.formHeadingAccent}
-                    </span>
+                <div className="mb-7">
+                  <h2 className="font-sans text-2xl sm:text-[34px] font-extrabold tracking-[-0.03em] text-[#1A1817] leading-tight mb-2">
+                    <span>{copy.formHeadingPrimary}</span>{' '}
+                    <span className="text-[#7A726B]">{copy.formHeadingMuted}</span>
                   </h2>
-                  <p className="font-body text-sm sm:text-base text-[#5C5A58]">
+                  <p className="font-body text-sm text-[#5C5A58]">
                     {copy.formSubtitle}
                   </p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Anti-spam honeypot (hidden from real users & screen readers) */}
                   <div className="sr-only" aria-hidden="true">
                     <label htmlFor="diag-gotcha">Website</label>
                     <input
@@ -296,11 +297,12 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                       onChange={handleChange}
                     />
                   </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
                         htmlFor="diag-name"
-                        className="block font-mono text-xs font-medium text-[#5E4B43] uppercase tracking-wider mb-1.5"
+                        className="block font-sans text-xs font-semibold text-[#4A3A33] mb-1.5"
                       >
                         {copy.fields.nameLabel}
                       </label>
@@ -313,14 +315,14 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                         value={formData.name}
                         onChange={handleChange}
                         placeholder={copy.fields.namePlaceholder}
-                        className="w-full rounded-2xl border border-[#1A1817]/[0.16] bg-white px-4 py-3 text-base sm:text-sm text-[#1A1817] transition-colors focus:border-[#1A1817]"
+                        className="mineral-input w-full rounded-[15px] px-4 py-3 text-base sm:text-sm text-[#1A1817]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="diag-phone"
-                        className="block font-mono text-xs font-medium text-[#5E4B43] uppercase tracking-wider mb-1.5"
+                        className="block font-sans text-xs font-semibold text-[#4A3A33] mb-1.5"
                       >
                         {copy.fields.phoneLabel}
                       </label>
@@ -333,7 +335,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder={copy.fields.phonePlaceholder}
-                        className="w-full rounded-2xl border border-[#1A1817]/[0.16] bg-white px-4 py-3 text-base sm:text-sm text-[#1A1817] transition-colors focus:border-[#1A1817]"
+                        className="mineral-input w-full rounded-[15px] px-4 py-3 text-base sm:text-sm text-[#1A1817]"
                       />
                     </div>
                   </div>
@@ -341,7 +343,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                   <div>
                     <label
                       htmlFor="diag-company"
-                      className="block font-mono text-xs font-medium text-[#5E4B43] uppercase tracking-wider mb-1.5"
+                      className="block font-sans text-xs font-semibold text-[#4A3A33] mb-1.5"
                     >
                       {copy.fields.companyLabel}
                     </label>
@@ -354,7 +356,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                       value={formData.company}
                       onChange={handleChange}
                       placeholder={copy.fields.companyPlaceholder}
-                      className="w-full rounded-2xl border border-[#1A1817]/[0.16] bg-white px-4 py-3 text-base sm:text-sm text-[#1A1817] transition-colors focus:border-[#1A1817]"
+                      className="mineral-input w-full rounded-[15px] px-4 py-3 text-base sm:text-sm text-[#1A1817]"
                     />
                   </div>
 
@@ -363,11 +365,13 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                       type="button"
                       onClick={() => setShowDetails((prev) => !prev)}
                       aria-expanded={showDetails}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#5E4B43] hover:text-[#1A1817] transition-colors py-2 min-h-[36px]"
+                      className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#5E4B43] hover:text-[#1A1817] transition-colors py-1.5 min-h-[36px]"
                     >
                       <ChevronDown
                         size={14}
-                        className={`transition-transform duration-200 ${showDetails ? 'rotate-180' : ''}`}
+                        className={`transition-transform duration-200 ${
+                          showDetails ? 'rotate-180' : ''
+                        }`}
                       />
                       <span>
                         {showDetails
@@ -378,12 +382,12 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                   </div>
 
                   {showDetails && (
-                    <div className="space-y-4 pt-3 border-t border-[#1A1817]/[0.08]">
+                    <div className="space-y-4 pt-3 border-t border-[#1A1817]/[0.07]">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label
                             htmlFor="diag-email"
-                            className="block font-mono text-xs font-medium text-[#5E4B43] uppercase tracking-wider mb-1.5"
+                            className="block font-sans text-xs font-semibold text-[#4A3A33] mb-1.5"
                           >
                             {copy.fields.emailLabel}
                           </label>
@@ -395,14 +399,14 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                             value={formData.email}
                             onChange={handleChange}
                             placeholder={copy.fields.emailPlaceholder}
-                            className="w-full rounded-2xl border border-[#1A1817]/[0.16] bg-white px-4 py-3 text-base sm:text-sm text-[#1A1817] transition-colors focus:border-[#1A1817]"
+                            className="mineral-input w-full rounded-[15px] px-4 py-3 text-base sm:text-sm text-[#1A1817]"
                           />
                         </div>
 
                         <div>
                           <label
                             htmlFor="diag-employees"
-                            className="block font-mono text-xs font-medium text-[#5E4B43] uppercase tracking-wider mb-1.5"
+                            className="block font-sans text-xs font-semibold text-[#4A3A33] mb-1.5"
                           >
                             {copy.fields.employeesLabel}
                           </label>
@@ -411,7 +415,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                             name="employees"
                             value={formData.employees}
                             onChange={handleChange}
-                            className="w-full rounded-2xl border border-[#1A1817]/[0.16] bg-white px-4 py-3 text-base sm:text-sm text-[#1A1817] transition-colors focus:border-[#1A1817]"
+                            className="mineral-input w-full rounded-[15px] px-4 py-3 text-base sm:text-sm text-[#1A1817]"
                           >
                             {copy.fields.employeeOptions.map((opt) => (
                               <option key={opt} value={opt}>
@@ -425,7 +429,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                       <div>
                         <label
                           htmlFor="diag-segment"
-                          className="block font-mono text-xs font-medium text-[#5E4B43] uppercase tracking-wider mb-1.5"
+                          className="block font-sans text-xs font-semibold text-[#4A3A33] mb-1.5"
                         >
                           {copy.fields.segmentLabel}
                         </label>
@@ -436,14 +440,14 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                           value={formData.segment}
                           onChange={handleChange}
                           placeholder={copy.fields.segmentPlaceholder}
-                          className="w-full rounded-2xl border border-[#1A1817]/[0.16] bg-white px-4 py-3 text-base sm:text-sm text-[#1A1817] transition-colors focus:border-[#1A1817]"
+                          className="mineral-input w-full rounded-[15px] px-4 py-3 text-base sm:text-sm text-[#1A1817]"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="diag-bottleneck"
-                          className="block font-mono text-xs font-medium text-[#5E4B43] uppercase tracking-wider mb-1.5"
+                          className="block font-sans text-xs font-semibold text-[#4A3A33] mb-1.5"
                         >
                           {copy.fields.bottleneckLabel}
                         </label>
@@ -454,7 +458,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                           value={formData.bottleneck}
                           onChange={handleChange}
                           placeholder={copy.fields.bottleneckPlaceholder}
-                          className="w-full rounded-2xl border border-[#1A1817]/[0.16] bg-white px-4 py-3 text-base sm:text-sm text-[#1A1817] transition-colors focus:border-[#1A1817] resize-none"
+                          className="mineral-input w-full rounded-[15px] px-4 py-3 text-base sm:text-sm text-[#1A1817] resize-none"
                         />
                       </div>
                     </div>
@@ -463,13 +467,13 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ locale, copy }
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="editorial-btn-pill flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#1A1817] font-sans font-semibold text-sm sm:text-base text-[#F9F8F6] shadow-subtle hover:bg-[#5E4B43] disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="apple-btn-primary flex h-[52px] w-full items-center justify-center gap-2 rounded-full font-sans font-semibold text-sm sm:text-base disabled:opacity-60 disabled:cursor-not-allowed mt-2"
                   >
                     <span>{isSubmitting ? copy.submitLoading : copy.submitIdle}</span>
-                    <Send size={16} />
+                    <Send size={15} />
                   </button>
 
-                  <p className="font-mono text-xs text-[#5C5A58] text-center">
+                  <p className="font-body text-xs text-[#7A726B] text-center pt-1">
                     {copy.privacyNote}
                   </p>
                 </form>

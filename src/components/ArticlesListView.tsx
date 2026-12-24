@@ -1,12 +1,19 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, Clock, Calendar } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock, Calendar, FileText, Compass } from 'lucide-react';
 import { Locale, getLocalizedPath } from '../site.config';
-import { ARTICLES, getArticleUrlPath } from '../data/articles';
+import { ARTICLES, ArticleBlock, getArticleUrlPath } from '../data/articles';
+import { TactileIcon } from './TactileIcon';
 
 interface ArticlesListViewProps {
   locale: Locale;
   onNavigate: (path: string, hash?: string) => void;
 }
+
+const findCoverImage = (blocks: ArticleBlock[]) =>
+  blocks.find(
+    (b): b is Extract<ArticleBlock, { type: 'image' }> =>
+      b.type === 'image' && b.src.includes('capa-')
+  );
 
 export const ArticlesListView: React.FC<ArticlesListViewProps> = ({
   locale,
@@ -16,96 +23,208 @@ export const ArticlesListView: React.FC<ArticlesListViewProps> = ({
   const contactAnchor = isPt ? '#contato' : '#contact';
   const homePath = getLocalizedPath(locale);
 
+  const [featuredArticle, ...restArticles] = ARTICLES;
+
   return (
-    <div className="pt-28 sm:pt-36 pb-24">
-      {/* Editorial Header */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 pb-14 border-b border-[#1A1817]/[0.08]">
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#F3EFEA] px-3.5 py-1.5 border border-[#1A1817]/[0.08] mb-6">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#3F6A58]" aria-hidden="true" />
-          <span className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#5E4B43]">
+    <div className="pt-28 sm:pt-36 pb-24 sm:pb-32 bg-[#F9F8F6]">
+      {/* Editorial Header — Pure Apple Bicolor Display */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-12 sm:pb-16">
+        <div className="inline-flex items-center gap-2 rounded-full apple-btn-secondary px-4 py-1.5 mb-6">
+          <span className="h-2 w-2 rounded-full bg-[#3F6A58]" aria-hidden="true" />
+          <span className="font-sans text-xs font-semibold tracking-tight text-[#4A3A33]">
             {isPt ? 'XPND Editorial · Campo & Arquitetura' : 'XPND Editorial · Field Notes & Architecture'}
           </span>
         </div>
 
-        <h1 className="font-sans text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.06] text-[#1A1817] max-w-3xl [text-wrap:balance]">
-          {isPt ? 'Análises práticas sobre ' : 'Practical breakdowns on '}
-          <span className="font-serif italic font-medium text-[#5E4B43]">
-            {isPt ? 'agentes de IA e operação real.' : 'AI agents & real operations.'}
+        <h1 className="font-sans text-[34px] sm:text-[50px] lg:text-[58px] font-extrabold tracking-[-0.036em] leading-[1.05] text-[#1A1817] max-w-4xl">
+          <span>{isPt ? 'Ensaios e análises.' : 'Essays and field notes.'}</span>{' '}
+          <span className="text-[#7A726B]">
+            {isPt
+              ? 'IA aplicada, fluxos privados e bom gosto.'
+              : 'Applied AI, private systems, and taste.'}
           </span>
         </h1>
 
-        <p className="mt-5 font-body text-base sm:text-lg leading-[1.65] text-[#5C5A58] max-w-[62ch] [text-wrap:pretty]">
+        <p className="mt-5 font-body text-base sm:text-lg leading-relaxed text-[#5C5A58] max-w-[58ch]">
           {isPt
-            ? 'Sinal acima do ruído. Guias testados na prática por Gabriel Gomes (CEO da XPND) sobre agentes autônomos, arquitetura privada, automação e soberania de dados.'
-            : 'Signal over noise. Field-tested playbooks by Gabriel Gomes (CEO, XPND) on autonomous agents, private workflows, automation, and data sovereignty.'}
+            ? 'Sinal acima do ruído. Guias práticos por Gabriel Gomes sobre operação com agentes, soberania de dados e construção de marca.'
+            : 'Signal over noise. Field-tested breakdowns by Gabriel Gomes on agent operations, data sovereignty, and brand craft.'}
         </p>
       </section>
 
-      {/* Articles Index */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 pt-12">
-        <div className="divide-y divide-[#1A1817]/[0.08]">
-          {ARTICLES.map((entry) => {
+      {/* Featured Lead Essay (Apple Newsroom Panoramic Card) */}
+      {featuredArticle && (() => {
+        const content = featuredArticle[locale];
+        const url = getArticleUrlPath(locale, featuredArticle);
+        const cover = findCoverImage(content.blocks);
+
+        return (
+          <section className="mx-auto max-w-6xl px-4 sm:px-6 mb-8">
+            <article>
+              <a
+                href={url}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(url);
+                }}
+                className="group block rounded-[32px] mineral-card mineral-card-interactive p-3.5 sm:p-5"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center">
+                  {cover && (
+                    <div className="lg:col-span-6">
+                      <div className="relative aspect-[16/10] w-full rounded-[22px] overflow-hidden bg-[#EAE4DC] optical-img-frame">
+                        <img
+                          src={cover.src}
+                          alt={cover.alt}
+                          loading="eager"
+                          decoding="async"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 ease-apple group-hover:scale-[1.02] select-none"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className={`${cover ? 'lg:col-span-6' : 'lg:col-span-12'} px-2 sm:px-3 py-2`}>
+                    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 mb-4">
+                      <span className="rounded-full bg-[#F3EFEA] px-3 py-1 font-mono text-[11px] font-semibold text-[#5E4B43]">
+                        {content.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#7A726B] tabular-nums">
+                        <Calendar size={13} />
+                        {content.publishedLabel}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#7A726B] tabular-nums">
+                        <Clock size={13} />
+                        {content.readTime}
+                      </span>
+                    </div>
+
+                    <h2 className="font-sans text-2xl sm:text-[30px] font-extrabold tracking-[-0.028em] leading-[1.15] text-[#1A1817] group-hover:text-[#5E4B43] transition-colors duration-200 mb-3.5">
+                      {content.title}
+                    </h2>
+
+                    <p className="font-body text-sm sm:text-base leading-relaxed text-[#5C5A58] mb-6 max-w-[60ch]">
+                      {content.excerpt}
+                    </p>
+
+                    <div className="pt-5 border-t border-[#1A1817]/[0.07] flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={featuredArticle.author.avatar}
+                          alt={featuredArticle.author.name}
+                          width={38}
+                          height={38}
+                          className="h-9 w-9 rounded-full object-cover optical-img-frame"
+                        />
+                        <div className="leading-tight">
+                          <p className="font-sans text-xs sm:text-sm font-bold text-[#1A1817]">
+                            {featuredArticle.author.name}
+                          </p>
+                          <p className="font-mono text-[11px] text-[#7A726B]">
+                            {featuredArticle.author.roleByLocale[locale]} · {featuredArticle.author.handle}
+                          </p>
+                        </div>
+                      </div>
+
+                      <span className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-[#1A1817] group-hover:text-[#5E4B43] transition-colors duration-150">
+                        <span>{isPt ? 'Ler ensaio' : 'Read essay'}</span>
+                        <ArrowRight
+                          size={15}
+                          className="transition-transform duration-200 group-hover:translate-x-1"
+                        />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </section>
+        );
+      })()}
+
+      {/* Archive Grid — Elevated Ceramic Cards */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-6">
+          {restArticles.map((entry) => {
             const content = entry[locale];
             const url = getArticleUrlPath(locale, entry);
+            const cover = findCoverImage(content.blocks);
+
             return (
-              <article key={entry.id} className="py-10 first:pt-2 group">
+              <article key={entry.id}>
                 <a
                   href={url}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(url);
                   }}
-                  className="block rounded-[24px] -mx-4 px-4 py-6 sm:-mx-6 sm:px-6 transition-colors duration-200 hover:bg-[#F3EFEA]/75"
+                  className="group block rounded-[28px] mineral-card mineral-card-interactive p-5 sm:p-7"
                 >
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.05em] text-[#5E4B43]">
-                      {content.category}
-                    </span>
-                    <span className="text-[#D4C0AC]" aria-hidden="true">/</span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5C5A58] tabular-nums">
-                      <Calendar size={13} className="text-[#8B746B]" />
-                      {content.publishedLabel}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5C5A58] tabular-nums">
-                      <Clock size={13} className="text-[#8B746B]" />
-                      {content.readTime}
-                    </span>
-                  </div>
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                    <div className={cover ? 'lg:col-span-8' : 'lg:col-span-12'}>
+                      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 mb-3.5">
+                        {!cover && <TactileIcon icon={FileText} tone="ceramic" size="sm" />}
+                        <span className="rounded-full bg-[#F3EFEA] px-3 py-1 font-mono text-[11px] font-semibold text-[#5E4B43]">
+                          {content.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#7A726B] tabular-nums">
+                          <Calendar size={13} />
+                          {content.publishedLabel}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#7A726B] tabular-nums">
+                          <Clock size={13} />
+                          {content.readTime}
+                        </span>
+                      </div>
 
-                  <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-[1.18] text-[#1A1817] group-hover:text-[#5E4B43] transition-colors duration-200 max-w-3xl [text-wrap:balance]">
-                    {content.title}
-                  </h2>
+                      <h2 className="font-sans text-xl sm:text-2xl font-extrabold tracking-[-0.025em] leading-[1.18] text-[#1A1817] group-hover:text-[#5E4B43] transition-colors duration-200 max-w-3xl mb-2.5">
+                        {content.title}
+                      </h2>
 
-                  <p className="mt-3.5 font-body text-base leading-[1.65] text-[#5C5A58] max-w-[65ch] [text-wrap:pretty]">
-                    {content.excerpt}
-                  </p>
+                      <p className="font-body text-sm sm:text-base leading-relaxed text-[#5C5A58] max-w-[64ch] mb-5">
+                        {content.excerpt}
+                      </p>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={entry.author.avatar}
-                        alt={entry.author.name}
-                        width={36}
-                        height={36}
-                        className="h-9 w-9 rounded-full object-cover border border-[#1A1817]/[0.10]"
-                      />
-                      <div className="leading-tight">
-                        <p className="font-sans text-sm font-semibold text-[#1A1817]">
-                          {entry.author.name}
-                        </p>
-                        <p className="font-mono text-xs text-[#5C5A58]">
-                          {entry.author.roleByLocale[locale]} · {entry.author.handle}
-                        </p>
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#1A1817]/[0.07]">
+                        <div className="flex items-center gap-2.5">
+                          <img
+                            src={entry.author.avatar}
+                            alt={entry.author.name}
+                            width={32}
+                            height={32}
+                            className="h-8 w-8 rounded-full object-cover optical-img-frame"
+                          />
+                          <span className="font-sans text-xs font-semibold text-[#1A1817]">
+                            {entry.author.name}
+                          </span>
+                          <span className="font-mono text-[11px] text-[#7A726B]">
+                            · {entry.author.handle}
+                          </span>
+                        </div>
+
+                        <span className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-[#1A1817] group-hover:text-[#5E4B43] transition-colors duration-150">
+                          <span>{isPt ? 'Ler completo' : 'Read full guide'}</span>
+                          <ArrowRight
+                            size={15}
+                            className="transition-transform duration-200 group-hover:translate-x-1"
+                          />
+                        </span>
                       </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-[#1A1817] group-hover:text-[#5E4B43] transition-colors duration-150">
-                      <span>{isPt ? 'Ler artigo completo' : 'Read full guide'}</span>
-                      <ArrowRight
-                        size={16}
-                        className="transition-transform duration-200 group-hover:translate-x-1"
-                      />
-                    </span>
+                    {cover && (
+                      <div className="lg:col-span-4 order-first lg:order-last">
+                        <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden bg-[#EAE4DC] optical-img-frame">
+                          <img
+                            src={cover.src}
+                            alt={cover.alt}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover object-center transition-transform duration-500 ease-apple group-hover:scale-[1.025] select-none"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </a>
               </article>
@@ -114,33 +233,41 @@ export const ArticlesListView: React.FC<ArticlesListViewProps> = ({
         </div>
       </section>
 
-      {/* Quiet Diagnostic Band */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 mt-12">
-        <div className="rounded-[28px] bg-[#F3EFEA] border border-[#1A1817]/[0.08] p-7 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="max-w-xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#5E4B43] mb-2">
-              {isPt ? 'Implementação Privada XPND' : 'XPND Private Implementation'}
-            </p>
-            <h2 className="font-sans text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#1A1817]">
-              {isPt
-                ? 'Quer essa disciplina de IA rodando com segurança na sua empresa?'
-                : 'Want this level of AI discipline running privately inside your company?'}
-            </h2>
-            <p className="mt-2 font-body text-sm sm:text-base text-[#5C5A58] leading-[1.6]">
-              {isPt
-                ? 'Estruturamos fluxos privados de IA e treinamento personalizado para equipes de 3 a 30 pessoas.'
-                : 'We design private AI workflows and custom 1-on-1 team training for 3–30 person companies.'}
-            </p>
+      {/* Warm Champagne 1-on-1 Diagnostic Conversion Card */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 mt-14 sm:mt-16">
+        <div className="rounded-[32px] mineral-card-featured p-7 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="flex items-start gap-4 max-w-2xl">
+            <TactileIcon icon={Compass} tone="oak" size="lg" className="hidden sm:inline-flex" />
+            <div>
+              <h2 className="font-sans text-xl sm:text-2xl font-extrabold tracking-[-0.025em] text-[#1A1817]">
+                <span>
+                  {isPt
+                    ? 'Quer essa arquitetura na sua rotina?'
+                    : 'Want this architecture running in your week?'}
+                </span>{' '}
+                <span className="text-[#7A726B]">
+                  {isPt
+                    ? 'Comece em uma conversa 1-on-1 de 45 minutos.'
+                    : 'Start with a private 45-minute 1-on-1 diagnostic.'}
+                </span>
+              </h2>
+              <p className="mt-2 font-body text-sm sm:text-base text-[#5C5A58] leading-relaxed">
+                {isPt
+                  ? 'Desenhamos fluxos privados, posicionamento de marca e treinamento prático sob medida.'
+                  : 'We build private workflows, brand positioning, and hands-on team coaching tailored to your stage.'}
+              </p>
+            </div>
           </div>
+
           <a
             href={`${homePath}${contactAnchor}`}
             onClick={(e) => {
               e.preventDefault();
               onNavigate(homePath, contactAnchor);
             }}
-            className="editorial-btn-pill shrink-0 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1A1817] px-6 font-sans text-sm font-semibold text-[#F9F8F6] hover:bg-[#5E4B43]"
+            className="apple-btn-primary shrink-0 inline-flex h-[50px] items-center justify-center gap-2 rounded-full px-7 font-sans text-sm font-semibold"
           >
-            <span>{isPt ? 'Agendar diagnóstico' : 'Book a diagnostic'}</span>
+            <span>{isPt ? 'Agendar 1-on-1' : 'Book 1-on-1 call'}</span>
             <ArrowUpRight size={16} />
           </a>
         </div>

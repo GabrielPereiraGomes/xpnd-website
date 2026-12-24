@@ -1,229 +1,236 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { CheckCircle2, ArrowUpRight } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Gauge, Layers, Boxes } from 'lucide-react';
 import { SiteDictionary } from '../i18n/types';
-import { getLenis } from '../hooks/useLenisScroll';
-import { SpotkitDiagram } from './SpotkitDiagram';
-
-gsap.registerPlugin(ScrollTrigger);
+import { TactileIcon, TactileIconTone } from './TactileIcon';
 
 interface StickyShowcaseSectionProps {
   copy: SiteDictionary['showcase'];
-  contactAnchor: string;
 }
 
-export const StickyShowcaseSection: React.FC<StickyShowcaseSectionProps> = ({
-  copy,
-  contactAnchor,
-}) => {
+const CHAPTER_ICONS = [Gauge, Layers, Boxes];
+const CHAPTER_TONES: TactileIconTone[] = ['oak', 'ceramic', 'moss'];
+
+export const StickyShowcaseSection: React.FC<StickyShowcaseSectionProps> = ({ copy }) => {
   const [activeIdx, setActiveIdx] = useState(0);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const modules = copy.modules;
+  const chapterRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const chapters = copy.chapters;
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
+    const els = chapterRefs.current.filter((el): el is HTMLDivElement => el !== null);
+    if (els.length === 0) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
-    const mm = gsap.matchMedia();
+        if (visible.length > 0) {
+          const idxAttr = visible[0].target.getAttribute('data-chapter-idx');
+          if (idxAttr !== null) {
+            setActiveIdx(Number(idxAttr));
+          }
+        }
+      },
+      {
+        rootMargin: '-28% 0px -34% 0px',
+        threshold: [0.15, 0.4, 0.65],
+      }
+    );
 
-    mm.add('(min-width: 1024px)', () => {
-      ScrollTrigger.create({
-        trigger: track,
-        start: 'top top+=90',
-        end: 'bottom bottom-=90',
-        scrub: true,
-        onUpdate: (self) => {
-          const next = Math.min(
-            modules.length - 1,
-            Math.max(0, Math.floor(self.progress * modules.length))
-          );
-          setActiveIdx(next);
-        },
-      });
-    });
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [chapters.length]);
 
-    return () => mm.revert();
-  }, [modules.length]);
-
-  const handleSelectModule = (idx: number) => {
-    setActiveIdx(idx);
-    const track = trackRef.current;
-    if (!track || window.innerWidth < 1024) return;
-
-    const rect = track.getBoundingClientRect();
-    const trackTop = window.scrollY + rect.top;
-    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-    const targetScroll = trackTop + (idx / modules.length) * scrollable + 20;
-
-    const lenis = getLenis();
-    if (lenis) {
-      lenis.scrollTo(targetScroll, { duration: 0.7 });
-    } else {
-      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-    }
-  };
-
-  const active = modules[activeIdx] || modules[0];
+  const activeChapter = chapters[activeIdx] || chapters[0];
 
   return (
-    <section id={copy.sectionId} className="w-full bg-[#F3EFEA] px-4 sm:px-6 py-20 lg:py-0">
-      <div ref={trackRef} className="mx-auto max-w-6xl lg:min-h-[250vh] lg:py-24">
-        <div className="lg:sticky lg:top-24">
-          {/* Header + Module Switcher */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div className="max-w-xl">
-              <h2 className="font-sans text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#1A1817] leading-tight">
-                {copy.headingLead}{' '}
-                <span className="text-[#5E4B43] font-serif italic font-medium">
-                  {copy.headingAccent}
-                </span>
-              </h2>
-            </div>
+    <section
+      id={copy.sectionId}
+      className="w-full bg-[#F3EFEA] py-24 sm:py-32 px-4 sm:px-6"
+    >
+      <div className="mx-auto max-w-6xl">
+        {/* Section Heading — Pure Apple Bicolor Display */}
+        <div className="max-w-3xl mb-14 sm:mb-20">
+          <h2 className="font-sans text-[28px] sm:text-[42px] lg:text-[48px] font-extrabold leading-[1.07] tracking-[-0.032em] text-[#1A1817]">
+            <span>{copy.headingPrimary}</span>{' '}
+            <span className="text-[#7A726B]">{copy.headingMuted}</span>
+          </h2>
+        </div>
 
-            <div
-              role="tablist"
-              aria-label={copy.tablistAria}
-              className="inline-flex flex-wrap items-center gap-1 rounded-2xl sm:rounded-full bg-[#F9F8F6] p-1.5 border border-[#1A1817]/[0.09] shadow-subtle"
-            >
-              {modules.map((mod, idx) => {
-                const isSelected = idx === activeIdx;
-                return (
-                  <button
-                    key={mod.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => handleSelectModule(idx)}
-                    className={`editorial-press rounded-full px-3.5 py-2 font-sans text-xs font-semibold whitespace-nowrap transition-[background-color,color] duration-200 min-h-[36px] ${
-                      isSelected
-                        ? 'bg-[#1A1817] text-[#F9F8F6] shadow-subtle'
-                        : 'text-[#5C5A58] hover:text-[#1A1817]'
-                    }`}
-                  >
-                    {mod.tabLabel}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        {/* DESKTOP (>= 1024px): True Interleaved Scrollytelling — Scrolling Chapters Left + Sticky Morphing Luce Stage Right */}
+        <div className="hidden lg:grid lg:grid-cols-12 lg:gap-12 items-start">
+          {/* Left Scrolling Narrative Column */}
+          <div className="lg:col-span-5 space-y-24 py-8">
+            {chapters.map((chapter, idx) => {
+              const isActive = idx === activeIdx;
+              const Icon = CHAPTER_ICONS[idx] || Gauge;
+              const tone = CHAPTER_TONES[idx] || 'ceramic';
 
-          {/* Open Architectural Split (Directly on editorial surface + Right Live System Window — ZERO nested cards) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-8 border-t border-[#1A1817]/[0.10]">
-            {/* Narrative Pane + Spotkit Deterministic Illustration */}
-            <div className="lg:col-span-6 space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-                <div className="shrink-0">
-                  <SpotkitDiagram type={active.diagramType} className="w-32 h-32 sm:w-36 sm:h-36" />
-                </div>
-                <div>
-                  <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-[#5E4B43] mb-2">
-                    {active.num} / 04
-                  </span>
-                  <h3 className="font-sans text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#1A1817] leading-snug">
-                    {active.title}
-                  </h3>
-                </div>
-              </div>
-
-              <p className="font-body text-sm sm:text-base text-[#1A1817]/80 leading-relaxed max-w-[54ch]">
-                {active.problemSolved}
-              </p>
-
-              <ul className="space-y-2.5 pt-4 border-t border-[#1A1817]/[0.08]">
-                {active.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 font-body text-sm text-[#1A1817]/85">
-                    <CheckCircle2 size={17} className="text-[#3F6A58] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Right Dark Surface (Flattened rows separated by hairlines, zero pill soup) */}
-            <div className="lg:col-span-6 xpnd-window rounded-[24px] p-6 sm:p-8 text-[#F9F8F6]">
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-5 border-b border-white/[0.10]">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#D4C0AC]" aria-hidden="true" />
-                  <span className="font-mono text-xs text-[#D6D1CA]">{active.surfaceTitle}</span>
-                </div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#E5D4C0] whitespace-nowrap">
-                  {active.surfaceBadge}
-                </span>
-              </div>
-
-              <div className="mb-5">
-                <div className="font-sans text-lg sm:text-2xl font-bold text-white tracking-tight mb-1.5">
-                  {active.surfaceHeadline}
-                </div>
-                <p className="font-body text-sm text-[#C4BEB7]">
-                  {active.surfaceSub}
-                </p>
-              </div>
-
-              <div className="divide-y divide-white/[0.10] border-t border-white/[0.10]">
-                {active.rows.map((row) => (
-                  <div
-                    key={row.left}
-                    className="flex items-center justify-between gap-4 py-3.5"
-                  >
-                    <span className="font-body text-sm text-[#F9F8F6]/90">{row.left}</span>
-                    <span
-                      className={`shrink-0 font-mono text-xs font-semibold whitespace-nowrap ${
-                        row.tone === 'ok'
-                          ? 'text-[#A7EBC9]'
-                          : row.tone === 'accent'
-                            ? 'text-[#E5D4C0]'
-                            : 'text-[#C4BEB7]'
-                      }`}
-                    >
-                      {row.right}
+              return (
+                <div
+                  key={chapter.id}
+                  ref={(el) => {
+                    chapterRefs.current[idx] = el;
+                  }}
+                  data-chapter-idx={idx}
+                  onClick={() => {
+                    chapterRefs.current[idx]?.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'center',
+                    });
+                  }}
+                  className={`min-h-[46vh] flex flex-col justify-center cursor-pointer rounded-[28px] p-8 transition-[opacity,transform,box-shadow,background-color] duration-300 ease-apple ${
+                    isActive
+                      ? 'mineral-card opacity-100'
+                      : 'bg-transparent opacity-40 hover:opacity-70'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-4 mb-6">
+                    <TactileIcon icon={Icon} tone={tone} size="md" />
+                    <span className="font-mono text-xs font-semibold text-[#7A726B] tabular-nums">
+                      {chapter.index} / 0{chapters.length}
                     </span>
                   </div>
-                ))}
+
+                  <h3 className="font-sans text-2xl xl:text-[28px] font-extrabold tracking-[-0.025em] text-[#1A1817] leading-snug mb-3.5">
+                    {chapter.title}
+                  </h3>
+
+                  <p className="font-body text-base text-[#5C5A58] leading-relaxed mb-7">
+                    {chapter.body}
+                  </p>
+
+                  <div className="pt-5 border-t border-[#1A1817]/[0.07] flex items-baseline gap-3">
+                    <span className="font-sans text-2xl font-extrabold tracking-tight text-[#1A1817] tabular-nums">
+                      {chapter.statValue}
+                    </span>
+                    <span className="font-body text-xs font-medium text-[#5E4B43]">
+                      {chapter.statLabel}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Right Pinned Tactile Visual Stage */}
+          <div className="lg:col-span-7 sticky top-28">
+            <div className="rounded-[32px] mineral-card p-3.5">
+              <div className="relative aspect-[16/10.5] w-full rounded-[22px] overflow-hidden bg-[#E9E3DA] optical-img-frame">
+                {chapters.map((chapter, idx) => {
+                  const isCurrent = idx === activeIdx;
+                  return (
+                    <img
+                      key={chapter.id}
+                      src={chapter.imageSrc}
+                      alt={chapter.imageAlt}
+                      width={1400}
+                      height={788}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      style={{
+                        transition:
+                          'opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 680ms cubic-bezier(0.16, 1, 0.3, 1)',
+                        opacity: isCurrent ? 1 : 0,
+                        transform: isCurrent ? 'scale(1)' : 'scale(1.045)',
+                      }}
+                      className="absolute inset-0 h-full w-full object-cover object-center select-none pointer-events-none"
+                    />
+                  );
+                })}
+
+                {/* Top-Left Floating Corning Glass Lens */}
+                <div className="absolute top-4 left-4 mineral-glass-lens rounded-[16px] px-4 py-2.5 max-w-[260px]">
+                  <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7A726B]">
+                    {activeChapter.lensTopLabel}
+                  </span>
+                  <span className="block font-sans text-xs sm:text-sm font-bold text-[#1A1817] mt-0.5">
+                    {activeChapter.lensTopValue}
+                  </span>
+                </div>
+
+                {/* Bottom-Right Floating Corning Glass Lens */}
+                <div className="absolute bottom-4 right-4 mineral-glass-lens rounded-[16px] px-4 py-2.5 max-w-[280px]">
+                  <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3F6A58]">
+                    {activeChapter.lensBottomLabel}
+                  </span>
+                  <span className="block font-sans text-xs sm:text-sm font-bold text-[#1A1817] mt-0.5">
+                    {activeChapter.lensBottomValue}
+                  </span>
+                </div>
               </div>
 
-              <div className="mt-4 pt-4 border-t border-white/[0.10] flex flex-wrap items-center justify-between gap-2 font-sans text-xs text-[#C4BEB7]">
-                <span className="font-mono tabular-nums">
-                  {copy.stepOfPrefix} {active.num} {copy.stepOfMiddle}
+              {/* Subtle Tactile Chapter Dots */}
+              <div className="flex items-center justify-between px-3 pt-3.5 pb-1">
+                <span className="font-sans text-xs font-semibold text-[#5C5A58]">
+                  {activeChapter.title}
                 </span>
-                <a
-                  href={contactAnchor}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const lenis = getLenis();
-                    const el = document.querySelector(contactAnchor);
-                    if (lenis && el) lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 0.9 });
-                    else if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="inline-flex items-center gap-1 text-[#E5D4C0] hover:text-white transition-colors duration-150"
-                >
-                  <span>{copy.footerCta}</span>
-                  <ArrowUpRight size={14} />
-                </a>
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  {chapters.map((c, idx) => (
+                    <span
+                      key={c.id}
+                      className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
+                        idx === activeIdx ? 'w-7 bg-[#1A1817]' : 'w-2 bg-[#1A1817]/20'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Desktop scroll progress indicator */}
-          <div className="hidden lg:flex items-center justify-between gap-4 mt-5 px-2">
-            <span className="font-body text-xs text-[#5C5A58]">
-              {copy.scrollHint}
-            </span>
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              {modules.map((m, idx) => (
-                <span
-                  key={m.id}
-                  className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
-                    idx === activeIdx ? 'w-8 bg-[#1A1817]' : 'w-2.5 bg-[#1A1817]/25'
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
+        {/* MOBILE & TABLET (< 1024px): Dedicated Interleaved Visual-First Story Cards */}
+        <div className="grid grid-cols-1 gap-7 lg:hidden">
+          {chapters.map((chapter, idx) => {
+            const Icon = CHAPTER_ICONS[idx] || Gauge;
+            const tone = CHAPTER_TONES[idx] || 'ceramic';
+            return (
+              <article key={chapter.id} className="rounded-[28px] mineral-card p-3">
+                <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden bg-[#E9E3DA] optical-img-frame mb-5">
+                  <img
+                    src={chapter.imageSrc}
+                    alt={chapter.imageAlt}
+                    width={1400}
+                    height={788}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center select-none"
+                  />
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 mineral-glass-lens rounded-[14px] px-3.5 py-2 flex items-center justify-between gap-2">
+                    <span className="font-sans text-xs font-bold text-[#1A1817] truncate">
+                      {chapter.lensBottomValue}
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-[#3F6A58] shrink-0">
+                      {chapter.index} / 0{chapters.length}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="px-3 pb-3">
+                  <div className="flex items-center gap-3 mb-3">
+                    <TactileIcon icon={Icon} tone={tone} size="sm" />
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-sans text-lg font-extrabold text-[#1A1817] tabular-nums">
+                        {chapter.statValue}
+                      </span>
+                      <span className="font-body text-xs text-[#5E4B43] font-medium">
+                        {chapter.statLabel}
+                      </span>
+                    </div>
+                  </div>
+
+                  <h3 className="font-sans text-xl font-extrabold tracking-tight text-[#1A1817] leading-snug mb-2">
+                    {chapter.title}
+                  </h3>
+                  <p className="font-body text-sm text-[#5C5A58] leading-relaxed">
+                    {chapter.body}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 ---
-name: XPND Website
-description: Bilingual executive AI implementation advisory, custom team training, and free open AI Academy for 3–30 person companies (Global & Brazil).
-world: xpnd-mineral-editorial
+name: XPND Website (v3 — Apple × LoveFrom Mineral)
+description: Bilingual executive AI implementation, custom workflows, and hands-on 1-on-1 / team training with Apple-grade scroll choreography and LoveFrom tactile physicality.
+world: xpnd-apple-lovefrom-mineral
 colors:
   bright-snow: "#F9F8F6"
   warm-surface: "#F3EFEA"
@@ -10,21 +10,24 @@ colors:
   warm-sand: "#E5D4C0"
   deep-taupe: "#8B746B"
   espresso-taupe: "#5E4B43"
+  stone-muted: "#7A726B"
   carbon-ink: "#1A1817"
-  alabaster-grey: "#DFDDDA"
-  mineral-grey: "#5C5A58"
+  anodized-dark: "#151312"
   moss-mineral: "#3F6A58"
-  moss-light: "#7CC9A8"
-  mineral-amber: "#B57B3A"
-  mineral-terracotta: "#A8443A"
 typography:
   display:
-    fontFamily: "\"Plus Jakarta Sans\", Inter, sans-serif"
-    fontSize: "clamp(2.25rem, 4.2vw, 3.35rem)"
+    fontFamily: "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: "clamp(2.35rem, 4.8vw, 4.1rem)"
     fontWeight: 800
-    lineHeight: 1.06
+    lineHeight: 1.05
+    letterSpacing: "-0.035em"
+  sectionHeading:
+    fontFamily: "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: "clamp(1.85rem, 3.4vw, 3rem)"
+    fontWeight: 800
+    lineHeight: 1.08
     letterSpacing: "-0.03em"
-  editorialAccent:
+  signatureSerif:
     fontFamily: "\"Playfair Display\", Georgia, serif"
     fontStyle: "italic"
     fontWeight: 500
@@ -32,87 +35,36 @@ typography:
     fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.6
     letterSpacing: "0em"
   mono:
     fontFamily: "\"Geist Mono\", monospace"
-    fontSize: "0.8125rem"
+    fontSize: "0.75rem"
     fontWeight: 500
     letterSpacing: "0.02em"
 rounded:
-  sm: "12px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
+  icon-sm: "13px"
+  icon-md: "16px"
+  inner: "18px"
+  card: "28px"
+  stage: "32px"
   pill: "9999px"
-spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "48px"
-  section: "96px"
-components:
-  button-primary:
-    backgroundColor: "{colors.carbon-ink}"
-    textColor: "{colors.bright-snow}"
-    rounded: "{rounded.pill}"
-    padding: "14px 24px"
-  button-primary-hover:
-    backgroundColor: "{colors.espresso-taupe}"
-    textColor: "{colors.bright-snow}"
-  button-secondary:
-    backgroundColor: "{colors.pure-white}"
-    textColor: "{colors.carbon-ink}"
-    rounded: "{rounded.pill}"
-    padding: "14px 22px"
 ---
 
-## Overview
+## 1. Aesthetic & Signature Direction (Apple × LoveFrom Mineral)
 
-XPND uses a warm editorial mineral design system (**Brand Book Mineral v2.0**) pairing Apple-like spatial calm and typographic clarity with Swiss mineral surfaces. Every pattern rejects "AI slop" (no neon gradients, no cyber/rocket/sparkles cliches, no nested SaaS cards inside cards).
+- **Inspiration Synthesis**: Combines **Apple.com** spatial scroll storytelling, bicolor display typography, and 5-layer shadow elevation with **Sir Jony Ive's LoveFrom (Ferrari Luce)** "object-over-screen" tactility (anodized warm mineral metal, Corning convex glass lenses, physical depth between overlapping planes, and radical copy restraint).
+- **Signature Move**: Tactile multi-layered hardware-and-glass visual stages (`luce-*` macro studio photography + frosted Corning glass UI lenses) synchronized smoothly to scroll via GSAP `ScrollTrigger` — zero fake dark code/terminal boxes and zero tab walls.
 
-## Colors
+## 2. Anti-Slop Bans Enforced
 
-- **Bright Snow (`#F9F8F6`)**: Default page canvas (~70% area).
-- **Warm Surface (`#F3EFEA`)**: Subtle section alternation (~15% area).
-- **Carbon Ink (`#1A1817`)**: Primary ink (14.16:1 over Bright Snow), primary buttons, and dark workspace/code frames.
-- **Deep Espresso Taupe (`#5E4B43`)**: Accessible accent text and links on light backgrounds (7.82:1 contrast — WCAG AAA).
-- **Deep Taupe (`#8B746B`)**: Strictly reserved for structural hairlines, subtle icons, or large >=24px display text; never used for small body/eyebrow copy on light backgrounds.
-- **Mineral Grey (`#5C5A58`)**: Muted secondary body text (6.65:1 over Bright Snow). Inside Carbon Ink containers, use `#C4BEB7` / `#F9F8F6` (high AA/AAA legibility).
-- **Moss Mineral (`#3F6A58` light / `#7CC9A8` dark)**: Semantic active/verified states.
+- **No `.xpnd-window` pseudo-terminal boxes** with fake `xpnd.something` filenames.
+- **No mechanical italic-serif suffix on every heading**: All section headings use Apple's bicolor display rule (`Carbon Ink #1A1817` primary statement + `Warm Stone #7A726B` secondary clause in `Plus Jakarta Sans`). `Playfair Display Italic` appears **at most once** on the page (Founder signature quote).
+- **No multi-tab prose walls**: Content unfolds naturally via scroll and spatial Bento cards (~65% less copy than v2).
 
-## Typography
+## 3. Multi-Layer Elevation, Icon & Input Shadow System
 
-- `Plus Jakarta Sans` (600, 700, 800) exclusively for headings, controls, and brand marks (`text-wrap: balance`).
-- `Playfair Display Italic` (500 italic) used sparingly for key editorial emphasis phrases.
-- `Inter` (400, 500, 600) applied on `body` and all paragraph copy (`text-wrap: pretty`, 15px–16px floor, `max-w-[65ch]`).
-- `Geist Mono` (400, 500, 600) strictly for numeric metrics, telemetry tags, durations, and interactive course exercises (`tabular-nums`, >=12px UI floor).
-
-## Layout
-
-- Balanced single-direction flow: Hero -> System Architecture -> Method & Adoption -> Privacy (GDPR & LGPD) -> Engagement Formats -> Free AI Academy -> Specialist & Scenarios -> FAQ -> Diagnostic CTA -> Footer.
-- Responsive spacing from 320px to 2560px with zero horizontal overflow (`overflow-x: clip`, `touch-action: pan-y`).
-- Sequential heading levels (`h1 -> h2 -> h3`, zero skipped levels).
-
-## Elevation & Depth
-
-- Use tonal shifts (`#F9F8F6` <-> `#F3EFEA`) and 1px hairline dividers (`rgba(26, 24, 23, 0.08)` or `rgba(255, 255, 255, 0.10)`) instead of stacking bordered cards inside bordered cards (`nested-cards` banned).
-- Soft ambient shadow tokens on standalone cards (`0 12px 32px -4px rgba(26, 24, 23, 0.06)`).
-
-## Shapes
-
-- Concentric border radii (`outerRadius = innerRadius + padding`).
-- Pill geometry (`9999px`) reserved for navigation capsules, primary CTAs, and language selector.
-
-## Components
-
-- **Header**: Floating capsule with official flat Carbon Ink mark (`xpnd_flat_carbon.svg` for `<120px` scale per Brand Book v2.0), section links + Academy link, crisp inline-SVG `EN` / `PT (Brazil)` language switcher, and primary CTA.
-- **Hero Stage**: Bilingual lockup ending statically on `XPND.Company`, executive value proposition, dual CTA, and flattened live workspace showcase with explicit Play/Pause control.
-- **Spotkit SVGs**: Deterministic 0.5px-stroke editorial diagrams on warm paper palette (`#F7F5F2`, `#B9B1A4`, `#5E4B43`, `#3F6A58`).
-- **XPND Academy**: Catalog of free courses + lesson workspace featuring video player, Summary/Transcript toggle, Key Takeaways, and hands-on practical exercises below.
-
-## Do's and Don'ts
-
-- **Do**: Animate only compositor properties (`transform`, `opacity`), keep UI transitions `<250ms` with `cubic-bezier(0.23, 1, 0.32, 1)`, include `:active { transform: scale(0.97) }` globally for touch and pointer, and honor `prefers-reduced-motion`.
-- **Don't**: Expose pricing tables publicly, use `transition: all`, preload multi-megabyte animated hero files for thumbnail icons, use `<Sparkles />` icons, or nest bordered cards inside cards.
+- **Cards (`.mineral-card`)**: 5-layer shadow stack (1px optical contact ring `rgba(26,24,23,0.055)` + top specular light edge `inset 0 1px 0 rgba(255,255,255,0.95)` + resting contact shadow + mid penumbra + soft ambient shadow). Replaces flat gray borders.
+- **Icons (`<TactileIcon />`)**: Sculptural squircle tiles (`13px` / `16px` / `19px` concentric radii) with directional mineral gradient, top white specular bevel, subtle bottom inner shadow, outer multi-layer drop shadow, and optical glyph shadow.
+- **Text Inputs (`.mineral-input`)**: Clean elevated white wells with 1px contact ring, inner top highlight, hover lift, and smooth 4px warm-taupe focus halo.
+- **Contrast Discipline**: 90% light editorial surfaces (`#F9F8F6`, `#F3EFEA`, `#FFFFFF`), reserving anodized dark carbon (`#151312`) strictly for **one** high-contrast stage (`#seguranca` / `#security`).

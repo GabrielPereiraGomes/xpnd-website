@@ -4,65 +4,49 @@ export interface NavLinkItem {
   type?: 'anchor' | 'route';
 }
 
-export interface DemoTab {
-  key: 'ratio' | 'orchestrator' | 'stack';
-  label: string;
+export interface HeroStageLens {
+  ratio: string;
   title: string;
-  status: string;
-  metricValue: string;
-  metricLabel: string;
-  summary: string;
-  items: { tag: string; text: string; state: string }[];
+  detail: string;
 }
 
-export interface ShowcaseModule {
-  id: string;
-  tabLabel: string;
-  num: string;
-  diagramType: 'bottlenecks' | 'assistants' | 'training' | 'autonomy';
+export interface ShowcaseChapter {
+  id: 'rhythm' | 'taste' | 'stack';
+  index: string;
   title: string;
-  problemSolved: string;
-  highlights: string[];
-  surfaceTitle: string;
-  surfaceBadge: string;
-  surfaceHeadline: string;
-  surfaceSub: string;
-  rows: { left: string; right: string; tone?: 'ok' | 'muted' | 'accent' }[];
+  body: string;
+  statValue: string;
+  statLabel: string;
+  imageSrc: string;
+  imageAlt: string;
+  lensTopLabel: string;
+  lensTopValue: string;
+  lensBottomLabel: string;
+  lensBottomValue: string;
 }
 
 export interface MethodStep {
   num: string;
+  duration: string;
   title: string;
-  fullTitle: string;
-  phase: string;
   desc: string;
-  output: string;
+}
+
+export interface AudienceCard {
+  id: 'companies' | 'executives' | 'creators';
+  tag: string;
+  title: string;
+  desc: string;
 }
 
 export interface FormatTrack {
   id: string;
-  num: string;
   tag: string;
   title: string;
   desc: string;
   items: string[];
   cta: string;
   featured?: boolean;
-}
-
-export interface SecurityModeData {
-  label: string;
-  badge: string;
-  summary: string;
-  rows: { area: string; status: string; detail: string }[];
-}
-
-export interface SectorScenario {
-  id: string;
-  sector: string;
-  tag: string;
-  before: string;
-  after: string;
 }
 
 export interface SiteDictionary {
@@ -80,97 +64,70 @@ export interface SiteDictionary {
     skipToContent: string;
   };
   hero: {
-    audienceTag: string;
-    headlineLead: string;
-    headlineAccent: string;
+    eyebrowTag: string;
+    headingPrimary: string;
+    headingMuted: string;
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
-    proofLine: string;
-    workspaceTitle: string;
-    tabsAriaLabel: string;
-    liveModeLabel: string;
-    pausedModeLabel: string;
-    pauseActionLabel: string;
-    resumeActionLabel: string;
-    tabs: DemoTab[];
+    stageCaption: string;
+    lenses: [HeroStageLens, HeroStageLens, HeroStageLens];
+    manifesto: string;
+    manifestoPills: string[];
   };
   showcase: {
     sectionId: string;
-    headingLead: string;
-    headingAccent: string;
-    tablistAria: string;
-    stepOfPrefix: string;
-    stepOfMiddle: string;
-    footerCta: string;
-    scrollHint: string;
-    modules: ShowcaseModule[];
+    headingPrimary: string;
+    headingMuted: string;
+    chapters: ShowcaseChapter[];
   };
   method: {
     sectionId: string;
-    headingLead: string;
-    headingAccent: string;
-    subtitle: string;
-    stepPrefix: string;
-    deliverableLabel: string;
+    headingPrimary: string;
+    headingMuted: string;
+    stepsCardTitle: string;
+    stepsCardSub: string;
     steps: MethodStep[];
-    curveTabLabel: string;
-    traitsTabLabel: string;
-    curveEyebrow: string;
-    curveStat: string;
-    curveCaption: string;
-    curveSummary: string;
+    curveTitle: string;
+    curveValue: string;
+    curveUnit: string;
     bars: { label: string; heightPct: number; highlight?: boolean; caption: string }[];
-    traitsEyebrow: string;
-    traits: { num: string; name: string; focus: string }[];
-    equationNote: string;
-    principles: { title: string; desc: string }[];
+    audiences: AudienceCard[];
   };
   security: {
     sectionId: string;
-    badge: string;
-    headingLead: string;
-    headingAccent: string;
+    eyebrow: string;
+    headingPrimary: string;
+    headingMuted: string;
     subtitle: string;
-    tablistAria: string;
-    xpndTabLabel: string;
-    publicTabLabel: string;
-    xpndMode: SecurityModeData;
-    publicMode: SecurityModeData;
-    pillars: { title: string; desc: string }[];
+    vaultLensLabel: string;
+    vaultLensStatus: string;
+    vaultImageAlt: string;
+    pillars: { stat: string; title: string; desc: string }[];
   };
   formats: {
     sectionId: string;
-    headingLead: string;
-    headingAccent: string;
-    subtitle: string;
+    headingPrimary: string;
+    headingMuted: string;
     tracks: FormatTrack[];
   };
   about: {
     sectionId: string;
-    headingLead: string;
-    headingAccent: string;
-    subtitle: string;
-    companyFocusTitle: string;
-    companyFocusDesc: string;
-    metrics: { value: string; label: string; detail: string }[];
-    specialistRole: string;
+    headingPrimary: string;
+    headingMuted: string;
+    founderQuote: string;
     specialistName: string;
+    specialistRole: string;
     specialistLocation: string;
-    specialistSummary: string;
+    specialistBio: string;
     specialistAvailability: string;
     specialistCta: string;
-    scenariosEyebrow: string;
-    scenariosHeading: string;
-    scenariosTabAria: string;
-    beforeLabel: string;
-    afterLabel: string;
-    scenarios: SectorScenario[];
+    metrics: { value: string; label: string; detail: string }[];
   };
   faq: {
     sectionId: string;
-    headingLead: string;
-    headingAccent: string;
+    headingPrimary: string;
+    headingMuted: string;
     items: { q: string; a: string }[];
   };
   contact: {
@@ -178,12 +135,13 @@ export interface SiteDictionary {
     sessionBadge: string;
     sessionFormat: string;
     sessionDuration: string;
+    sessionUnit: string;
     sessionSummary: string;
     agenda: { label: string; duration: string }[];
     whatsappBtn: string;
     sessionFooterNote: string;
-    formHeadingLead: string;
-    formHeadingAccent: string;
+    formHeadingPrimary: string;
+    formHeadingMuted: string;
     formSubtitle: string;
     fields: {
       nameLabel: string;

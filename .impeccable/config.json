@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-24T15:58:18.381Z",
+        "reason": "Canonical body typeface mandated by XPND Brand Book Mineral v2.0 (AGENTS.md and DESIGN.md)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-24T15:58:18.453Z",
+        "reason": "Canonical display typeface mandated by XPND Brand Book Mineral v2.0 (AGENTS.md and DESIGN.md)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-24T16:08:52.888Z",
+        "reason": "Canonical monospace data/metrics typeface mandated by XPND Brand Book Mineral v2.0 (AGENTS.md and DESIGN.md)"
+      }
+    ]
+  }
+}

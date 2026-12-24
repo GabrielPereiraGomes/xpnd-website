@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { X, ShieldCheck } from 'lucide-react';
 import { siteConfig } from '../site.config';
 import { SiteDictionary } from '../i18n/types';
+import { TactileIcon } from './TactileIcon';
 
 interface PrivacyModalProps {
   isOpen: boolean;
@@ -31,23 +32,21 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose, cop
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1817]/65 backdrop-blur-sm p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1817]/55 backdrop-blur-md p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="privacy-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-[28px] bg-[#F9F8F6] border border-[#1A1817]/15 p-6 sm:p-8 shadow-elevated text-[#1A1817]"
+        className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-[32px] mineral-card p-6 sm:p-9 text-[#1A1817]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 mb-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F3EFEA] text-[#3F6A58]">
-              <ShieldCheck size={20} />
-            </div>
+          <div className="flex items-center gap-3.5">
+            <TactileIcon icon={ShieldCheck} tone="moss" size="md" />
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#5E4B43] block">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#5E4B43] block">
                 {copy.eyebrow}
               </span>
               <h2
@@ -64,14 +63,14 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose, cop
             type="button"
             onClick={onClose}
             aria-label={copy.closeAria}
-            className="editorial-press flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F3EFEA] text-[#1A1817] transition-colors hover:bg-[#1A1817] hover:text-[#F9F8F6]"
+            className="apple-btn-secondary flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#1A1817]"
           >
             <X size={18} />
           </button>
         </div>
 
-        <div className="space-y-4 font-body text-sm leading-relaxed text-[#1A1817]/85">
-          <p>
+        <div className="space-y-4 font-body text-sm leading-relaxed text-[#5C5A58]">
+          <p className="text-[#1A1817]">
             <strong>{copy.introPrefix}</strong> {copy.introBody}
           </p>
 
@@ -101,7 +100,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose, cop
           <button
             type="button"
             onClick={onClose}
-            className="editorial-btn-pill rounded-full bg-[#1A1817] px-6 py-2.5 font-sans text-sm font-semibold text-[#F9F8F6] hover:bg-[#5E4B43]"
+            className="apple-btn-primary rounded-full px-6 py-2.5 font-sans text-sm font-semibold"
           >
             {copy.confirmBtn}
           </button>

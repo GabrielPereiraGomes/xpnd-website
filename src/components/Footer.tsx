@@ -22,9 +22,9 @@ export const Footer: React.FC<FooterProps> = ({
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
   return (
-    <footer className="w-full bg-[#F9F8F6] border-t border-[#1A1817]/[0.08] py-16 px-6 text-[#1A1817]">
+    <footer className="w-full bg-[#F9F8F6] border-t border-[#1A1817]/[0.07] py-16 px-6 text-[#1A1817]">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 pb-12 border-b border-[#1A1817]/[0.08]">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 pb-12 border-b border-[#1A1817]/[0.07]">
           {/* Brand & Mission */}
           <div className="max-w-sm">
             <img
@@ -32,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({
               alt="XPND"
               width={3112}
               height={1360}
-              className="h-9 w-auto -ml-[6px] mb-2 select-none"
+              className="h-8 w-auto -ml-[4px] mb-2.5 select-none"
             />
             <p className="font-body text-sm text-[#5C5A58] leading-relaxed">
               {copy.mission}
@@ -42,14 +42,14 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Contact, Socials, Language Switcher */}
           <div className="flex flex-wrap gap-10 sm:gap-12">
             <div>
-              <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#5E4B43] block mb-3">
+              <span className="font-sans text-xs font-bold text-[#4A3A33] block mb-3">
                 {copy.contactTitle}
               </span>
               <ul className="space-y-2 text-sm">
                 <li>
                   <a
                     href={`mailto:${siteConfig.contacts.emailGeneral}`}
-                    className="font-medium text-[#1A1817] hover:text-[#5E4B43] transition-colors"
+                    className="editorial-link font-medium text-[#1A1817] hover:text-[#5E4B43] transition-colors"
                   >
                     {siteConfig.contacts.emailGeneral}
                   </a>
@@ -58,15 +58,15 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <div>
-              <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#5E4B43] block mb-3">
+              <span className="font-sans text-xs font-bold text-[#4A3A33] block mb-3">
                 {copy.socialTitle}
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 <a
                   href={siteConfig.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-press flex h-10 w-10 items-center justify-center rounded-full bg-[#F3EFEA] text-[#1A1817] border border-[#1A1817]/[0.08] transition-colors hover:bg-[#1A1817] hover:text-[#F9F8F6]"
+                  className="apple-btn-secondary flex h-10 w-10 items-center justify-center rounded-full text-[#1A1817]"
                   aria-label="Instagram XPND"
                 >
                   <Instagram size={17} />
@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={siteConfig.social.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-press flex h-10 w-10 items-center justify-center rounded-full bg-[#F3EFEA] text-[#1A1817] border border-[#1A1817]/[0.08] transition-colors hover:bg-[#1A1817] hover:text-[#F9F8F6]"
+                  className="apple-btn-secondary flex h-10 w-10 items-center justify-center rounded-full text-[#1A1817]"
                   aria-label="YouTube XPND"
                 >
                   <Youtube size={17} />
@@ -84,10 +84,16 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <div>
-              <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#5E4B43] block mb-3">
+              <span className="font-sans text-xs font-bold text-[#4A3A33] block mb-3">
                 {copy.languageTitle}
               </span>
-              <div className="inline-flex items-center rounded-full bg-[#F3EFEA] p-1 border border-[#1A1817]/[0.08]">
+              <div
+                style={{
+                  boxShadow:
+                    'inset 0 1px 2px rgba(26, 24, 23, 0.05), 0 0 0 1px rgba(26, 24, 23, 0.05)',
+                }}
+                className="inline-flex items-center rounded-full bg-[#F3EFEA] p-1"
+              >
                 <a
                   href={getLocalizedPath('en')}
                   onClick={(e) => {
@@ -123,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom Legal & Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-xs text-[#5C5A58]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-xs text-[#7A726B]">
           <div>{copy.copyright}</div>
           <div className="flex items-center gap-4">
             <button
@@ -134,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({
               {copy.privacyTrigger}
             </button>
             <span aria-hidden="true">·</span>
-            <span>{siteConfig.brand.signatureDomain}</span>
+            <span className="font-mono">{siteConfig.brand.signatureDomain}</span>
           </div>
         </div>
 

@@ -169,7 +169,7 @@ export const App: React.FC = () => {
               systemAnchor={systemAnchor}
               contactAnchor={contactAnchor}
             />
-            <StickyShowcaseSection copy={dict.showcase} contactAnchor={contactAnchor} />
+            <StickyShowcaseSection copy={dict.showcase} />
             <MethodBentoSection copy={dict.method} />
             <SecuritySection copy={dict.security} />
             <FormatsSection

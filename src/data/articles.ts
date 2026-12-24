@@ -56,6 +56,349 @@ export interface ArticleEntry {
 
 export const ARTICLES: ArticleEntry[] = [
   {
+    id: 'anthropic-claude-bitcoin-quantum-cryptography',
+    publishedIso: '2026-12-22',
+    author: {
+      name: 'Gabriel Gomes',
+      roleByLocale: {
+        en: 'CEO, XPND',
+        pt: 'CEO, XPND',
+      },
+      handle: '@gabrielgpg',
+      xUrl: 'https://x.com/gabrielgpg',
+      avatar: '/assets/gabriel-ceo.jpg',
+    },
+    en: {
+      slug: 'anthropic-claude-bitcoin-quantum-cryptography',
+      title: "Anthropic Just Published Claude's Blueprint to Protect Bitcoin From Quantum Attacks",
+      titleLead: "Anthropic Just Published Claude's Blueprint",
+      titleAccent: 'to Protect Bitcoin From Quantum Attacks',
+      seoTitle: "Anthropic Just Published Claude's Blueprint to Protect Bitcoin From Quantum Attacks | XPND",
+      seoDescription:
+        "Full breakdown of Anthropic's anthropics/crypto-notes (Note 000011-bitcoin-upgrade) written by Claude: SHRINCS, dual-leaf outputs, Lightning cover condition, hardware wallet rules, 90% block-space savings, Lean proofs, and why this catalyst may mark a Bitcoin market bottom.",
+      excerpt:
+        "Anthropic dropped 223 open-source cryptography notes on GitHub, led by a 17-chapter Claude audit of Bitcoin's post-quantum upgrade with Lean proofs, 156 test vectors, and a 90% block-space cut.",
+      category: 'AI & Bitcoin Cryptography',
+      readTime: '6 min read',
+      publishedLabel: 'Dec 22, 2026',
+      tags: ['Anthropic', 'Claude', 'Claude Code', 'Bitcoin', 'Post-Quantum', 'SHRINCS', 'XPND'],
+      leadQuote:
+        "When the exact AI lab whose research sparked quantum fear turns around and open-sources a formal, Lean-verified blueprint to protect Bitcoin's cryptography, existential FUD dies.",
+      blocks: [
+        {
+          type: 'image',
+          src: '/assets/articles/capa-anthropic-bitcoin-quantum-2026.jpg',
+          alt: "Editorial Cover: Anthropic Just Published Claude's Blueprint to Protect Bitcoin From Quantum Attacks",
+        },
+        {
+          type: 'p',
+          text: "For the past few weeks, crypto's been trading under a heavy cloud of fear. Rumors hit the market that frontier AI models were finding mathematical shortcuts to break modern encryption. Prices sold off, quantum FUD came roaring back, and investors kept asking the same question: what happens to Bitcoin if AI accelerates quantum attacks faster than Bitcoin can upgrade?",
+        },
+        {
+          type: 'p',
+          text: "Today, December 22, 2026, Anthropic flipped that narrative completely. Anthropic dropped an open-source GitHub repository called anthropics/crypto-notes with 223 cryptography research notes under dual MIT and CC0 licenses. Right near the top sits Note 000011-bitcoin-upgrade: a 17-chapter technical audit and design study written by Claude focused on hardening Bitcoin's post-quantum cryptography upgrade.",
+        },
+        {
+          type: 'p',
+          text: "I want to give full credit to Anthropic here. They didn't lock this research behind closed doors, and they didn't ship vague PR claims. They published open code, runnable scripts (./check.sh, C++, Python), 156 test vectors, formal proofs verified in Lean, and real fixes to attack vectors in Bitcoin's proposed post-quantum design. If you've been watching how Anthropic pushes automated engineering workflows with Claude and Claude Code, this is what that same stack looks like pointed at core cryptography.",
+        },
+        {
+          type: 'h2',
+          id: 'what-anthropic-published',
+          text: '1. What Anthropic actually published (no hype, just facts)',
+        },
+        {
+          type: 'p',
+          text: "Anthropic's note isn't a formal Bitcoin Improvement Proposal (BIP), and it doesn't change Bitcoin consensus rules. What Claude actually did in Note 000011 is dissect the post-quantum Bitcoin output proposal published on Delving Bitcoin by Antoine Poinsot and nine collaborators.",
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'ECC leaf (everyday use):',
+              text: 'Small, cheap signatures on the elliptic curve P-521 (or a hybrid of P-521 + secp256k1).',
+            },
+            {
+              bold: 'PQC leaf (permanent quantum backup):',
+              text: 'A hash-based, quantum-resistant signature scheme called SHRINCS, built directly on SHA-256 (or hybrids combining SHRINCS with P-521 and secp256k1).',
+            },
+          ],
+        },
+        {
+          type: 'p',
+          text: "If quantum computers ever threaten elliptic-curve cryptography, Bitcoin can trigger a soft fork that disables ECC leaves without confiscating anyone's coins, because every migrated wallet already carries a permanent quantum-resistant backup leaf. While unused, that backup adds just one hash to normal spends.",
+        },
+        {
+          type: 'h2',
+          id: 'five-major-findings',
+          text: "2. Dissecting the 5 major findings in Claude's Bitcoin study",
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-02-bitcoin-pq-audit-map.jpg',
+          alt: "Exhibit 02: Dual-Leaf Architecture & 5 Audit Fixes from Anthropic's Claude",
+          caption: 'Exhibit 02: Dual-leaf output architecture and the 5 critical audit fixes in Note 000011.',
+        },
+        {
+          type: 'h3',
+          text: 'A) Payment channels (like Lightning) can freeze funds during a transition',
+        },
+        {
+          type: 'p',
+          text: "For two people sharing a payment channel, each side can exit alone only because the other pre-signed an exit transaction for one specific leaf. If both sides only signed for the ECC leaf and a soft fork disables ECC, either side can freeze the other's money. In Chapters 2 and 9, Claude formalizes the cover condition and builds a channel model that survives ECC disabling.",
+        },
+        {
+          type: 'h3',
+          text: 'B) The "Tripwire" has a built-in opt-out loophole',
+        },
+        {
+          type: 'p',
+          text: "Claude analyzes a loophole originally spotted by Luke Childs: a wallet can put a hybrid SHRINCS + P-521 key inside the permanent PQC leaf and deliberately publish the SHRINCS secret, continuing to spend with P-521 forever at one-sixth the byte size of a stateless backup. Because nodes can't tell a leaked key from a published one, Chapter 3 maps out the exact trade-offs.",
+        },
+        {
+          type: 'h3',
+          text: 'C) Hardware wallets are exposed from Day 1',
+        },
+        {
+          type: 'p',
+          text: "Nothing forces a backup leaf to wait for ECC disabling before it can spend. If a hardware wallet only checks the everyday ECC leaf, a compromised computer can silently inject its own attacker key into the PQC backup leaf and sweep the wallet on day one. Chapter 4 gives four concrete wallet rules with code and test vectors.",
+        },
+        {
+          type: 'h3',
+          text: 'D) The block space math, and how Claude cuts backup size by 90%',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-01-bitcoin-pq-block-space.jpg',
+          alt: "Exhibit 01: Bitcoin Post-Quantum Block Space & Claude's 90% Shared Signature Rule",
+          caption: 'Exhibit 01: Block capacity impact and the 90% shared-signature compression rule (Chapters 8 & 10).',
+        },
+        {
+          type: 'p',
+          text: "A stateless SHRINCS signature takes 5,777 bytes. A Bitcoin block holds ~4,700 Taproot payments today, up to ~3,400 new ECC leaf payments, and just over 300 stateless SHRINCS backups. Meanwhile, lifting Bitcoin's 520-byte script cap naively would let hostile scripts force every node to run 10x more hashing (Chapters 6 and 7).",
+        },
+        {
+          type: 'p',
+          text: "Claude's fix in Chapter 10 is a shared signature rule letting one post-quantum signature cover multiple inputs, cutting a 20-input backup spend by 90%. Crucially, Claude proves a later soft fork can't retroactively make old leaves cheaper, so this optimization has to be in the first rules or first wallets.",
+        },
+        {
+          type: 'h3',
+          text: 'E) Formal Lean proofs, 24-word seeds, 156 test vectors, and SHRINCS vs. FAEST',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'Multi-key security & 24-word seeds:',
+              text: 'Proves forging SHRINCS is nearly as hard as brute force even across 100 million wallets, requiring 24-word seed phrases at that scale.',
+            },
+            {
+              bold: 'Solving a 2019 SPHINCS+ conjecture:',
+              text: 'Proves an open 2019 conjecture on second-preimage bounds across tweaked targets.',
+            },
+            {
+              bold: 'Formal Lean verification & 156 test vectors:',
+              text: 'Core theorems are machine-checked in Lean alongside 156 CSV test vectors for SHRINCS 0.2.0 verifiers.',
+            },
+            {
+              bold: 'SHRINCS vs. FAEST:',
+              text: 'FAEST (AES) signs roughly 100x faster than stateless SHRINCS, but verifies 2x to 3x slower on nodes. Hash-based SHRINCS remains the stronger fit for Bitcoin. Claude also implements NAEST watch-only/stealth addresses and repairs a gap in FAEST linked to Cloudflare Research vole-mole.',
+            },
+          ],
+        },
+        {
+          type: 'h2',
+          id: 'market-bottom-thesis',
+          text: '3. Why I think this is huge for Bitcoin and why we may be forming a market bottom',
+        },
+        {
+          type: 'p',
+          text: "For years, skeptics treated AI and quantum computing as a pair of scissors coming to cut Bitcoin's security model in half. Today proved the opposite: frontier AI is turning into Bitcoin's strongest defensive force multiplier.",
+        },
+        {
+          type: 'ordered',
+          items: [
+            {
+              bold: 'Defense just got dramatically faster:',
+              text: "Anthropic showed that Claude's engineering stack can compress years of formal proofs, test vectors, and wallet/Lightning audits into open-source code.",
+            },
+            {
+              bold: "Bitcoin's open-source model compounds with AI:",
+              text: 'Humans and AI systems alike can audit and harden Bitcoin well before a practical quantum computer exists.',
+            },
+            {
+              bold: 'This is how real bottoms form:',
+              text: "Bottoms don't form on euphoric headlines. They form when the biggest structural bear thesis of the drawdown gets confronted and solved in public while sentiment's still exhausted.",
+            },
+          ],
+        },
+        {
+          type: 'callout',
+          label: 'XPND · AI Engineering Advantage',
+          text: 'At XPND (xpnd.company), we implement private AI systems and train teams inside companies to use frontier models like Claude and Claude Code for real engineering, security review, and operational leverage. Full credit to Anthropic for releasing crypto-notes in the open.',
+        },
+      ],
+      closingQuestion:
+        'Does Anthropic turning Claude into an open-source defensive engine for Bitcoin kill the quantum FUD for good?',
+    },
+    pt: {
+      slug: 'anthropic-claude-bitcoin-criptografia-quantica',
+      title: 'A Anthropic Publicou o Estudo do Claude para Proteger o Bitcoin Contra Ataques Quânticos',
+      titleLead: 'A Anthropic Publicou o Estudo do Claude',
+      titleAccent: 'para Proteger o Bitcoin Contra Ataques Quânticos',
+      seoTitle: 'A Anthropic Publicou o Estudo do Claude para Proteger o Bitcoin Contra Ataques Quânticos | XPND',
+      seoDescription:
+        'Análise completa da Nota 000011-bitcoin-upgrade do repositório anthropics/crypto-notes da Anthropic escrita pelo Claude: SHRINCS, Lightning, hardware wallets, corte de 90% no espaço de bloco, provas em Lean e sinais de fundo no Bitcoin.',
+      excerpt:
+        'A Anthropic abriu 223 notas de criptografia no GitHub, lideradas por uma auditoria de 17 capítulos escrita pelo Claude sobre o upgrade pós-quântico do Bitcoin com provas em Lean, 156 vetores de teste e corte de 90% no backup.',
+      category: 'IA & Criptografia do Bitcoin',
+      readTime: '6 min de leitura',
+      publishedLabel: '22 dez 2026',
+      tags: ['Anthropic', 'Claude', 'Claude Code', 'Bitcoin', 'Pós-Quântico', 'SHRINCS', 'XPND'],
+      leadQuote:
+        'Quando o mesmo laboratório de IA cuja pesquisa disparou o medo quântico publica em código aberto um estudo formal, verificado em Lean, para proteger o Bitcoin, o FUD existencial morre.',
+      blocks: [
+        {
+          type: 'image',
+          src: '/assets/articles/capa-anthropic-bitcoin-quantum-2026-PT.jpg',
+          alt: 'Capa Editorial: A Anthropic Publicou o Estudo do Claude para Proteger o Bitcoin Contra Ataques Quânticos',
+        },
+        {
+          type: 'p',
+          text: 'Nas últimas semanas, o mercado cripto operou debaixo de uma nuvem pesada de medo. Rumores correram o mercado dizendo que modelos de IA de fronteira estavam encontrando atalhos matemáticos para quebrar a criptografia moderna. Os preços caíram e o FUD quântico voltou com força total.',
+        },
+        {
+          type: 'p',
+          text: 'Hoje, 22 de dezembro de 2026, a Anthropic virou essa narrativa de cabeça para baixo. A Anthropic publicou o repositório aberto anthropics/crypto-notes no GitHub com 223 notas de pesquisa em criptografia sob licença dupla MIT e CC0. No topo está a Nota 000011-bitcoin-upgrade: um estudo técnico e auditoria de 17 capítulos escrito pelo próprio Claude focado em blindar o caminho pós-quântico do Bitcoin.',
+        },
+        {
+          type: 'p',
+          text: 'Eu faço questão de dar crédito total à Anthropic aqui. Eles publicaram código aberto, scripts executáveis (./check.sh, C++, Python), 156 vetores de teste, provas formais verificadas em Lean e correções concretas. Para quem acompanha o avanço da Anthropic com Claude e Claude Code, isso é exatamente esse motor aplicado à criptografia de base.',
+        },
+        {
+          type: 'h2',
+          id: 'o-que-a-anthropic-publicou',
+          text: '1. O que a Anthropic realmente publicou (sem hype, só fatos)',
+        },
+        {
+          type: 'p',
+          text: 'A nota da Anthropic não é um BIP oficial e não altera o consenso do Bitcoin. O Claude dissecou a proposta de novo output pós-quântico apresentada no Delving Bitcoin por Antoine Poinsot e nove colaboradores:',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'Folha ECC (uso diário):',
+              text: 'Assinaturas pequenas e baratas usando a curva elíptica P-521 (ou híbrido P-521 + secp256k1).',
+            },
+            {
+              bold: 'Folha PQC (backup quântico permanente):',
+              text: 'Esquema resistente a ataques quânticos baseado em hash chamado SHRINCS, construído sobre SHA-256.',
+            },
+          ],
+        },
+        {
+          type: 'h2',
+          id: 'cinco-grandes-achados',
+          text: '2. Dissecando os 5 grandes achados do estudo do Claude sobre o Bitcoin',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-02-bitcoin-pq-audit-map-PT.jpg',
+          alt: 'Exhibit 02: Arquitetura de Duas Folhas e 5 Correções da Auditoria do Claude',
+          caption: 'Exhibit 02: Arquitetura de duas folhas e os 5 achados críticos da Nota 000011.',
+        },
+        {
+          type: 'h3',
+          text: 'A) Canais de pagamento (como a Lightning) podem travar fundos na transição',
+        },
+        {
+          type: 'p',
+          text: 'Em canais compartilhados, as transações de saída pré-assinadas valem apenas para uma folha. Se a folha ECC for desativada sem cobertura PQC, qualquer lado pode congelar os fundos do outro. Nos Capítulos 2 e 9, o Claude formaliza a cover condition e desenha um canal que sobrevive à transição.',
+        },
+        {
+          type: 'h3',
+          text: 'B) O "Tripwire" tem uma brecha de opt-out embutida',
+        },
+        {
+          type: 'p',
+          text: 'O estudo analisa a brecha levantada por Luke Childs: colocar um híbrido SHRINCS + P-521 na folha permanente e publicar o segredo SHRINCS permite seguir em P-521 ocupando um sexto do tamanho sem que os nós distingam vazamento de publicação intencional (Capítulo 3).',
+        },
+        {
+          type: 'h3',
+          text: 'C) Hardware wallets ficam expostas desde o Dia 1',
+        },
+        {
+          type: 'p',
+          text: 'Se uma hardware wallet validar apenas a folha ECC diária, um PC infectado pode injetar sua própria chave na folha de backup PQC e drenar os fundos no dia um. O Capítulo 4 entrega quatro regras práticas com código e vetores de teste.',
+        },
+        {
+          type: 'h3',
+          text: 'D) Espaço de bloco e como o Claude reduz o backup em 90%',
+        },
+        {
+          type: 'image',
+          src: '/assets/articles/chart-01-bitcoin-pq-block-space-PT.jpg',
+          alt: 'Exhibit 01: Espaço de Bloco Pós-Quântico e Corte de 90% do Claude',
+          caption: 'Exhibit 01: Capacidade por bloco e regra de assinatura compartilhada (-90%, Capítulos 8 e 10).',
+        },
+        {
+          type: 'p',
+          text: 'Uma assinatura SHRINCS stateless tem 5.777 bytes. Um bloco comporta ~4.700 pagamentos Taproot hoje, até ~3.400 pela nova folha ECC e pouco mais de 300 backups SHRINCS stateless. Além disso, subir o teto de 520 bytes sem cuidado permitiria ataques de 10x mais hashing nos nós (Capítulos 6 e 7).',
+        },
+        {
+          type: 'p',
+          text: 'No Capítulo 10, o Claude propõe assinaturas compartilhadas (uma única assinatura pós-quântica cobrindo múltiplos inputs), reduzindo em 90% um gasto de backup com 20 inputs, e prova que essa economia precisa entrar desde a primeira versão das regras ou carteiras.',
+        },
+        {
+          type: 'h3',
+          text: 'E) Provas em Lean, seeds de 24 palavras, 156 vetores e SHRINCS vs. FAEST',
+        },
+        {
+          type: 'list',
+          items: [
+            {
+              bold: 'Segurança multi-chave e seeds de 24 palavras:',
+              text: 'Prova segurança quase equivalente a força bruta em 100 milhões de carteiras, exigindo seed phrases de 24 palavras nessa escala.',
+            },
+            {
+              bold: 'Conjectura de 2019 do SPHINCS+:',
+              text: 'Demonstra a conjectura aberta desde 2019 sobre limites de segunda pré-imagem com múltiplos alvos.',
+            },
+            {
+              bold: 'Verificação formal em Lean e 156 vetores:',
+              text: 'Teoremas centrais provados em Lean + 156 vetores CSV para validadores SHRINCS 0.2.0.',
+            },
+            {
+              bold: 'SHRINCS vs. FAEST:',
+              text: 'FAEST (AES) assina 100x mais rápido, mas verifica 2x a 3x mais devagar nos nós. SHRINCS segue mais adequado ao Bitcoin. O estudo também implementa NAEST (endereços watch-only/stealth) e corrige lacuna ligada ao vole-mole da Cloudflare.',
+            },
+          ],
+        },
+        {
+          type: 'h2',
+          id: 'tese-fundo-mercado',
+          text: '3. Por que eu vejo isso como algo enorme para o Bitcoin e sinal de fundo no mercado',
+        },
+        {
+          type: 'p',
+          text: 'Hoje ficou provado que a IA de fronteira está virando o maior multiplicador defensivo do Bitcoin. Em cripto, fundos duradouros se formam quando a maior tese baixista estrutural da queda é enfrentada e resolvida em público enquanto o sentimento ainda está esgotado.',
+        },
+        {
+          type: 'p',
+          text: 'Nada no mercado é garantia e isso não é recomendação financeira. Mas quando o mesmo laboratório cuja pesquisa disparou o medo quântico abre um estudo verificado em Lean para blindar o Bitcoin, a probabilidade de estarmos fazendo fundo no mercado sobe muito.',
+        },
+        {
+          type: 'callout',
+          label: 'XPND · Vantagem de Engenharia com IA',
+          text: 'Na XPND (xpnd.company), implementamos sistemas privados de IA e treinamos times dentro de empresas para usar Claude e Claude Code em engenharia real, segurança e alavancagem operacional. Mérito total para a Anthropic por abrir o crypto-notes.',
+        },
+      ],
+      closingQuestion:
+        'A Anthropic colocar o Claude na defesa open-source do Bitcoin encerra de vez o FUD quântico deste ciclo?',
+    },
+  },
+  {
     id: '2027-is-good-taste',
     publishedIso: '2026-12-21',
     author: {

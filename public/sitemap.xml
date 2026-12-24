@@ -26,8 +26,22 @@
     <loc>https://xpnd.company/pt/artigos</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://xpnd.company/articles" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt/artigos" />
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xpnd.company/articles/anthropic-claude-bitcoin-quantum-cryptography</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xpnd.company/articles/anthropic-claude-bitcoin-quantum-cryptography" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica" />
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xpnd.company/articles/anthropic-claude-bitcoin-quantum-cryptography" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica" />
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://xpnd.company/articles/2027-is-good-taste</loc>

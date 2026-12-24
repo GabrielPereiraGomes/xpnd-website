@@ -1,130 +1,87 @@
-import React, { useState } from 'react';
-import { KeyRound, HardDrive, FileCheck } from 'lucide-react';
+import React from 'react';
+import { ShieldCheck, KeyRound, HardDrive } from 'lucide-react';
 import { SiteDictionary } from '../i18n/types';
+import { TactileIcon } from './TactileIcon';
 
 interface SecuritySectionProps {
   copy: SiteDictionary['security'];
 }
 
-const PILLAR_ICONS = [KeyRound, HardDrive, FileCheck];
+const PILLAR_ICONS = [ShieldCheck, KeyRound, HardDrive];
 
 export const SecuritySection: React.FC<SecuritySectionProps> = ({ copy }) => {
-  const [mode, setMode] = useState<'xpnd' | 'public'>('xpnd');
-  const active = mode === 'xpnd' ? copy.xpndMode : copy.publicMode;
-
   return (
-    <section id={copy.sectionId} className="w-full py-24 md:py-28 px-4 sm:px-6 bg-[#F3EFEA]">
+    <section id={copy.sectionId} className="w-full py-20 sm:py-28 px-4 sm:px-6 bg-[#F9F8F6]">
       <div className="mx-auto max-w-6xl">
-        <div className="xpnd-window rounded-[32px] text-[#F9F8F6] p-6 sm:p-12 md:p-14 relative overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-12">
+        {/* The Single Anodized Carbon Hardware Stage (Apple Secure Enclave × LoveFrom Luce) */}
+        <div className="anodized-stage rounded-[32px] p-7 sm:p-12 lg:p-14 text-[#F9F8F6] overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10 lg:mb-12">
             {/* Left Copy */}
             <div className="lg:col-span-6">
-              <span className="block font-mono text-xs font-semibold text-[#E5D4C0] uppercase tracking-wider mb-3">
-                {copy.badge}
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-3.5 py-1.5 font-mono text-xs font-medium text-[#E5D4C0] mb-6 border border-white/[0.10]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#7CC9A8]" aria-hidden="true" />
+                <span>{copy.eyebrow}</span>
               </span>
 
-              <h2 className="font-sans text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-tight text-white mb-4">
-                {copy.headingLead}{' '}
-                <span className="text-[#E5D4C0] font-serif italic font-normal">
-                  {copy.headingAccent}
-                </span>
+              <h2 className="font-sans text-[28px] sm:text-[40px] lg:text-[46px] font-extrabold leading-[1.07] tracking-[-0.032em] text-[#F9F8F6] mb-5">
+                <span>{copy.headingPrimary}</span>{' '}
+                <span className="text-[#9B9289]">{copy.headingMuted}</span>
               </h2>
 
-              <p className="font-body text-sm sm:text-base text-[#D6D1CA] leading-relaxed mb-7 max-w-[54ch]">
+              <p className="font-body text-sm sm:text-base text-[#C8C0B7] leading-relaxed max-w-[48ch]">
                 {copy.subtitle}
               </p>
-
-              {/* Architecture Switch */}
-              <div
-                role="tablist"
-                aria-label={copy.tablistAria}
-                className="inline-flex flex-wrap rounded-2xl sm:rounded-full bg-white/[0.07] p-1 border border-white/[0.12]"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === 'xpnd'}
-                  onClick={() => setMode('xpnd')}
-                  className={`editorial-press rounded-full px-4 py-2 font-sans text-xs font-semibold transition-[background-color,color] duration-200 min-h-[36px] ${
-                    mode === 'xpnd'
-                      ? 'bg-[#F9F8F6] text-[#1A1817] shadow-subtle'
-                      : 'text-[#D6D1CA] hover:text-white'
-                  }`}
-                >
-                  {copy.xpndTabLabel}
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === 'public'}
-                  onClick={() => setMode('public')}
-                  className={`editorial-press rounded-full px-4 py-2 font-sans text-xs font-semibold transition-[background-color,color] duration-200 min-h-[36px] ${
-                    mode === 'public'
-                      ? 'bg-[#D4C0AC] text-[#1A1817] shadow-subtle'
-                      : 'text-[#D6D1CA] hover:text-white'
-                  }`}
-                >
-                  {copy.publicTabLabel}
-                </button>
-              </div>
             </div>
 
-            {/* Right Flattened Audit Surface (Clean monospace labels, zero badge pills) */}
-            <div className="lg:col-span-6 lg:border-l lg:border-white/[0.10] lg:pl-10">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/[0.10]">
-                <h3 className="font-sans text-lg font-bold text-white">
-                  {active.label}
-                </h3>
-                <span
-                  className={`font-mono text-xs font-semibold uppercase tracking-wider ${
-                    mode === 'xpnd' ? 'text-[#A7EBC9]' : 'text-[#E5D4C0]'
-                  }`}
-                >
-                  {active.badge}
-                </span>
-              </div>
+            {/* Right Macro Hardware Vault Visual */}
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] w-full rounded-[22px] overflow-hidden bg-[#121110] optical-img-frame-dark">
+                <img
+                  src="/assets/luce/luce-private-vault.jpg"
+                  alt={copy.vaultImageAlt}
+                  width={1400}
+                  height={788}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center select-none"
+                />
 
-              <p className="font-body text-sm text-[#D6D1CA] leading-relaxed mb-5">
-                {active.summary}
-              </p>
-
-              <div className="divide-y divide-white/[0.10] border-t border-white/[0.10]">
-                {active.rows.map((row) => (
-                  <div key={row.area} className="py-3.5">
-                    <div className="flex items-center justify-between gap-3 mb-1">
-                      <span className="font-sans text-sm font-semibold text-white">
-                        {row.area}
-                      </span>
-                      <span
-                        className={`font-mono text-xs font-semibold whitespace-nowrap ${
-                          mode === 'xpnd' ? 'text-[#A7EBC9]' : 'text-[#E5D4C0]'
-                        }`}
-                      >
-                        {row.status}
-                      </span>
-                    </div>
-                    <p className="font-body text-sm text-[#C4BEB7] leading-snug">{row.detail}</p>
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:right-auto anodized-glass-lens rounded-[14px] px-4 py-2.5 flex items-center gap-3">
+                  <span className="h-2 w-2 rounded-full bg-[#7CC9A8] shrink-0" aria-hidden="true" />
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-sans text-xs font-bold text-white">
+                      {copy.vaultLensLabel}
+                    </span>
+                    <span className="font-mono text-xs text-[#E5D4C0]">
+                      {copy.vaultLensStatus}
+                    </span>
                   </div>
-                ))}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* 3 Compact Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-white/[0.12]">
-            {copy.pillars.map((p, idx) => {
-              const Icon = PILLAR_ICONS[idx] || FileCheck;
+          {/* 3 Anodized Hardware Tiles */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {copy.pillars.map((pillar, idx) => {
+              const Icon = PILLAR_ICONS[idx] || ShieldCheck;
               return (
-                <div key={p.title} className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-[#E5D4C0]">
-                    <Icon size={18} />
+                <div
+                  key={pillar.title}
+                  className="anodized-tile-card rounded-[22px] p-6 flex flex-col justify-between"
+                >
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <TactileIcon icon={Icon} tone="anodized" size="md" />
+                    <span className="font-sans text-lg font-extrabold tracking-tight text-[#E5D4C0] tabular-nums">
+                      {pillar.stat}
+                    </span>
                   </div>
                   <div>
-                    <h3 className="font-sans text-sm sm:text-base font-bold text-white mb-1">
-                      {p.title}
+                    <h3 className="font-sans text-base sm:text-lg font-bold text-white mb-1.5">
+                      {pillar.title}
                     </h3>
-                    <p className="font-body text-sm text-[#C4BEB7] leading-relaxed">
-                      {p.desc}
+                    <p className="font-body text-xs sm:text-sm text-[#C4BEB7] leading-relaxed">
+                      {pillar.desc}
                     </p>
                   </div>
                 </div>

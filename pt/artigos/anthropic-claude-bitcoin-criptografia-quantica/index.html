@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>A Anthropic Publicou o Estudo do Claude para Proteger o Bitcoin Contra Ataques Quânticos | XPND</title>
+    <meta
+      name="description"
+      content="Análise técnica completa por Gabriel Gomes (CEO da XPND) do repositório anthropics/crypto-notes (Nota 000011-bitcoin-upgrade) escrito pelo Claude: SHRINCS, outputs de duas folhas, Lightning, hardware wallets, corte de 90% no espaço de bloco, provas em Lean e por que isso pode marcar fundo no Bitcoin."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="theme-color" content="#F9F8F6" />
+    <link rel="canonical" href="https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica" />
+    <link rel="alternate" hreflang="en" href="https://xpnd.company/articles/anthropic-claude-bitcoin-quantum-cryptography" />
+    <link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica" />
+    <link rel="alternate" hreflang="x-default" href="https://xpnd.company/articles/anthropic-claude-bitcoin-quantum-cryptography" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xpnd.company/llms.txt" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="XPND" />
+    <meta property="og:title" content="A Anthropic Publicou o Estudo do Claude para Proteger o Bitcoin Contra Ataques Quânticos" />
+    <meta
+      property="og:description"
+      content="223 notas abertas de criptografia, auditoria de 17 capítulos com provas formais em Lean, 156 vetores de teste e redução de 90% no backup. Por que Anthropic e Claude viraram o jogo do FUD quântico."
+    />
+    <meta property="og:url" content="https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica" />
+    <meta property="og:image" content="https://xpnd.company/assets/articles/capa-anthropic-bitcoin-quantum-2026-PT.jpg" />
+    <meta property="article:published_time" content="2026-12-22" />
+    <meta property="article:author" content="Gabriel Gomes" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@gabrielgpg" />
+    <meta name="twitter:title" content="A Anthropic Publicou o Estudo do Claude para Proteger o Bitcoin Contra Ataques Quânticos" />
+    <meta
+      name="twitter:description"
+      content="Dissecando o estudo anthropics/crypto-notes (000011-bitcoin-upgrade) escrito pelo Claude: SHRINCS, provas em Lean, -90% no backup e por que isso pode marcar fundo no mercado."
+    />
+    <meta name="twitter:image" content="https://xpnd.company/assets/articles/capa-anthropic-bitcoin-quantum-2026-PT.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://xpnd.company/#organization",
+            "name": "XPND",
+            "url": "https://xpnd.company/",
+            "logo": "https://xpnd.company/assets/xpnd_logo_fluffy_pale_oak_v2_static.png",
+            "serviceType": "Implementação Privada de IA e Treinamento Personalizado 1-on-1",
+            "areaServed": ["Brazil", "Global"],
+            "knowsAbout": ["Implementação de IA dentro de empresas", "Workflows privados de IA", "Engenharia com Claude Code", "Agentes de IA", "Treinamento executivo em IA"],
+            "description": "A XPND implementa infraestrutura privada de IA, workflows operacionais autônomos e treinamento personalizado 1-on-1 para empresas de 3 a 30 pessoas (Brasil e Global) com isolamento de dados LGPD e GDPR.",
+            "founder": { "@id": "https://xpnd.company/#founder" },
+            "sameAs": [
+              "https://x.com/gabrielgpg",
+              "https://xpnd.substack.com",
+              "https://instagram.com/xpnd.company",
+              "https://youtube.com/@xpndcompany"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://xpnd.company/#founder",
+            "name": "Gabriel Gomes",
+            "alternateName": ["Gabriel Pereira Gomes", "@gabrielgpg"],
+            "jobTitle": "Fundador & CEO",
+            "worksFor": { "@id": "https://xpnd.company/#organization" },
+            "url": "https://x.com/gabrielgpg",
+            "sameAs": [
+              "https://x.com/gabrielgpg",
+              "https://xpnd.substack.com",
+              "https://xpnd.company/"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://xpnd.company/pt" },
+              { "@type": "ListItem", "position": 2, "name": "Artigos", "item": "https://xpnd.company/pt/artigos" },
+              { "@type": "ListItem", "position": 3, "name": "Anthropic e Claude na Criptografia do Bitcoin", "item": "https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica" }
+            ]
+          },
+          {
+            "@type": "Article",
+            "@id": "https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica#article",
+            "headline": "A Anthropic Publicou o Estudo do Claude para Proteger o Bitcoin Contra Ataques Quânticos",
+            "description": "Análise completa da Nota 000011-bitcoin-upgrade do repositório anthropics/crypto-notes da Anthropic escrita pelo Claude sobre SHRINCS, canais Lightning, hardware wallets, redução de 90% em espaço de bloco, provas em Lean e impacto no ciclo do Bitcoin.",
+            "inLanguage": "pt-BR",
+            "datePublished": "2026-12-22",
+            "dateModified": "2026-12-22",
+            "mainEntityOfPage": "https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica",
+            "image": "https://xpnd.company/assets/articles/capa-anthropic-bitcoin-quantum-2026-PT.jpg",
+            "author": { "@id": "https://xpnd.company/#founder" },
+            "publisher": { "@id": "https://xpnd.company/#organization" },
+            "keywords": ["Anthropic", "Claude", "Claude Code", "anthropics/crypto-notes", "000011-bitcoin-upgrade", "Bitcoin criptografia pós-quântica", "SHRINCS", "BIP-363", "Waystone", "P2MR", "FAEST", "NAEST", "Provas em Lean", "Fundo do Bitcoin", "XPND"],
+            "articleBody": "Em 22 de dezembro de 2026, a Anthropic publicou o repositório aberto anthropics/crypto-notes no GitHub com 223 notas de pesquisa em criptografia sob licença MIT e CC0. A Nota 000011-bitcoin-upgrade é uma auditoria de 17 capítulos escrita pelo Claude sobre a proposta de output pós-quântico de duas folhas para o Bitcoin (folha diária ECC P-521 e backup permanente SHRINCS em SHA-256). O estudo formaliza a cover condition para canais Lightning, mapeia a brecha de opt-out do Tripwire, entrega 4 regras de proteção para hardware wallets desde o Dia 1, propõe assinaturas compartilhadas reduzindo em 90% gastos de backup com 20 inputs (frente a ~4.700 Taproot, ~3.400 ECC e ~300 SHRINCS stateless de 5.777 bytes por bloco), prova segurança multi-chave em 100 milhões de carteiras exigindo seeds de 24 palavras, demonstra uma conjectura de 2019 do SPHINCS+, entrega 156 vetores de teste e provas em Lean, e compara SHRINCS com FAEST e NAEST. A IA de fronteira (Claude e fluxos no estilo Claude Code) se torna um multiplicador defensivo do Bitcoin, desmontando o FUD quântico e reforçando sinais de formação de fundo no mercado."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "A Anthropic ou o Claude alteraram o código do Bitcoin?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. O repositório anthropics/crypto-notes da Anthropic (Nota 000011-bitcoin-upgrade) é pesquisa aberta em criptografia sob licença MIT e CC0, não um BIP oficial. Desenvolvedores do Bitcoin Core e a comunidade decidem o que entra em propostas futuras como SHRINCS (BIP-363) ou Waystone / P2MR."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como Claude e fluxos de engenharia no estilo Claude Code ajudam na criptografia do Bitcoin?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A publicação da Anthropic mostra a IA saindo de resumos para engenharia verificável: escrevendo benchmarks em C++ e Python, gerando 156 vetores de teste adversariais, checando falhas em hardware wallets e canais Lightning e produzindo provas matemáticas verificadas por máquina em Lean."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como empresas podem aplicar essa mesma vantagem de engenharia com IA na própria operação?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Na XPND (xpnd.company), liderada pelo CEO Gabriel Gomes, implementamos sistemas privados de IA e treinamos times dentro de empresas de 3 a 30 pessoas para usar modelos de fronteira como Claude e Claude Code em engenharia real, revisão de segurança e alavancagem operacional com isolamento LGPD e GDPR."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-xpnd-snow text-xpnd-carbon min-h-screen selection:bg-xpnd-espresso selection:text-xpnd-snow">
+    <div id="root">
+      <main>
+        <article>
+          <h1>A Anthropic Publicou o Estudo do Claude para Proteger o Bitcoin Contra Ataques Quânticos</h1>
+          <p>Por Gabriel Gomes, CEO da XPND (@gabrielgpg) · Publicado em 22 de dezembro de 2026.</p>
+          <p>Em 22 de dezembro de 2026, a Anthropic publicou o repositório aberto anthropics/crypto-notes no GitHub com 223 notas de pesquisa em criptografia sob licença MIT e CC0. A Nota 000011-bitcoin-upgrade é uma auditoria técnica de 17 capítulos escrita pelo Claude focada em blindar o caminho de atualização pós-quântica do Bitcoin.</p>
+          <h2>1. O que a Anthropic realmente publicou</h2>
+          <p>O estudo disseca a proposta de output de duas folhas de Antoine Poinsot e nove colaboradores: folhas diárias ECC em P-521 combinadas com folhas permanentes de backup pós-quântico SHRINCS sobre SHA-256.</p>
+          <h2>2. Os 5 grandes achados do estudo do Claude</h2>
+          <ul>
+            <li>Canais Lightning (Capítulos 2 e 9): Formaliza a cover condition para evitar congelamento de fundos na desativação de folhas ECC.</li>
+            <li>Brecha no Tripwire (Capítulo 3): Analisa o opt-out de Luke Childs com híbrido SHRINCS + P-521 ocupando 1/6 do tamanho sem o nó distinguir vazamentos.</li>
+            <li>Defesa de Hardware Wallets desde o Dia 1 (Capítulo 4): Entrega quatro regras práticas e código contra injeção de chave atacante na folha de backup.</li>
+            <li>Espaço de Bloco e Corte de 90% (Capítulos 6, 7, 8 e 10): Compara ~4.700 Taproot, ~3.400 ECC e ~300 SHRINCS stateless (5.777 bytes) por bloco, bloqueia DoS de 10x hashing no limite de 520 bytes e reduz em 90% gastos de backup com 20 inputs via assinaturas compartilhadas.</li>
+            <li>Provas em Lean, Seeds de 24 Palavras, 156 Vetores e SHRINCS vs. FAEST (Capítulos 11 a 17): Prova segurança multi-chave em 100 milhões de carteiras (exigindo 24 palavras), demonstra conjectura de 2019 do SPHINCS+, verifica teoremas em Lean e mostra SHRINCS verificando 2x a 3x mais rápido nos nós que FAEST.</li>
+          </ul>
+          <h2>3. Por que isso é positivo para o Bitcoin e sinal de fundo no mercado</h2>
+          <p>Modelos como Claude e fluxos de engenharia estilo Claude Code comprimem anos de trabalho defensivo em código aberto verificado em Lean. Quando o maior FUD existencial de uma queda é desmontado com engenharia em público, o mercado tende a estar formando fundo.</p>
+          <h2>4. Perguntas Frequentes</h2>
+          <p>O crypto-notes da Anthropic é pesquisa aberta, não um BIP oficial. Na XPND (https://xpnd.company/), implementamos sistemas privados de IA e treinamos times para usar Claude e Claude Code em engenharia real e segurança.</p>
+        </article>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
