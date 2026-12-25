@@ -37,6 +37,10 @@ export const App: React.FC = () => {
 
   useLenisScroll();
 
+  useEffect(() => {
+    document.documentElement.classList.remove('xpnd-hydrating');
+  }, []);
+
   const dict = route.locale === 'pt' ? ptDictionary : enDictionary;
   const contactAnchor = `#${dict.contact.sectionId}`;
   const systemAnchor = `#${dict.showcase.sectionId}`;
@@ -149,7 +153,10 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F9F8F6] text-[#1A1817] font-body selection:bg-[#5E4B43] selection:text-[#F9F8F6] overflow-x-clip">
+    <div
+      data-xpnd-app="true"
+      className="min-h-screen bg-[#F9F8F6] text-[#1A1817] font-body selection:bg-[#5E4B43] selection:text-[#F9F8F6] overflow-x-clip"
+    >
       <Header
         locale={route.locale}
         view={route.view}

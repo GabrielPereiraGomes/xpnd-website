@@ -10,6 +10,19 @@
     />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#F9F8F6" />
+    <style id="xpnd-anti-flash">
+      html, body { background-color: #F9F8F6; margin: 0; }
+      html.xpnd-hydrating #root > :not([data-xpnd-app]) {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
+    </style>
+    <script>document.documentElement.classList.add('xpnd-hydrating');</script>
     <link rel="canonical" href="https://xpnd.company/pt/artigos/futuro-do-trabalho-2027" />
     <link rel="alternate" hreflang="en" href="https://xpnd.company/articles/future-of-jobs-2027" />
     <link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt/artigos/futuro-do-trabalho-2027" />
