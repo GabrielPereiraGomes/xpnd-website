@@ -16,6 +16,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         pt: resolve(__dirname, 'pt/index.html'),
         articles: resolve(__dirname, 'articles/index.html'),
+        articleAntiLockInEn: resolve(__dirname, 'articles/why-company-ai-pilots-die-anti-lock-in-architecture/index.html'),
         articleAnthropicBitcoinEn: resolve(
           __dirname,
           'articles/anthropic-claude-bitcoin-quantum-cryptography/index.html'
@@ -24,6 +25,7 @@ export default defineConfig({
         articleFutureOfJobsEn: resolve(__dirname, 'articles/future-of-jobs-2027/index.html'),
         articleMetaMuseEn: resolve(__dirname, 'articles/meta-muse-personal-os/index.html'),
         ptArtigos: resolve(__dirname, 'pt/artigos/index.html'),
+        articleAntiLockInPt: resolve(__dirname, 'pt/artigos/por-que-90-dos-pilotos-de-ia-morrem-arquitetura-anti-lock-in/index.html'),
         articleAnthropicBitcoinPt: resolve(
           __dirname,
           'pt/artigos/anthropic-claude-bitcoin-criptografia-quantica/index.html'

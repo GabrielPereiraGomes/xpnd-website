@@ -30,6 +30,20 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://xpnd.company/articles/why-company-ai-pilots-die-anti-lock-in-architecture</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xpnd.company/articles/why-company-ai-pilots-die-anti-lock-in-architecture" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt/artigos/por-que-90-dos-pilotos-de-ia-morrem-arquitetura-anti-lock-in" />
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xpnd.company/pt/artigos/por-que-90-dos-pilotos-de-ia-morrem-arquitetura-anti-lock-in</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xpnd.company/articles/why-company-ai-pilots-die-anti-lock-in-architecture" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt/artigos/por-que-90-dos-pilotos-de-ia-morrem-arquitetura-anti-lock-in" />
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://xpnd.company/articles/anthropic-claude-bitcoin-quantum-cryptography</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://xpnd.company/articles/anthropic-claude-bitcoin-quantum-cryptography" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xpnd.company/pt/artigos/anthropic-claude-bitcoin-criptografia-quantica" />

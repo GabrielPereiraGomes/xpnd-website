@@ -56,6 +56,206 @@ export interface ArticleEntry {
 
 export const ARTICLES: ArticleEntry[] = [
   {
+    "id": "why-company-ai-pilots-die-anti-lock-in-architecture",
+    "publishedIso": "2027-01-02",
+    "author": {
+      "name": "Gabriel Gomes",
+      "roleByLocale": {
+        "en": "CEO, XPND",
+        "pt": "CEO, XPND"
+      },
+      "handle": "@gabrielgpg",
+      "xUrl": "https://x.com/gabrielgpg",
+      "avatar": "/assets/gabriel-ceo.jpg"
+    },
+    "en": {
+      "slug": "why-company-ai-pilots-die-anti-lock-in-architecture",
+      "title": "Why 90% of Company AI Pilots Die by February (And the Anti-Lock-In Architecture That Survives)",
+      "titleLead": "Why 90% of Company AI Pilots Die by February",
+      "titleAccent": "(And the Anti-Lock-In Architecture That Survives)",
+      "seoTitle": "Why 90% of Company AI Pilots Die by February (Anti-Lock-In AI) | XPND",
+      "seoDescription": "The 4 structural flaws that kill Q1 company AI pilots and the 4-layer portable Markdown, GDPR/LGPD isolated, anti-lock-in architecture that survives.",
+      "excerpt": "Every January, companies buy AI seats and declare themselves AI-first. By mid-February, everyone is back to manual spreadsheets. Here is the 4-layer architecture that survives.",
+      "category": "Private AI Infrastructure",
+      "readTime": "5 min read",
+      "publishedLabel": "Jan 2, 2027",
+      "tags": [
+        "Anti-Lock-In",
+        "Data Sovereignty",
+        "GDPR",
+        "LGPD",
+        "Markdown",
+        "XPND"
+      ],
+      "leadQuote": "Models are replaceable utilities; your company's structured context and workflows are permanent assets.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every January, founders declare that this is the year their company becomes AI-first. They buy 15 team seats on a popular chat platform, run an enthusiastic Friday demo, and share a page full of generic prompts. By the second week of February, usage drops off a cliff and the only thing still active is the monthly SaaS invoice."
+        },
+        {
+          "type": "p",
+          "text": "After implementing AI inside lean companies (3 to 30 people) at XPND, I have seen this exact pattern repeat dozens of times. Pilots do not die because the models are weak. They die because of four structural design flaws."
+        },
+        {
+          "type": "h2",
+          "id": "four-structural-flaws",
+          "text": "1. The four flaws that kill Q1 AI pilots"
+        },
+        {
+          "type": "ordered",
+          "items": [
+            {
+              "bold": "The Chat-Tab Fallacy:",
+              "text": "A blank chat window is not a workflow. Under deadline pressure, busy operators always default to manual habits unless AI is wired directly into an existing trigger."
+            },
+            {
+              "bold": "Missing company context:",
+              "text": "Without structured ICP, pricing, voice rules, and banned clichés, models produce textbook averages that create extra editing work."
+            },
+            {
+              "bold": "SaaS lock-in and data fragility:",
+              "text": "Trapping company memory inside one closed vendor's custom bots creates migration pain and exposes client contracts when staff paste sensitive files into consumer accounts."
+            },
+            {
+              "bold": "Zero quality bar (the slop loop):",
+              "text": "Shipping two generic client emails destroys leadership trust and quietly shelves the entire initiative."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "id": "anti-lock-in-architecture",
+          "text": "2. The 4-layer anti-lock-in architecture that survives"
+        },
+        {
+          "type": "p",
+          "text": "At XPND, we build around one non-negotiable rule: models are replaceable utilities; your company's context and workflows are permanent assets."
+        },
+        {
+          "type": "ordered",
+          "items": [
+            {
+              "bold": "Layer 1 (Portable Markdown Context):",
+              "text": "Store CONTEXT.md, VOICE.md, and SOPS/ in a private GitHub repo or isolated workspace. Any frontier model reads Markdown instantly, so you can switch vendors in 10 minutes with zero memory loss."
+            },
+            {
+              "bold": "Layer 2 (Isolated GDPR & LGPD Data Boundaries):",
+              "text": "Route client data through isolated workspaces, private databases (such as Supabase or private storage), and zero-data-retention API tiers so proprietary files never train public models."
+            },
+            {
+              "bold": "Layer 3 (Two bottlenecks first, not twenty):",
+              "text": "Pick the two most painful weekly bottlenecks, build them with the actual operators, and measure hours saved every Friday."
+            },
+            {
+              "bold": "Layer 4 (The 2-Pass Anti-Slop Gate):",
+              "text": "Pass 1 drafts with your context files; Pass 2 audits against your rubric before any human reviews the final output."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "2027 Advantage",
+          "text": "Every competitor has access to the exact same frontier models. Your edge comes from owning a clean, private, model-agnostic operating system your team runs every single day."
+        }
+      ],
+      "closingQuestion": "If a better AI model launches next month, could your company switch in 10 minutes without losing a single prompt, SOP, or piece of institutional memory?"
+    },
+    "pt": {
+      "slug": "por-que-90-dos-pilotos-de-ia-morrem-arquitetura-anti-lock-in",
+      "title": "Por Que 90% dos Pilotos de IA Morrem em Fevereiro (E a Arquitetura Anti-Lock-In Que Sobrevive)",
+      "titleLead": "Por Que 90% dos Pilotos de IA Morrem em Fevereiro",
+      "titleAccent": "(E a Arquitetura Anti-Lock-In Que Sobrevive)",
+      "seoTitle": "Por Que 90% dos Pilotos de IA Morrem em Fevereiro | XPND",
+      "seoDescription": "As 4 falhas estruturais que matam projetos de IA no Q1 e a arquitetura de 4 camadas em Markdown portátil, isolada para LGPD/GDPR e sem vendor lock-in.",
+      "excerpt": "Todo janeiro empresas compram licenças de IA e se declaram AI-first. Em fevereiro o time volta às planilhas manuais. Conheça a arquitetura de 4 camadas que sobrevive.",
+      "category": "Infraestrutura Privada de IA",
+      "readTime": "5 min de leitura",
+      "publishedLabel": "25 dez 2026",
+      "tags": [
+        "Anti-Lock-In",
+        "Soberania de Dados",
+        "LGPD",
+        "GDPR",
+        "Markdown",
+        "XPND"
+      ],
+      "leadQuote": "Modelos são utilidades substituíveis; o contexto estruturado e os workflows da sua empresa são ativos permanentes.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Todo janeiro, founders decretam que este será o ano em que a empresa vira AI-first. Compram 15 licenças de chat, fazem uma demo animada na sexta e compartilham uma lista de prompts genéricos. Na segunda semana de fevereiro, o uso despenca e a única coisa ativa continua sendo a fatura mensal."
+        },
+        {
+          "type": "p",
+          "text": "Implementando IA dentro de empresas enxutas (3 a 30 pessoas) na XPND, vi esse padrão se repetir dezenas de vezes. Pilotos não morrem porque os modelos são fracos. Morrem por quatro falhas estruturais."
+        },
+        {
+          "type": "h2",
+          "id": "quatro-falhas-estruturais",
+          "text": "1. As quatro falhas que matam pilotos de IA no Q1"
+        },
+        {
+          "type": "ordered",
+          "items": [
+            {
+              "bold": "A falácia da aba de chat:",
+              "text": "Uma caixa de chat em branco não é um fluxo de trabalho. Sob pressão de prazo, qualquer operador volta ao hábito manual se a IA não estiver conectada a um gatilho real."
+            },
+            {
+              "bold": "Falta de contexto da empresa:",
+              "text": "Sem ICP, tabela de preços, tom de voz e lista de termos banidos, o modelo devolve médias genéricas que aumentam o retrabalho."
+            },
+            {
+              "bold": "Aprisionamento em SaaS (lock-in) e risco de dados:",
+              "text": "Trancar a memória operacional em bots proprietários trava migrações e expõe contratos de clientes quando o time cola dados sensíveis em contas comuns."
+            },
+            {
+              "bold": "Zero régua de qualidade:",
+              "text": "Enviar dois e-mails genéricos para clientes destrói a confiança da liderança e engaveta o projeto inteiro."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "id": "arquitetura-anti-lock-in",
+          "text": "2. A arquitetura anti-lock-in de 4 camadas que sobrevive"
+        },
+        {
+          "type": "p",
+          "text": "Na XPND, construímos sobre uma regra inegociável: modelos são utilidades substituíveis; o contexto e os processos da sua empresa são patrimônio permanente."
+        },
+        {
+          "type": "ordered",
+          "items": [
+            {
+              "bold": "Camada 1 (Contexto portátil em Markdown):",
+              "text": "Armazene CONTEXT.md, VOICE.md e SOPS/ em um repositório GitHub privado ou pasta isolada. Qualquer modelo de fronteira lê Markdown na hora, permitindo trocar de provedor em 10 minutos sem perder memória."
+            },
+            {
+              "bold": "Camada 2 (Fronteiras isoladas para LGPD e GDPR):",
+              "text": "Roteie dados de clientes por workspaces isolados, bancos privados (como Supabase) e APIs sem retenção para treino, garantindo que dados da empresa nunca treinem modelos públicos."
+            },
+            {
+              "bold": "Camada 3 (Dois gargalos primeiro, não vinte):",
+              "text": "Escolha os dois gargalos semanais mais dolorosos, construa com quem executa e meça horas economizadas toda sexta-feira."
+            },
+            {
+              "bold": "Camada 4 (Portão anti-slop em 2 passagens):",
+              "text": "O Passo 1 rascunha com o contexto; o Passo 2 audita contra a régua de voz antes da revisão humana final."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "Vantagem Real em 2027",
+          "text": "Todo concorrente tem acesso aos mesmos modelos de fronteira. Seu diferencial vem de ser dono de um sistema operacional privado, limpo e independente de fornecedor que o time usa todos os dias."
+        }
+      ],
+      "closingQuestion": "Se um modelo melhor lançar na semana que vem, sua empresa consegue migrar em 10 minutos sem perder nenhum prompt, SOP ou memória operacional?"
+    }
+  },
+  {
     id: 'anthropic-claude-bitcoin-quantum-cryptography',
     publishedIso: '2026-12-22',
     author: {
